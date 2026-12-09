@@ -1,0 +1,3 @@
+# Switch accounts safely
+
+Before switching, finish or explicitly release authorized claims where appropriate, report any incomplete work, and discard previous context/cursors, draft recipients, claim secrets and local selection. Do not merge account notes or contact lists. If using the API, list authorized accounts again, choose the exact account ID with the human, confirm the current role using fresh context, and create a new client bound to that account. A credential scoped to several accounts does not grant permission to share between them. Stop on denied access or stale grant; request human reauthorization, not escalation by the agent. In manual mode, label each summary with its account and ask for fresh redacted inputs.

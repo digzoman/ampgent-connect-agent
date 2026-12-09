@@ -1,0 +1,16 @@
+/.env
+/.env.*
+/config.local.json
+/accounts/
+/work/
+/chron/
+/scratch/
+/private/
+/logs/
+/node_modules/
+*.sqlite*
+*.pem
+*.key
+*.token
+*.log
+.DS_Store
