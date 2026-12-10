@@ -6,13 +6,13 @@ The canonical [capability matrix](https://github.com/digzoman/ampgent-connect/bl
 
 Use [START-HERE.md](../START-HERE.md). Paste the skill and answer the interview. This is the primary path and works with every assistant. Save the pipeline in your own notes between sessions.
 
-## Claude (claude.ai and Claude Code), ChatGPT, Grok, Meta Muse
+## Claude (claude.ai connector), ChatGPT Plus, Grok, Meta Muse
 
-These clients have connected to a private synthetic deployment through MCP with OAuth in earlier tests (see the matrix for what each did and when; some retests are pending). If an operator has given you a deployment address: add `https://<deployment>/mcp` as a custom connector in the client's own settings, review the consent screen carefully (return address, account, role) and approve. Then ask the assistant to run a check-in. Availability of custom connectors depends on the client, your plan and its settings; check the vendor's own documentation. We cannot promise any particular plan supports it.
+These clients have connected to a private synthetic deployment through MCP with OAuth in earlier tests (see the matrix for what each did and when; retests after the latest server changes are pending for ChatGPT, Grok and Muse). If an operator has given you a deployment address: add `https://<deployment>/mcp` as a custom connector in the client's own settings, review the consent screen carefully (return address, account, role) and approve. Then ask the assistant to run a check-in. Availability of custom connectors depends on the client, your plan and its settings; check the vendor's own documentation. We cannot promise any particular plan supports it.
 
 ## Claude Code and Codex
 
-Read `AGENTS.md` and `SKILL.md`. Use the MCP connection if the runtime supports it, or the optional [HTTPS helper](../tools/README.md) with a secret injected by the runtime. Do not put secrets in files, prompts or chat.
+Read `AGENTS.md` and `SKILL.md`. Claude Code CLI over MCP has not been tested. Use an MCP connection if the runtime supports it, or the optional [HTTPS helper](../tools/README.md) with a secret injected by the runtime. Do not put secrets in files, prompts or chat.
 
 ## An assistant that can only send email
 
