@@ -1,3 +1,26 @@
-# Agency partnership discovery
+# Playbook: agency and partner discovery
 
-Inputs: authorized offer, ideal partner type, evidence of complementary services and permitted research sources. Prefer existing connections and public business information. Identify a few genuine fits, note evidence and uncertainty, propose a mutually useful conversation. Avoid scraping restricted profiles, unsolicited bulk messaging or harvesting engagement lists. Draft a specific introduction for review; do not promise revenue or commission. Track only real authorized interactions and stop on opt-out.
+**Goal:** identify 5 to 10 agencies, resellers, consultants or integrators who already serve your ideal contacts and could send you work or build on your product. **Time:** one focused hour, then 10 minutes a day.
+
+## Steps
+
+1. Define the partner profile: who they serve, what they sell, what would make a partnership valuable to them (not just to you).
+2. List candidate partners from sources you are allowed to use: your own network, public directories, event speaker lists, public case studies. Do not scrape private data or restricted sites.
+3. Score each candidate from 1 to 3 on fit, access (do you know someone who knows them), and signal (a public reason to talk now). Keep only the top five for this week.
+4. For each, write a one-paragraph hypothesis: why a partnership helps their clients, and one small thing you can offer first (a resource, an introduction, a short joint call).
+5. Draft an outreach note (or a request for a warm introduction through a shared contact). The person sends it.
+6. Track replies. After a first call, write down agreed next steps and a date. Offer a small pilot rather than a large commitment.
+
+## Message shape
+
+> Hi <first name>, I noticed your team helps <type of client> with <problem>. We work on <your offer>, and a few clients in that space have asked about <topic>. I would value your view on whether a short joint session would be useful. Happy to share <small resource> either way.
+
+## Do not
+
+- Promise commissions, exclusivity or results.
+- Claim partnerships or customers you do not have.
+- Share a client's information without their written permission.
+
+## Done when
+
+Five scored candidates, three drafts reviewed, at least one warm route identified for each, dates set.

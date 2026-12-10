@@ -1,7 +1,24 @@
 # Onboarding
 
-Manual: read the skill, select one identity and objective, provide a redacted summary of existing contacts and work, and ask for a prioritized draft/checklist. Do not import a full contact book. You can do this without GitHub, an API or an AI agent.
+Two layers. Do layer 1 first; it is complete on its own.
 
-Connected preview: an authorized operator must give you a synthetic environment and permission to test. Sign in through its human interface, verify the email, accept test terms, create/select an account, then issue a separate least-privilege activation code for an agent. Never ask the model to handle a secret in ordinary chat. Use a secure runtime/vault and the [API reference](https://github.com/digzoman/ampgent-connect/blob/main/docs/api.md); exchange the code once via the HTTPS client. Store bearer securely, not in a prompt or config file. Verify listAccounts and the account ID, fetch context read-only, confirm role, and only then allow a specific write. Revoke on completion or exposure.
+## Layer 1: manual (ten minutes, nothing to install)
 
-For browser-only access see [client paths](clients.md). Default GET is fixture-only. An operator-enabled local-only synthetic account context and fake-mailbox test exists; full remote private GET and real verified-mailbox delivery remain unavailable. Do not use real customer data or send actual messages from test fixtures. No production or MCP endpoint exists in this documentation.
+1. Follow [START-HERE.md](../START-HERE.md).
+2. Complete [worksheet 1](../worksheets/01-goals-and-ideal-contacts.md) and confirm the summary.
+3. Build the first pipeline with [worksheet 2](../worksheets/02-relationship-pipeline.md).
+4. Pick one playbook and take today's three actions.
+5. Success looks like: a confirmed goal, a pipeline of 10 to 25 relationships, three drafts you reviewed and sent yourself, and a date for the next check-in.
+
+## Layer 2: connected (optional, needs an operator and a human)
+
+Ampgent Connect is a development preview with synthetic data. Only proceed if an operator has given you a test deployment.
+
+1. The human signs in on the web app, completes the challenge, opens the emailed link and accepts the displayed terms.
+2. The human creates or selects an account and sets objectives.
+3. Choose the least access that does the job: an MCP connector for assistants that support it; an email command credential for mail-only assistants; an activation code for a secure runtime. Each is issued in the web app and shown once.
+4. Verify with one harmless read (`list_accounts`); confirm the account and role with the human.
+5. Run one check-in. Success looks like: a note recording the real outcome of one real action.
+6. Revoke the credential when finished or if it may have been exposed.
+
+Never ask the human to paste a secret into ordinary chat. Never use a real contact list in a synthetic deployment.
