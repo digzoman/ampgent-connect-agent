@@ -24,6 +24,10 @@ Pick one per week based on the goal you confirmed in [worksheet 1](../worksheets
 - Do not mention third parties without their permission. Do not scrape or compile private information.
 - Referrals: you may prepare a draft or checklist. A person submits referrals in the web app and confirms consent; assistants cannot.
 
+## Outcome-based structure
+
+Every playbook states the outcome it aims for, the real counts to keep, when to stop or pause, and how many data points you need before drawing any conclusion. Log each run in [worksheet 5](../worksheets/05-playbook-run-log.md).
+
 ## Measuring a week
 
 At the weekly review record real counts: messages sent, replies, conversations held, introductions made or received, opportunities created. With fewer than about 20 messages, treat percentages as anecdotes, not trends.

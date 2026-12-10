@@ -20,6 +20,21 @@
 - Ask for a favour in the first message after a long silence.
 - Send the same text to many people.
 
+## Outcome and measures
+
+**Outcome this playbook aims for:** Three relationships a day moved one concrete step, with no relationship left without a dated next step.
+
+Count only what really happened (see [measuring a week](README.md#measuring-a-week) and the [run log](../worksheets/05-playbook-run-log.md)):
+
+- Messages you sent (real count)
+- Replies received
+- Conversations or calls held
+- Relationships whose stage actually changed
+
+**Stop or pause when:** No reply to a follow-up after 14 days: pause for 90 days. A "no" or "not now" is an outcome, not a failure: record it and respect it.
+
+**Read the numbers carefully:** with fewer than about 20 sent messages, treat any ratio as an anecdote and change nothing yet. Ask what you would do differently for the person, not just for the number.
+
 ## Done when
 
 Three people contacted or consciously deferred, notes updated, next dates set.

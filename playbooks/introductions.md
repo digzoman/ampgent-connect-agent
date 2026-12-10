@@ -31,6 +31,21 @@ If an operator publishes an offer with referral terms and you think someone is a
 - Share contact details without permission.
 - Imply that a referral will be paid.
 
+## Outcome and measures
+
+**Outcome this playbook aims for:** One introduction made or received where both sides said yes.
+
+Count only what really happened (see [measuring a week](README.md#measuring-a-week) and the [run log](../worksheets/05-playbook-run-log.md)):
+
+- Forwardable requests sent
+- Introductions made or received
+- Introductions that led to a conversation
+- Referral drafts prepared (a person submits them)
+
+**Stop or pause when:** Never introduce without both sides agreeing. If the connector says no, thank them and stop.
+
+**Read the numbers carefully:** with fewer than about 10 requests, treat any ratio as an anecdote and change nothing yet. Ask what you would do differently for the person, not just for the number.
+
 ## Done when
 
 Requests sent, consent captured, introductions confirmed or declined, and notes updated.

@@ -19,6 +19,21 @@
 - Over-claim recent news you cannot verify.
 - Pressure for a meeting.
 
+## Outcome and measures
+
+**Outcome this playbook aims for:** At least one dormant relationship restarted as a real two-way conversation.
+
+Count only what really happened (see [measuring a week](README.md#measuring-a-week) and the [run log](../worksheets/05-playbook-run-log.md)):
+
+- Notes sent
+- Replies
+- Catch-ups held
+- Dormant contacts moved to Warm or Active
+
+**Stop or pause when:** One gentle follow-up after 7 days, then pause for 90 days. Never send a third message.
+
+**Read the numbers carefully:** with fewer than about 15 sent notes, treat any ratio as an anecdote and change nothing yet. Ask what you would do differently for the person, not just for the number.
+
 ## Done when
 
 Three notes sent or deferred with a reason, replies logged, the next date set for each.

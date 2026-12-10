@@ -27,6 +27,21 @@ Do not: <anything to avoid>
 - Copy private contact data into shared notes beyond what the team needs.
 - Treat a claim as permission to act externally; the person still decides.
 
+## Outcome and measures
+
+**Outcome this playbook aims for:** No duplicated contact, and every relationship has one owner and a dated next step.
+
+Count only what really happened (see [measuring a week](README.md#measuring-a-week) and the [run log](../worksheets/05-playbook-run-log.md)):
+
+- Relationships with an owner
+- Claims taken and completed
+- Handoffs recorded
+- Duplicate contacts caught (should be zero)
+
+**Stop or pause when:** If two people contacted the same person, stop, agree an owner and record it. Do not claim work you cannot finish; release it.
+
+**Read the numbers carefully:** with fewer than about 5 handoffs, treat any ratio as an anecdote and change nothing yet. Ask what you would do differently for the person, not just for the number.
+
 ## Done when
 
 Each relationship has an owner, claims are current, handoffs are recorded, the next check-in time is set.

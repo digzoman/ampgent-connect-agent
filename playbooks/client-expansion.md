@@ -20,6 +20,22 @@
 - Share one client's information with another.
 - Promise features or pricing you cannot confirm.
 
+## Outcome and measures
+
+**Outcome this playbook aims for:** One client conversation that surfaced a real next need, recorded with a dated next step.
+
+Count only what really happened (see [measuring a week](README.md#measuring-a-week) and the [run log](../worksheets/05-playbook-run-log.md)):
+
+- Clients reviewed
+- Check-ins sent
+- Conversations held
+- Needs recorded
+- Proposals you chose to send
+
+**Stop or pause when:** Pause outreach to a client who says the timing is wrong. Never pitch before you have listened.
+
+**Read the numbers carefully:** with fewer than about 6 check-ins, treat any ratio as an anecdote and change nothing yet. Ask what you would do differently for the person, not just for the number.
+
 ## Done when
 
 Notes updated for three clients, at least one conversation scheduled or consciously deferred, next dates set.

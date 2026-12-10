@@ -21,6 +21,22 @@
 - Share confidential information about a current employer.
 - Reuse the same message for different companies.
 
+## Outcome and measures
+
+**Outcome this playbook aims for:** Two conversations with people on target teams that taught you something concrete, and a decision on whether to apply.
+
+Count only what really happened (see [measuring a week](README.md#measuring-a-week) and the [run log](../worksheets/05-playbook-run-log.md)):
+
+- Employers researched
+- Warm routes found
+- Conversations requested
+- Conversations held
+- Applications you chose to submit
+
+**Stop or pause when:** Stop researching an employer after two weeks without a warm route and move on.
+
+**Read the numbers carefully:** with fewer than about 8 conversation requests, treat any ratio as an anecdote and change nothing yet. Ask what you would do differently for the person, not just for the number.
+
 ## Done when
 
 Targets confirmed, warm routes found for the top three, two outreach drafts reviewed, next steps recorded.
