@@ -1,11 +1,14 @@
 {
-  "skill_version": "0.1.0-preview.1",
+  "skill_version": "0.2.0-preview.1",
   "mode": "manual",
   "api_origin": null,
   "account_id": null,
   "timezone": "UTC",
   "individual_checkins_per_day": 2,
   "active_team_checkins_per_day": 4,
+  "weekly_review_day": "friday",
+  "outbound_ceiling_per_day": 10,
+  "introduction_ceiling_per_week": 3,
   "external_sending": "explicit_approval_only",
   "store_private_context": false
 }

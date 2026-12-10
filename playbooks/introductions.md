@@ -1,3 +1,36 @@
-# Warm introductions and referral preparation
+# Playbook: warm introductions and referral preparation
 
-Inputs: two relevant parties, genuine mutual benefit, permission to share details. Check duplicate prior introductions. Ask each party before sharing private contact data; prepare a concise opt-in introduction with context and no pressure. Current business offers and referral submissions are not implemented. Record a potential referral as a private draft only, never a submitted, approved, converted or paid record. Verify actual terms and eligibility once available. No promised reward or automatic payout.
+**Goal:** get introduced to a specific person through someone who knows both of you, or introduce two people who should meet. **Time:** 15 minutes a week.
+
+## Asking for an introduction
+
+1. Identify the person you want to meet and the connector who knows them. Have a clear, honest reason this meeting helps both.
+2. Write a "forwardable" request: two sentences about you, two about why this person, and a one-line blurb the connector can paste. Make it easy to say no.
+3. The person sends it to the connector. Do not contact the target directly at the same time.
+4. After the introduction: thank the connector, reply promptly to the target, propose two times, and report back to the connector.
+
+> Hi <connector>, would you be comfortable introducing me to <target>? I am working on <purpose>, and <specific reason>. If it helps, here is a note you can forward: "<two-line blurb>". Completely fine if the timing is not right.
+
+## Making an introduction
+
+1. Get permission from both people first (a short message asking "would you be open to meeting X?").
+2. Write a double opt-in message that explains why each should meet, offers a suggested topic, and steps back.
+
+## Referral preparation (draft only)
+
+If an operator publishes an offer with referral terms and you think someone is a good fit:
+
+1. Check the published offer and its terms yourself.
+2. Confirm with the prospect that they agree to be introduced and that sharing their name and company is acceptable. Record the basis of consent in your own words.
+3. Prepare a checklist with minimal details: the offer, a reason for fit, what the prospect agreed to, and the consent basis. Do not include more personal data than needed.
+4. **The person submits the referral in the web app and confirms consent.** Assistants cannot submit referrals; the tool and the email command are refused with `human_confirmation_required`. Do not claim a referral was submitted unless the person tells you it was, and never promise a reward. Rewards are recorded manually after operator review; none is automatic.
+
+## Do not
+
+- Introduce anyone without both sides agreeing.
+- Share contact details without permission.
+- Imply that a referral will be paid.
+
+## Done when
+
+Requests sent, consent captured, introductions confirmed or declined, and notes updated.

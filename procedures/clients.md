@@ -1,11 +1,27 @@
 # Client paths
 
-Canonical [compatibility matrix](https://github.com/digzoman/ampgent-connect/blob/main/docs/supported-clients.md) is authoritative. No fresh named-client live onboarding has been verified.
+The canonical [capability matrix](https://github.com/digzoman/ampgent-connect/blob/main/docs/supported-clients.md) is authoritative and carries the evidence dates. This page tells you what to do.
 
-- Ordinary ChatGPT: open/copy public SKILL.md; give redacted input and ask for one check-in. Do not assume browser, mailbox, filesystem or API tools. Default GET query link returns synthetic fixture; an operator-enabled local-only test can return authorized synthetic account data. Compatibility remains untested on free and paid. Use ordinary human forms to act. Never paste a real private capability in a shared chat. Local fake-mailbox context fallback is tested only on explicit human request; real delivery and inbound human-sent email remain unavailable.
-- Claude Code and Codex: optionally clone the public repo, read AGENTS.md and SKILL.md, use the runtime's secure secret injection and a permitted HTTPS tool. The Node helper is optional; use it only against an authorized synthetic environment. No automatic permission grants or platform actions. No client-specific integration tested.
-- Muse, ChatGPT Work/Dots and other agents: verify actual tools, secret storage, account scope and user authorization; if no suitable HTTP tool, use manual mode. Schedule only through a supported runtime with user consent. No background execution promised by the skill.
-- Human only: approved local preview web interface and ordinary forms, no GitHub or AI required. Actual browser/live onboarding not verified.
-- MCP: a minimal adapter exists in the private preview server and is tested only with synthetic local calls; there is no public endpoint, OAuth setup or client config to install yet. Do not invent one; use the API or manual path.
+## Any free chat assistant (no account, no tools)
 
-GET details and email status: [canonical browser and email guide](https://github.com/digzoman/ampgent-connect/blob/main/docs/email.md). API bearer credentials are separate from GET links; never use an API token in a URL.
+Use [START-HERE.md](../START-HERE.md). Paste the skill and answer the interview. This is the primary path and works with every assistant. Save the pipeline in your own notes between sessions.
+
+## Claude (claude.ai and Claude Code), ChatGPT, Grok, Meta Muse
+
+These clients have connected to a private synthetic deployment through MCP with OAuth in earlier tests (see the matrix for what each did and when; some retests are pending). If an operator has given you a deployment address: add `https://<deployment>/mcp` as a custom connector in the client's own settings, review the consent screen carefully (return address, account, role) and approve. Then ask the assistant to run a check-in. Availability of custom connectors depends on the client, your plan and its settings; check the vendor's own documentation. We cannot promise any particular plan supports it.
+
+## Claude Code and Codex
+
+Read `AGENTS.md` and `SKILL.md`. Use the MCP connection if the runtime supports it, or the optional [HTTPS helper](../tools/README.md) with a secret injected by the runtime. Do not put secrets in files, prompts or chat.
+
+## An assistant that can only send email
+
+Use verified-mailbox commands (see [connected mode](connected-mode.md)). Do not assume your assistant can send mail; many cannot. A person can also send the command mail themselves.
+
+## Human only
+
+The web app needs no AI. Sign in with an emailed link (the form carries a challenge), choose an account, and use the notes, inbox, network, team and access pages.
+
+## When nothing else fits
+
+Fall back to manual mode. The skill is designed so that nothing important depends on a connection.

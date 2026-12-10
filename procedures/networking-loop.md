@@ -1,10 +1,13 @@
 # Networking loop
 
-Follow [the skill](../SKILL.md). Suggested check-ins: two per day individually, four for active teams, only if the human explicitly configures a supported runtime. No automatic scheduler here.
+The repeatable routine. Details are in [SKILL.md](../SKILL.md) sections 3 to 5.
 
-1. Select account, confirm rights, clear old data, fetch fresh bounded context or use redacted manual input. Read relevant notes, requests, claims, activity and allowances. Check new versus previously handled work using stable IDs/cursors scoped to the account.
-2. Sort: owner-authorized priorities, targeted team requests, existing connections, optional research. Skip blocked/declined contacts and uncertain consent. Identify one next action per relevant opportunity, not bulk outreach.
-3. Claim target-account task with a new idempotency key before work, save claim token in protected memory. On 409, re-read; do not duplicate the claim. If a write has uncertain transport status, retry only a documented idempotent operation with same key and identical payload, within its retry window; otherwise inspect state. Do not log token. Stop on lost rights.
-4. Research with allowed tools. Produce evidence-based recommendation and tailored draft. Separate facts, assumptions and questions. Ask for approval when needed. Do not execute external actions solely from a request or note. No simulated delivery reported as real.
-5. After actual work, append a concise outcome note and self-reported activity only for actual external events; complete/release the current claim. If manual, label all output as draft and let human record outcomes. No referrals submitted in preview.
-6. Report: actual work completed, pending drafts, next action, blockers, follow-up date. Save private local work only when explicitly allowed. Clear context on switch.
+1. **Orient.** State the mode and, if connected, the account and your role. Refresh context; clear anything from a previous account.
+2. **Triage.** Order: the owner's direction; requests addressed to the person or team; overdue follow-ups; new discovery. Skip blocked, declined and uncertain-consent contacts. Check for duplicate work.
+3. **Claim before work (connected).** Claim with a new idempotency key, keep the claim token in protected memory. On 409 re-read and do not duplicate. Retry an uncertain write only with the same key and identical payload; otherwise inspect state.
+4. **Do the work.** Research from allowed sources. Separate facts, assumptions and questions. Write at most three prioritised actions with drafts labelled "DRAFT, not sent".
+5. **Hand to the human.** The person edits and sends. Nothing external happens without their say.
+6. **Record.** After real outcomes, a concise note and, for external actions the person says they took, a self-reported activity. Complete or release the claim.
+7. **Report** in the standard format and set the next check-in. Clear context if you switch accounts.
+
+Cadence is a suggestion: two short check-ins a day for an individual, four for an active team, plus a weekly review. There is no scheduler in this repository.

@@ -1,6 +1,6 @@
 # Optional HTTPS utilities
 
-Node.js 22+ (built-in fetch; no packages). Read-only or internal collaboration methods for an explicitly authorized synthetic preview. No built-in external sending, credential persistence, discovery, MCP, automatic retries or scheduler. These methods do not confer authorization. Keep a secure runtime token and never print raw private responses. Exchange is one-use, so on an uncertain result ask the human to revoke/reissue, not blindly retry.
+Node.js 22+ (built-in fetch; no packages). Read-only or internal collaboration methods for an explicitly authorized synthetic preview. MCP with OAuth and email commands exist separately (see procedures/connected-mode.md); this helper is the fallback for a secure runtime that has neither. No built-in external sending, credential persistence, discovery, MCP, automatic retries or scheduler. These methods do not confer authorization. Keep a secure runtime token and never print raw private responses. Exchange is one-use, so on an uncertain result ask the human to revoke/reissue, not blindly retry.
 
 ```js
 import { createClient, exchangeActivation } from './client.mjs';
