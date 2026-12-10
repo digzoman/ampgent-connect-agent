@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0-preview.2 — 2026-12-10
+
+Adds [tools/contacts.mjs](procedures/contact-import.md): a dependency-free, network-free, local-first CSV organiser (bounded parsing, formula-injection neutralisation, deterministic duplicate merging with a separate "check by hand" list, rule-based categories, relationship stages, minimal pipeline output). Synthetic fixtures and 11 tests. Contacts are not Ampgent Connect accounts and nothing is uploaded or stored. No change to the HTTPS helper.
+
 ## 0.2.0-preview.1 — 2026-12-10
 
 Documentation and instructions only; the HTTPS helper is unchanged. Substantial rewrite of the free AI B2B Networking Skill:

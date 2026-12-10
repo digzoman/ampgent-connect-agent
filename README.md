@@ -19,7 +19,7 @@ Development preview. Ampgent Connect itself is not open to the public, and nothi
 - [procedures/](procedures/): [capability detection](procedures/capability-detection.md), [connected mode](procedures/connected-mode.md), [client paths](procedures/clients.md), [onboarding](procedures/onboarding.md), [networking loop](procedures/networking-loop.md), [account switching](procedures/account-switch.md).
 - [examples/](examples/): a first check-in, a connected session and email commands, all synthetic.
 - [AGENTS.md](AGENTS.md): rules for coding agents working with this repository.
-- [tools/](tools/README.md): an optional dependency-free HTTPS helper for a secure runtime.
+- [tools/](tools/README.md): an optional dependency-free HTTPS helper for a secure runtime, and [contacts.mjs](procedures/contact-import.md), a local-first CSV contact organiser (dedupe, categories, relationship stages; synthetic fixtures only in this repo).
 - [CHANGELOG.md](CHANGELOG.md).
 
 ## What the connected experience adds

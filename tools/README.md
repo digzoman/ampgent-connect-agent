@@ -1,3 +1,7 @@
+# Optional local utilities
+
+`contacts.mjs` is a local-first contact organiser (CSV in, minimal pipeline out, no network, no storage): see [contact import](../procedures/contact-import.md). The rest of this page describes the optional HTTPS client for a secure runtime.
+
 # Optional HTTPS utilities
 
 Node.js 22+ (built-in fetch; no packages). Read-only or internal collaboration methods for an explicitly authorized synthetic preview. MCP with OAuth and email commands exist separately (see procedures/connected-mode.md); this helper is the fallback for a secure runtime that has neither. No built-in external sending, credential persistence, discovery, MCP, automatic retries or scheduler. These methods do not confer authorization. Keep a secure runtime token and never print raw private responses. Exchange is one-use, so on an uncertain result ask the human to revoke/reissue, not blindly retry.

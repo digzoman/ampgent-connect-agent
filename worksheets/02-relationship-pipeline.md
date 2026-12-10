@@ -25,6 +25,8 @@ Keep 10 to 25 relationships. This is a working list, not a database. Use first n
 - No more than three Active relationships per assistant session; more than that and quality falls.
 - Record only what you would be comfortable having that person read.
 
+Have a spreadsheet of contacts? [Import and organise it locally](../procedures/contact-import.md) to get a ranked starting list without typing it all in.
+
 ## Fields the assistant may add
 
 Priority (1 to 3), evidence (what you actually know), a draft (not sent) and a follow-up date. It must mark anything it assumed.

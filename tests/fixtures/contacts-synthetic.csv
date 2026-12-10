@@ -1,0 +1,15 @@
+First Name,Last Name,Email,Phone,Company,Job Title,Notes,Last Contacted,Tags
+Sam,Kim,sam.kim@example.test,+1 416 555 0101,Northwind Clinics Inc.,Practice Manager,Met at the 2025 health summit,2026-11-20,prospect
+Samuel,Kim,SAM.KIM@EXAMPLE.TEST,(416) 555-0101,Northwind Clinics,,Second record for the same person,2025-03-02,
+Priya,Mehta,priya.mehta@example.test,,Lakeview Dental Group,Owner,Mentor from 2022,2025-02-14,mentor; friend
+"Rivera, Alex",,alex.rivera@example.test,,Harbor Logistics LLC,Ops Lead,"Quoted, with a comma and
+a newline inside",2026-12-01,client
+Lee,Tran,,+1 647 555 0102,Acme Partners,Agency Director,Referral agency,2024-06-30,partner
+Lee,Tran,lee.tran@example.test,,Acme Partners Ltd,,,2024-06-30,
+Dana,Wright,,,Orbit Systems,CTO,Same name different company,2026-01-05,
+Dana,Wright,dana.w@example.test,,Quill Labs,Founder,Same name different company,,
+"=HYPERLINK(""http://bad.example.test"",""click"")",,,,"=cmd|' /C calc'!A0",+SUM(1+1),@SUM(A1),2026-10-01,
+Jordan,Blake,jordan.blake@example.test,,Blue Heron Co,Recruiter,Talent acquisition,06/07/2026,
+Taylor,Ng,not-an-email,12,Maple Co,Designer,"Do not contact, opted out",2025-12-24,do not contact
+Casey,Ortiz,casey.ortiz@example.test,,Sunrise Inc,,{{RLO}}bidi{{PDF}} and {{ZWSP}}zero-width text,2026-13-45,vendor
+,,,,,,,,
