@@ -33,10 +33,14 @@ The terminal prints counts only (rows, duplicates, flags, categories, stages), n
 ## Safety
 
 - **Spreadsheet formula injection:** cells that begin with `=`, `+`, `-`, `@`, a tab or a carriage return can run as formulas when opened in Excel or Sheets. The tool flags such rows (`formula_like`) and prefixes an apostrophe on every cell it writes, in the CSV and in the Markdown table. Phone numbers that start with `+` therefore show an apostrophe in some viewers; that is deliberate.
-- **Limits:** at most 2 MB, 5,000 rows, 40 columns, 2,000 characters per field and 10 tags per contact; larger input is refused, overlong fields are truncated and flagged. Invisible and bidirectional control characters are removed.
+- **Limits:** at most 25 MB, 100,000 rows (enough for a full phone address book), 40 columns, 2,000 characters per field and 10 tags per contact; larger input is refused, overlong fields are truncated and flagged. Invisible and bidirectional control characters are removed.
 - **Privacy:** the output contains personal data. Keep it out of Git, shared chats, tickets and screenshots. Delete the output folder when you are finished. The script never prints personal data to the terminal.
 - **Respect opt-outs.** A `closed` contact stays closed until you decide otherwise.
 
+## Relationship strength (optional)
+
+`node tools/contacts.mjs strength history.csv` scores one relationship from a minimal CSV of `date,direction,type` (dates and direction only, never content) by recency, frequency and reciprocity. See [relationship strength](relationship-strength.md) for the rubric.
+
 ## Tests and fixtures
 
-`tests/contacts.test.mjs` runs against a synthetic fixture (`tests/fixtures/contacts-synthetic.csv`, invented people and `example.test` addresses). Run `node --test tests/contacts.test.mjs`. Never add real contacts to the fixtures.
+`tests/contacts.test.mjs` runs against a synthetic fixture (`tests/fixtures/contacts-synthetic.csv`, invented people and `example.test` addresses). Run `node --test tests/contacts.test.mjs`. The large-file test generates its synthetic data in memory; no big fixture is committed. Never add real contacts to the fixtures.

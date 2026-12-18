@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.9.0 — 2026-12-17
+
+First release for use on the trusted-user team deployment. Not a public release; Ampgent Connect itself stays closed to the public.
+
+- **Truth update.** Replaced outdated claims with what the server code offers as audited on 2026-12-17: 61 MCP tools (27 reads) and 59 email commands (27 reads, 32 writes), named in [connected mode](procedures/connected-mode.md). New "who does what" table from the server's screen-action parity audit: what an agent does alone, what is two-step with the person's yes, what also needs the person's signed-in approval, and what stays with the person (first sign-in, personal terms, one-time codes, passwords, issuing credentials and links, owner grants, data export). Referrals, publishing a profile, blocking, reports and similar are no longer "human-only"; they are two-step and a scheduled run never confirms. Removed "synthetic only" and "development preview" wording and kept the honest caveat: trusted-user early release, not public, not independently reviewed, client compatibility not guaranteed.
+- **Standing-agent mode.** New [procedures/standing-agent.md](procedures/standing-agent.md): set up once; on each wake check for a newer skill version, read Ampgent instructions, refresh context, check in, record, report; with a degraded path for agents that cannot schedule or read mail. New [VERSION](VERSION) file.
+- **Instructions from Ampgent.** New [format v1](procedures/instructions-from-ampgent.md) (subject `[AMPGENT v1]`, `key="value"` lines, five advisory actions) and the validator [tools/instruction.mjs](tools/instruction.mjs) with tests. New config keys `instruction_senders`, `instruction_recipients`, `instruction_max_age_hours`.
+- **Record keeping.** New [procedures/record-keeping.md](procedures/record-keeping.md): local files as working memory, the server as the durable record, what is written after each real outcome (no contact details, no message content), how a second agent resumes, conflict rules, MCP and email equivalents. Local-only mode is stated to have no backup. [workspace/README.md](workspace/README.md) rewritten.
+- **Gaps from issue 3.** `approval_status` and `send_status` fields on worksheets 2 and 5. [tools/contacts.mjs](tools/contacts.mjs) now accepts up to 100,000 rows and 25 MB (was 5,000 and 2 MB), with duplicate grouping made linear so a hostile file cannot stall it; new tests including a large file generated in memory. New relationship-strength rubric ([procedure](procedures/relationship-strength.md)) and `contacts.mjs strength`, using only dates and direction.
+- **Trial consent.** New [procedures/trial-consent.md](procedures/trial-consent.md), [docs/trial-notice.md](docs/trial-notice.md) (plain language, not lawyer-reviewed) and [tools/consent.mjs](tools/consent.mjs): builds the notice email with a SHA-256 fingerprint and checks that a reply quotes the unedited notice, says `I AGREE` above it and comes from the expected sender.
+- **Muse quickstart.** New [MUSE-QUICKSTART.md](MUSE-QUICKSTART.md).
+- Version strings updated to 0.9.0. Ground rules in SKILL.md section 0 are unchanged.
+
+Evidence: unit tests only (`node --test tests/*.test.mjs`). No live call to any deployment, provider or mailbox was made for this release, and no named assistant (including Muse) was tested against the current server.
+
 ## 0.2.0-preview.3 — 2026-12-10
 
 Outcome-based playbooks: every playbook now states its outcome, real-count measures, stop or pause rules and a minimum sample before reading the numbers; new [worksheet 5](worksheets/05-playbook-run-log.md) run log. Instructions only.

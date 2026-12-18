@@ -23,7 +23,7 @@ If an operator publishes an offer with referral terms and you think someone is a
 1. Check the published offer and its terms yourself.
 2. Confirm with the prospect that they agree to be introduced and that sharing their name and company is acceptable. Record the basis of consent in your own words.
 3. Prepare a checklist with minimal details: the offer, a reason for fit, what the prospect agreed to, and the consent basis. Do not include more personal data than needed.
-4. **The person submits the referral in the web app and confirms consent.** Assistants cannot submit referrals; the tool and the email command are refused with `human_confirmation_required`. Do not claim a referral was submitted unless the person tells you it was, and never promise a reward. Rewards are recorded manually after operator review; none is automatic.
+4. **The person gives consent and approves the referral.** With a connection you may prepare it (`prepare_personal_change` or `PERSONAL_PREPARE`), which returns a plain summary and a short-lived token. Show the summary and the offer terms, get the person's own consent and a clear yes, and only then confirm. A scheduled run never confirms. Without a connection the person uses the web form. Do not claim a referral was submitted unless the person tells you it was, and never promise a reward. Rewards are recorded manually after operator review; none is automatic.
 
 ## Do not
 

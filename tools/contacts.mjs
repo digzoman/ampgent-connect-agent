@@ -10,7 +10,7 @@ import {fileURLToPath} from 'node:url';
 export class ContactError extends Error {
   constructor(code, detail = '') { super(`contacts: ${code}${detail ? ' (' + detail + ')' : ''}`); this.name = 'ContactError'; this.code = code; }
 }
-export const LIMITS = Object.freeze({maxBytes: 2_000_000, maxRows: 5000, maxColumns: 40, maxFieldChars: 2000, maxTags: 10});
+export const LIMITS = Object.freeze({maxBytes: 25_000_000, maxRows: 100_000, maxColumns: 40, maxFieldChars: 2000, maxTags: 10});
 
 // ---------- text hygiene ----------
 const INVISIBLE = /[\u00AD\u200B-\u200F\u2028\u2029\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]/g;
@@ -147,7 +147,8 @@ export const DEFAULT_RULES = [
   ['investor', ['investor', 'venture', 'angel']], ['recruiter', ['recruiter', 'talent acquisition', 'headhunter']], ['mentor', ['mentor', 'advisor', 'adviser', 'coach']],
   ['vendor', ['vendor', 'supplier', 'contractor']], ['peer', ['peer', 'colleague', 'friend', 'classmate']]
 ];
-const has = (hay, word) => new RegExp(`(^|[^a-z])${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z]|$)`).test(hay);
+const wordRegex = new Map();
+const has = (hay, word) => { let re = wordRegex.get(word); if (!re) { re = new RegExp(`(^|[^a-z])${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z]|$)`); wordRegex.set(word, re); } return re.test(hay); };
 export function categorize(rec, rules = DEFAULT_RULES) {
   for (const [cat, words] of rules) { const w = words.find(w => rec.tags.some(t => t === cat || has(t, w))); if (w) return {category: cat, source: 'tag', match: w}; }
   for (const [cat, words] of rules) { const w = words.find(w => has(rec.title.toLowerCase(), w)); if (w) return {category: cat, source: 'title', match: w}; }
@@ -167,19 +168,22 @@ export const priorityOf = (cat, st) => st === 'closed' ? 0 : VALUABLE.has(cat) &
 
 // ---------- de-duplication (deterministic, explainable) ----------
 export function dedupe(records) {
-  const parent = records.map((_, i) => i), find = i => (parent[i] === i ? i : (parent[i] = find(parent[i])));
-  const reasons = new Map(); // "a:b" -> reason, for the pairs that caused a merge
+  const parent = records.map((_, i) => i), find = i => { let r = i; while (parent[r] !== r) r = parent[r]; while (parent[i] !== r) { const n = parent[i]; parent[i] = r; i = n; } return r; };
+  const reasonPairs = []; // [member index, reason]: which rule linked this record to the first record of its key group
   const groupBy = keyOf => { const m = new Map(); records.forEach((r, i) => { const k = keyOf(r); if (k) { if (!m.has(k)) m.set(k, []); m.get(k).push(i); } }); return [...m.values()].filter(v => v.length > 1); };
-  const rule = (reason, keyOf) => { for (const g of groupBy(keyOf)) for (let x = 0; x < g.length; x++) for (let y = x + 1; y < g.length; y++) {
-    const ra = find(g[x]), rb = find(g[y]); if (ra !== rb) parent[Math.max(ra, rb)] = Math.min(ra, rb);
-    reasons.set(g[x] + ':' + g[y], reason);
+  // Linking every member to the first one is enough to join the group and keeps the work linear, even for a hostile file
+  // where tens of thousands of rows share one key.
+  const rule = (reason, keyOf) => { for (const g of groupBy(keyOf)) for (let y = 1; y < g.length; y++) {
+    const ra = find(g[0]), rb = find(g[y]); if (ra !== rb) parent[Math.max(ra, rb)] = Math.min(ra, rb);
+    reasonPairs.push([g[0], reason]);
   } };
   rule('same email', r => r.email);
   rule('same name and company', r => nameKey(r.name) && r.company_key && nameKey(r.name) + '|' + r.company_key);
   rule('same name and phone', r => nameKey(r.name) && r.phone_key && nameKey(r.name) + '|' + r.phone_key);
+  const reasonsByRoot = new Map(); for (const [i, reason] of reasonPairs) { const r = find(i); if (!reasonsByRoot.has(r)) reasonsByRoot.set(r, new Set()); reasonsByRoot.get(r).add(reason); }
   const groups = new Map(); records.forEach((_, i) => { const r = find(i); if (!groups.has(r)) groups.set(r, []); groups.get(r).push(i); });
   const list = [...groups.values()];
-  const clusters = list.filter(g => g.length > 1).map(g => ({rows: g.map(i => records[i].row), reasons: [...new Set([...reasons].filter(([k]) => k.split(':').every(n => g.includes(+n))).map(([, v]) => v))].sort()}));
+  const clusters = list.filter(g => g.length > 1).map(g => ({rows: g.map(i => records[i].row), reasons: [...(reasonsByRoot.get(find(g[0])) ?? [])].sort()}));
   // Possible duplicates are only suggestions and are never merged automatically.
   const possible = [];
   const loose = (reason, keyOf) => { const m = new Map(); list.forEach(g => { const k = keyOf(records[g[0]]); if (k) { if (!m.has(k)) m.set(k, []); m.get(k).push(g[0]); } }); for (const v of m.values()) if (v.length > 1) possible.push({rows: v.map(i => records[i].row), reason}); };
@@ -198,6 +202,51 @@ export function mergeGroup(records, group) {
   if (rs.length > 1) { out.flags.push('merged'); out.merged_rows = rs.map(r => r.row).sort((a, b) => a - b); }
   out.flags = [...new Set(out.flags)].sort();
   return out;
+}
+
+// ---------- relationship strength (dates and direction only; never message content) ----------
+// Input is a minimal CSV with the columns date,direction,type for ONE relationship. Any other column is ignored and
+// never read into memory beyond the parser. The score is a documented rubric, not a prediction: see procedures/relationship-strength.md.
+const DIRECTIONS = {in: 'in', inbound: 'in', received: 'in', out: 'out', outbound: 'out', sent: 'out', both: 'both', mutual: 'both'};
+const KINDS = new Set(['meeting', 'call', 'message', 'email', 'other']);
+export const STRENGTH_WINDOW_DAYS = 180;
+export function relationshipStrength(text, {now = new Date().toISOString().slice(0, 10), limits = {}} = {}) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(now)) throw new ContactError('invalid_now');
+  const rows = parseCsv(text, limits); if (rows.length < 1) throw new ContactError('no_data');
+  const header = rows[0].map(h => clean(h).toLowerCase()), at = n => header.indexOf(n);
+  if (at('date') < 0 || at('direction') < 0) throw new ContactError('no_recognisable_columns', 'need date and direction columns');
+  const iType = at('type'), skipped = {bad_date: 0, future_date: 0, bad_direction: 0, bad_type: 0};
+  const events = [];
+  for (const cells of rows.slice(1)) {
+    if (!cells.some(c => clean(c))) continue;
+    const d = parseDate(cells[at('date')] ?? ''), dir = DIRECTIONS[clean(cells[at('direction')] ?? '').toLowerCase()];
+    const kind = iType < 0 ? 'message' : (clean(cells[iType] ?? '').toLowerCase() || 'message');
+    if (!d.date) { skipped.bad_date++; continue; }
+    if (d.date > now) { skipped.future_date++; continue; }
+    if (!dir) { skipped.bad_direction++; continue; }
+    if (!KINDS.has(kind)) { skipped.bad_type++; continue; }
+    events.push({date: d.date, dir, kind});
+  }
+  const counts = {meeting_or_call: 0, message_in: 0, message_out: 0};
+  const recent = events.filter(e => day(now) - day(e.date) <= STRENGTH_WINDOW_DAYS);
+  // A meeting or call is two-way by nature; messages count in the direction they went.
+  let inbound = 0, outbound = 0;
+  for (const e of recent) {
+    if (e.kind === 'meeting' || e.kind === 'call' || e.dir === 'both') { counts.meeting_or_call++; inbound++; outbound++; }
+    else if (e.dir === 'in') { counts.message_in++; inbound++; } else { counts.message_out++; outbound++; }
+  }
+  const last = events.map(e => e.date).sort().at(-1) ?? null;
+  const daysSince = last ? day(now) - day(last) : null;
+  const recency = last === null ? 0 : daysSince <= 14 ? 40 : daysSince <= 30 ? 32 : daysSince <= 90 ? 20 : daysSince <= 180 ? 10 : daysSince <= 365 ? 4 : 0;
+  const days = new Set(recent.map(e => e.date)).size;
+  const frequency = days === 0 ? 0 : days === 1 ? 8 : days <= 3 ? 16 : days <= 7 ? 24 : 30;
+  const reciprocity = inbound === 0 || outbound === 0 ? 0 : Math.round(30 * Math.min(inbound, outbound) / Math.max(inbound, outbound));
+  const score = recency + frequency + reciprocity;
+  const band = events.length === 0 ? 'none' : score >= 70 ? 'strong' : score >= 40 ? 'moderate' : score >= 15 ? 'weak' : 'faint';
+  const oneWay = events.length > 0 && recent.length > 0 && (inbound === 0 || outbound === 0);
+  return {as_of: now, events_used: events.length, events_skipped: skipped, last_interaction: last, days_since_last: daysSince, interactions_in_window: recent.length, active_days_in_window: days,
+    counts_in_window: counts, recency, frequency, reciprocity, score, band, one_way: oneWay,
+    note: oneWay ? 'Only one side has been active recently; treat as outreach, not yet a relationship.' : ''};
 }
 
 // ---------- the import pipeline ----------
@@ -263,7 +312,7 @@ function args(argv) {
   for (let i = 0; i < argv.length; i++) { const a = argv[i]; if (a === '--details' || a === '--force' || a === '--help') o[a.slice(2)] = true; else if (['--out', '--now', '--mapping'].includes(a)) { o[a.slice(2)] = argv[++i]; if (o[a.slice(2)] === undefined) throw new ContactError('usage', a + ' needs a value'); } else if (a.startsWith('--')) throw new ContactError('usage', 'unknown option ' + a); else o._.push(a); }
   return o;
 }
-const HELP = `Usage: node tools/contacts.mjs import <file.csv> [--out <folder>] [--now YYYY-MM-DD] [--mapping '{"email":"Work Email"}'] [--details] [--force]
+const HELP = `Usage: node tools/contacts.mjs strength <history.csv> [--now YYYY-MM-DD]   (columns date,direction,type for one relationship; dates and direction only)\n       node tools/contacts.mjs import <file.csv> [--out <folder>] [--now YYYY-MM-DD] [--mapping '{"email":"Work Email"}'] [--details] [--force]
 Reads one local CSV, normalises it, merges certain duplicates, flags possible ones, categorises and stages contacts.
 Prints counts only. With --out it writes cleaned.csv, pipeline.md, duplicates.md and report.json (never over existing files unless --force).
 --details adds emails and phone numbers to pipeline.md and duplicates.md. Nothing is sent anywhere.`;
@@ -271,10 +320,11 @@ export function main(argv, io = {log: console.log, err: console.error}) {
   try {
     const o = args(argv);
     if (o.help || o._.length === 0) { io.log(HELP); return o.help ? 0 : 2; }
-    if (o._[0] !== 'import' || o._.length !== 2) throw new ContactError('usage', 'expected: import <file.csv>');
+    if (!['import', 'strength'].includes(o._[0]) || o._.length !== 2) throw new ContactError('usage', 'expected: import <file.csv> or strength <history.csv>');
     const file = resolve(o._[1]); let st; try { st = statSync(file); } catch { throw new ContactError('file_not_found'); }
     if (!st.isFile()) throw new ContactError('file_not_found');
     if (st.size > LIMITS.maxBytes) throw new ContactError('too_large');
+    if (o._[0] === 'strength') { io.log(JSON.stringify(relationshipStrength(readFileSync(file, 'utf8'), {now: o.now}), null, 2)); return 0; }
     let mapping = {}; if (o.mapping) { try { mapping = JSON.parse(o.mapping); } catch { throw new ContactError('usage', '--mapping must be JSON'); } if (!mapping || typeof mapping !== 'object' || Array.isArray(mapping)) throw new ContactError('usage', '--mapping must be a JSON object'); }
     const outDir = o.out ? checkOutputDir(o.out) : null;
     const files = outDir ? ['cleaned.csv', 'pipeline.md', 'duplicates.md', 'report.json'] : [];

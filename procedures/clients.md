@@ -8,7 +8,7 @@ Use [START-HERE.md](../START-HERE.md). Paste the skill and answer the interview.
 
 ## Claude (claude.ai connector), ChatGPT Plus, Grok, Meta Muse
 
-These clients have connected to a private synthetic deployment through MCP with OAuth in earlier tests (see the matrix for what each did and when; retests after the latest server changes are pending for ChatGPT, Grok and Muse). If an operator has given you a deployment address: add `https://<deployment>/mcp` as a custom connector in the client's own settings, review the consent screen carefully (return address, account, role) and approve. Then ask the assistant to run a check-in. Availability of custom connectors depends on the client, your plan and its settings; check the vendor's own documentation. We cannot promise any particular plan supports it.
+These clients have connected through MCP with OAuth in earlier tests, but compatibility with the current server is not guaranteed for any of them. Verify with one harmless read (`list_accounts`) before relying on it. See the matrix for what each did and when. If an operator has given you a deployment address: add `https://<deployment>/mcp` as a custom connector in the client's own settings, review the consent screen carefully (return address, account, role) and approve. Then ask the assistant to run a check-in. Availability of custom connectors depends on the client, your plan and its settings; check the vendor's own documentation. We cannot promise any particular plan supports it.
 
 ## Claude Code and Codex
 
@@ -17,6 +17,10 @@ Read `AGENTS.md` and `SKILL.md`. Claude Code CLI over MCP has not been tested. U
 ## An assistant that can only send email
 
 Use verified-mailbox commands (see [connected mode](connected-mode.md)). Do not assume your assistant can send mail; many cannot. A person can also send the command mail themselves.
+
+## A Meta Muse agent or another assistant you have not used before
+
+Use [MUSE-QUICKSTART.md](../MUSE-QUICKSTART.md). It lists what to try and what to do if the assistant cannot do it.
 
 ## Human only
 

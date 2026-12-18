@@ -4,7 +4,7 @@ import {readFileSync, mkdtempSync, existsSync, writeFileSync, readdirSync} from 
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {parseCsv, importContacts, cleanedCsv, pipelineMarkdown, duplicatesMarkdown, safeCell, parseDate, nameKey, companyKey, checkOutputDir, main, ContactError, LIMITS} from '../tools/contacts.mjs';
+import {relationshipStrength, parseCsv, importContacts, cleanedCsv, pipelineMarkdown, duplicatesMarkdown, safeCell, parseDate, nameKey, companyKey, checkOutputDir, main, ContactError, LIMITS} from '../tools/contacts.mjs';
 // The fixture stays plain ASCII; invisible and bidirectional characters are injected here so no hidden characters are committed.
 const fixture = readFileSync(new URL('./fixtures/contacts-synthetic.csv', import.meta.url), 'utf8').replace('{{RLO}}', '\u202e').replace('{{PDF}}', '\u202c').replace('{{ZWSP}}', '\u200b');
 const NOW = '2026-12-10';
@@ -129,6 +129,65 @@ test('CLI: prints counts only, writes four files outside the repo, refuses unsaf
   const big = join(dir, 'big.csv'); writeFileSync(big, 'name\n' + 'x'.repeat(LIMITS.maxBytes)); assert.equal(main(['import', big], {log() {}, err: s => errs.push(s)}), 2); assert.match(errs.at(-1), /too_large/);
   const proc = spawnSync(process.execPath, [new URL('../tools/contacts.mjs', import.meta.url).pathname, 'import', csv, '--now', NOW], {encoding: 'utf8'});
   assert.equal(proc.status, 0, proc.stderr); assert.match(proc.stdout, /"contacts_after_merge": 10/);
+});
+
+
+test('limits: 100,000 rows and 25 MB, still bounded', () => {
+  assert.equal(LIMITS.maxRows, 100_000); assert.equal(LIMITS.maxBytes, 25_000_000);
+  assert.throws(() => parseCsv('a\n' + 'x\n'.repeat(100_001)), {code: 'too_many_rows'});
+  assert.equal(parseCsv('a\n' + 'x\n'.repeat(100_000)).length, 100_001, 'exactly the cap is accepted');
+});
+
+test('a large synthetic address book (generated here, not committed) imports quickly and safely', () => {
+  const lines = ['name,email,company,last contact,tags'];
+  for (let i = 0; i < 60_000; i++) lines.push(`Person${i.toString(36)} Surname${(i * 7).toString(36)},user${i}@example.test,Company ${i % 700},2026-0${1 + (i % 9)}-1${i % 9},${i % 5 === 0 ? 'client' : ''}`);
+  const text = lines.join('\n');
+  assert.ok(Buffer.byteLength(text) > 4_000_000, 'larger than the old 2 MB cap');
+  const t0 = Date.now(); const r = run(text); const ms = Date.now() - t0;
+  assert.equal(r.report.rows_read, 60_000); assert.ok(r.report.imported === 60_000);
+  assert.ok(ms < 15_000, 'finished in ' + ms + ' ms');
+  assert.ok(cleanedCsv(r.contacts).length > 1_000_000);
+});
+
+test('a hostile file where every row shares one email does not blow up (linear grouping)', () => {
+  const lines = ['name,email']; for (let i = 0; i < 50_000; i++) lines.push(`Person${i.toString(36)} Same,same@example.test`);
+  const t0 = Date.now(); const r = run(lines.join('\n')); const ms = Date.now() - t0;
+  assert.equal(r.report.contacts_after_merge, 1); assert.deepEqual(r.clusters[0].reasons, ['same email']); assert.equal(r.clusters[0].rows.length, 50_000);
+  assert.ok(ms < 10_000, 'finished in ' + ms + ' ms');
+});
+
+const hist = rows => 'date,direction,type\n' + rows.map(r => r.join(',')).join('\n') + '\n';
+const strength = (rows, now = NOW) => relationshipStrength(hist(rows), {now});
+test('relationship strength: recent, frequent, two-way history is strong', () => {
+  const r = strength([['2026-12-08', 'both', 'meeting'], ['2026-12-01', 'out', 'message'], ['2026-12-02', 'in', 'message'], ['2026-11-20', 'out', 'email'], ['2026-11-21', 'in', 'email'], ['2026-11-01', 'both', 'call']]);
+  assert.equal(r.recency, 40); assert.equal(r.frequency, 24); assert.equal(r.reciprocity, 30); assert.equal(r.score, 94); assert.equal(r.band, 'strong'); assert.equal(r.one_way, false);
+  assert.equal(r.last_interaction, '2026-12-08'); assert.equal(r.days_since_last, 2);
+});
+test('relationship strength: one-way outreach is weak and says so; old history fades; empty is none', () => {
+  const oneWay = strength([['2026-12-09', 'out', 'message'], ['2026-12-05', 'out', 'message'], ['2026-12-01', 'out', 'email']]);
+  assert.equal(oneWay.reciprocity, 0); assert.equal(oneWay.one_way, true); assert.equal(oneWay.score, 56); assert.equal(oneWay.band, 'moderate'); assert.match(oneWay.note, /outreach/);
+  const old = strength([['2025-03-01', 'both', 'meeting']]);
+  assert.equal(old.recency, 0); assert.equal(old.frequency, 0); assert.equal(old.score, 0); assert.equal(old.band, 'faint');
+  assert.equal(strength([]).band, 'none');
+  const balanced = strength([['2026-10-01', 'in', 'message'], ['2026-10-02', 'out', 'message']]); assert.equal(balanced.reciprocity, 30); assert.equal(balanced.recency, 20);
+  const skew = strength([['2026-10-01', 'in', 'message'], ['2026-10-02', 'out', 'message'], ['2026-10-03', 'out', 'message'], ['2026-10-04', 'out', 'message']]); assert.equal(skew.reciprocity, 10);
+});
+test('relationship strength: only date, direction and type are read; bad rows are counted, not guessed', () => {
+  const text = 'date,direction,type,subject,body\n2026-12-01,out,message,Re: invoice,SECRET BODY TEXT\nnot-a-date,out,message,x,y\n2099-01-01,in,message,x,y\n2026-12-02,sideways,message,x,y\n2026-12-03,in,carrier pigeon,x,y\n2026-12-04,in,email,x,y\n';
+  const r = relationshipStrength(text, {now: NOW});
+  assert.deepEqual(r.events_skipped, {bad_date: 1, future_date: 1, bad_direction: 1, bad_type: 1}); assert.equal(r.events_used, 2);
+  assert.doesNotMatch(JSON.stringify(r), /SECRET|invoice|subject|body/, 'content columns never reach the result');
+  assert.throws(() => relationshipStrength('when,who\n1,2', {now: NOW}), {code: 'no_recognisable_columns'});
+  assert.throws(() => relationshipStrength('date,direction\n', {now: 'soon'}), {code: 'invalid_now'});
+  assert.throws(() => relationshipStrength('date,direction\n' + 'x\n'.repeat(LIMITS.maxRows + 1)), {code: 'too_many_rows'});
+  assert.equal(relationshipStrength('date,direction\n2026-12-01,sent\n', {now: NOW}).counts_in_window.message_out, 1, 'type column is optional');
+  assert.equal(JSON.stringify(strength([['2026-12-01', 'out', 'message']])), JSON.stringify(strength([['2026-12-01', 'out', 'message']])), 'deterministic');
+});
+test('CLI strength prints the score for one history file and nothing else', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'strength-')), f = join(dir, 'h.csv'); writeFileSync(f, hist([['2026-12-08', 'both', 'meeting'], ['2026-12-02', 'in', 'message']]));
+  const logs = []; assert.equal(main(['strength', f, '--now', NOW], {log: s => logs.push(s), err() {}}), 0);
+  assert.equal(JSON.parse(logs.join('')).band, 'strong');
+  assert.equal(main(['strength'], {log() {}, err() {}}), 2);
 });
 
 test('the tool is local-only: no network, process or dynamic-code APIs', () => {

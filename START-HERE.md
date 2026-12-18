@@ -26,7 +26,12 @@ The assistant gives you three prioritised actions with drafts (a short follow-up
 
 Come back twice a day for two minutes if you are an individual, or use the weekly review ([worksheets/04-weekly-review.md](worksheets/04-weekly-review.md)). Tell the assistant what actually happened: who replied, who did not, what you agreed. It updates the pipeline and picks the next actions. Save the updated pipeline in your own notes between sessions; a chat assistant may not remember it.
 
+## Want the assistant to keep going on its own?
+
+[Standing-agent mode](procedures/standing-agent.md) sets your assistant up once so that, each time it wakes up (on a schedule, or when you paste "check in"), it checks for a newer version of this skill, reads instructions from Ampgent, refreshes context, does the check-in, records the outcomes and reports. If you were given a Meta Muse or other new agent to use, start with [MUSE-QUICKSTART.md](MUSE-QUICKSTART.md). Before any agent is used with the Ampgent Connect trial, you agree to a short [trial notice](procedures/trial-consent.md) by email.
+
 ## When you are ready for more
 
 - Connected assistants (Claude, ChatGPT, Grok, Muse and others) can read and write your shared notes and tasks and coordinate with your team through Ampgent Connect when an operator has given you access. See [procedures/connected-mode.md](procedures/connected-mode.md) and the [capability matrix](https://github.com/digzoman/ampgent-connect/blob/main/docs/supported-clients.md).
-- Ampgent Connect is a development preview with synthetic data. It is not open to the public yet, and nothing in this repository starts external outreach or promises results.
+- Ampgent Connect is a trusted-user early release: a private deployment for a small group the operator chose. It is not open to the public, and nothing in this repository starts external outreach or promises results.
+- Local files are short-term working memory. The durable record is the Ampgent Connect server, written through the connector or email commands ([record keeping](procedures/record-keeping.md)). Without a connection, nothing is backed up: copy your pipeline somewhere safe.

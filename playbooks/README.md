@@ -22,7 +22,7 @@ Pick one per week based on the goal you confirmed in [worksheet 1](../worksheets
 - Count only real outcomes. Never invent a reply, meeting or result.
 - Respect "no", "not now" and unsubscribe requests. Stop contacting people who ask.
 - Do not mention third parties without their permission. Do not scrape or compile private information.
-- Referrals: you may prepare a draft or checklist. A person submits referrals in the web app and confirms consent; assistants cannot.
+- Referrals: you may prepare a draft or checklist and, with a connection, prepare the referral itself. The person reads the summary, gives their own consent and says yes before anything is confirmed; you never assert consent for them.
 
 ## Outcome-based structure
 
