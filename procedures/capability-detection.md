@@ -5,7 +5,7 @@ Decide what you can actually do before you promise anything. Use evidence, not a
 ## Checks, in order
 
 1. **Do you have any tools at all?** If you cannot name a tool you can call, you are in **manual mode (A)**. Say so and carry on; manual mode is complete and useful by itself.
-2. **Ampgent Connect MCP tools.** Look for tools named like `list_accounts`, `get_context`, `add_note`, `send_request`. If present, call `list_accounts` once. Success means **connected mode (B)**. An authorization error means the human has not completed consent: stop and tell them (see [connected mode](connected-mode.md)).
+2. **Ampgent Connect MCP tools.** Look for tools named like `list_accounts`, `get_context`, `add_note`, `send_request`. If present, call `list_accounts` once. Success means **connected mode (B)**. A `terms_required` error means the person has not yet signed in and accepted the current terms: ask them to do that on the web app first (`start_sign_in` gives the screens). An authorization error means the human has not completed consent: stop and tell them (see [connected mode](connected-mode.md)).
 3. **Mail.** Can you send plain-text mail from the person's own verified address, and are you allowed to? If yes and no MCP, **email commands (C)** are possible. Do not assume a chat assistant can send mail; most cannot.
 4. **HTTPS runtime with a secret store.** If a runtime can make HTTPS calls and inject a secret without showing it to you, the optional helper in [tools/](../tools/README.md) gives you **API mode (D)**.
 5. **A browsing link.** If the person pasted a link that starts a read-only view, you may read it (**E**). It is read-only and you must not paste it elsewhere.

@@ -43,6 +43,9 @@ test('authentication results: pass when visible, fail closed when bad, optional 
   assert.equal(check({}, {auth: 'spf=pass; dkim=fail; dmarc=fail'}).reason, 'auth_failed');
   assert.equal(check({}, {auth: 'spf=softfail; dkim=pass; dmarc=pass'}).reason, 'auth_failed');
   assert.equal(check({}, {auth: 'spf=pass'}).reason, 'auth_failed', 'spf alone is not enough');
+  assert.equal(check({}, {auth: 'spf=pass; dkim=pass'}).reason, 'auth_failed', 'dkim without dmarc is not enough');
+  assert.equal(check({}, {auth: 'dkim=pass; dmarc=none'}).reason, 'auth_failed', 'dmarc must pass');
+  assert.equal(check({}, {auth: {dmarc: 'pass'}}).ok, true);
   assert.equal(check({}, {auth: ''}).reason, 'auth_failed');
   assert.equal(check({}, {auth: 'nothing useful here'}).reason, 'auth_failed');
   assert.equal(check({}, {}, {requireAuth: true}).reason, 'auth_unverified');
@@ -59,7 +62,7 @@ test('expiry, age and clock: expired, too old, future-dated and absurd lifetimes
   assert.equal(check({issued: '2026-12-17T16:00:00Z', expires: '2026-12-18T16:00:00Z'}).reason, 'from_future');
   assert.equal(check({issued: '2026-12-17T15:03:00Z', expires: '2026-12-18T15:00:00Z'}).ok, true, 'small clock skew is tolerated');
   assert.equal(check({issued: '2026-12-17T14:00:00Z', expires: '2026-12-17T13:00:00Z'}).reason, 'bad_lifetime');
-  for (const bad of ['yesterday', '2026-12-17', '2026-12-17 14:00:00', '2026-02-30T10:00:00Z', '2026-12-17T14:00:00+00:00']) assert.equal(check({issued: bad}).reason, 'bad_time', bad);
+  for (const bad of ['2026-12-17T14:00:60Z', '2026-12-17T14:60:00Z', '2026-12-17T24:00:00Z', 'yesterday', '2026-12-17', '2026-12-17 14:00:00', '2026-02-30T10:00:00Z', '2026-12-17T14:00:00+00:00']) assert.equal(check({issued: bad}).reason, 'bad_time', bad);
 });
 
 test('replay: an id already seen is refused, whether the list is an array or a Set', () => {
@@ -86,6 +89,14 @@ test('unknown action, unknown keys and consequential verbs are refused', () => {
   assert.equal(check({to: undefined}).reason, 'missing_key');
   assert.equal(check({}, {}, {recipients: ['owner@example.test']}).ok, true);
   assert.equal(check({}, {}, {recipients: ['someone.else@example.test']}).reason, 'wrong_recipient');
+});
+
+test('COORDINATE is report-only unless authentication was checked and passed', () => {
+  const c = {action: 'COORDINATE', note: undefined, task: 'task_123', step: 'claim'};
+  assert.equal(check(c).report_only, true); assert.equal(check(c).ok, true);
+  assert.equal(check(c, {auth: 'spf=pass; dkim=pass; dmarc=pass'}).report_only, false);
+  assert.equal(check({}).report_only, false, 'other actions are advisory anyway');
+  assert.equal(check({action: 'COORDINATE', note: undefined, task: 'task_123', step: 'complete'}).report_only, true);
 });
 
 test('signature line is reserved: absent, empty or "unsigned" only, anything else fails closed', () => {

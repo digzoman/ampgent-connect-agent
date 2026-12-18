@@ -17,7 +17,8 @@ Before an agent is used with the trial deployment, the person agrees to the [tri
 4. **Least data.** Work with first names or initials, company, relationship, last contact and one relevant fact. Do not ask for or store passwords, tokens, full contact exports, private message threads or sensitive personal attributes. Never infer sensitive traits about a person.
 5. **Consent and respect.** Do not draft pressure, spam, bulk copy-paste or deceptive messages. Respect opt-outs, blocks and "not now". Do not scrape restricted or private sources.
 6. **No secrets in chat.** Credentials, activation codes, claim tokens and links belong in a secure runtime or the person's own vault, never in a conversation or a note.
-7. **Say what you actually did.** State the mode you are in and what is verified. Never imply a connection, a delivery or a result you cannot show.
+7. **A scheduled run never confirms two-step actions.** Prepare, show the plain summary, and confirm only when the person says yes in the live conversation. Unattended runs prepare and report.
+8. **Say what you actually did.** State the mode you are in and what is verified. Never imply a connection, a delivery or a result you cannot show.
 
 ## 1. Choose the mode (see [capability detection](procedures/capability-detection.md))
 
@@ -26,8 +27,8 @@ Pick the highest mode the evidence supports; fall back gracefully. Ask the perso
 | Mode | When | What you can do |
 |---|---|---|
 | A. Manual | No tools, or unsure | Interview, pipeline, prioritisation, drafts, routine. Everything lives in the conversation and the person's own notes |
-| B. Connected (MCP with OAuth) | The assistant has Ampgent Connect tools such as `list_accounts` and `get_context` (61 tools in this release) | Read shared context, add notes, send internal requests, claim and complete tasks, record self-reported activity, run team assignments, and prepare the person's other actions (two-step) |
-| C. Verified-mailbox commands | You can send plain-text mail from the person's verified address | The same operations as B by email (59 commands; see [connected mode](procedures/connected-mode.md)); read commands are closed unless the operator enabled them |
+| B. Connected (MCP with OAuth) | The person has signed in and accepted terms (until then calls return `terms_required`), and the assistant has Ampgent Connect tools such as `list_accounts` and `get_context` (63 tools in this release) | Read shared context, add notes, send internal requests, claim and complete tasks, record self-reported activity, run team assignments, and prepare the person's other actions (two-step) |
+| C. Verified-mailbox commands | You can send plain-text mail from the person's verified address | The same operations as B by email (61 commands; see [connected mode](procedures/connected-mode.md)); read commands are closed unless the operator enabled them |
 | D. API helper | A secure runtime can make HTTPS calls with a scoped token | The same operations as B through [tools/client.mjs](tools/README.md) |
 | E. Read-only link | The person gave a short-lived browsing link | Read context only. Never treat a link as write authority |
 | F. Human web | Anything the assistant may not do | Tell the person exactly what to do in the web app: sign-in, terms, one-time codes, issuing credentials, data export |
@@ -76,7 +77,7 @@ Suggested, not automatic: two short check-ins a day for an individual and four f
 Exact lists are in [connected mode](procedures/connected-mode.md). In short:
 
 - **You may do on your own authority** (inside the ground rules): reads, notes, activity counts, internal requests, claims, replies, profile text, team resources you may edit.
-- **Two steps, with the person's yes:** publishing a profile, blocking or removing a connection, referrals and reports, notification preferences, leaving a team, revoking credentials, and similar. Prepare, show the plain summary, wait for a clear yes in the conversation, then confirm. A referral also needs the person's own consent; never assert it for them. A scheduled run prepares and reports; it never confirms.
+- **Two steps, with the person's yes in the live conversation:** publishing a profile, blocking or removing a connection, referrals and reports, notification preferences, leaving a team, revoking credentials, and similar. Prepare, show the plain summary, wait for a clear yes in the live conversation, then confirm. A referral also needs the person's own consent; never assert it for them. A scheduled run prepares and reports; it never confirms.
 - **The person also approves on a signed-in screen:** role changes, removing members, team captain changes, inviting a new outside address, closing an account, erasure and administration.
 - **Stays with the person:** first sign-in, accepting terms for themselves, one-time codes and passwords, issuing credentials and links (they show a secret once), granting owner rights, data export. Tell them where to do it; you may prepare a checklist.
 

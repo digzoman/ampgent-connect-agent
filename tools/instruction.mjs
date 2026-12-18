@@ -32,14 +32,15 @@ const no = (reason, action = null) => ({ok: false, action, reason});
 function stamp(s) {
   const m = typeof s === 'string' && STAMP.exec(s); if (!m) return null;
   const t = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]), d = new Date(t);
-  return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3] && d.getUTCHours() === +m[4] ? t : null;
+  return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3] && d.getUTCHours() === +m[4] && d.getUTCMinutes() === +m[5] && d.getUTCSeconds() === +m[6] ? t : null;
 }
 function address(from) {
   if (typeof from !== 'string' || from.length > 320 || BAD_CHARS.test(from)) return null;
   const angle = /<([^<>]+)>\s*$/.exec(from.trim()), a = (angle ? angle[1] : from).trim().toLowerCase();
   return /^[a-z0-9._%+-]{1,64}@[a-z0-9.-]{1,255}\.[a-z]{2,}$/.test(a) ? a : null;
 }
-// Accepts the text of an Authentication-Results header (or an object {spf, dkim, dmarc}).
+// Accepts the text of the RECEIVING server's own Authentication-Results header (or an object {spf, dkim, dmarc}).
+// Never pass text taken from the message body or from a header the sender could have set.
 function authPasses(auth) {
   let r = {};
   if (typeof auth === 'string') { for (const m of auth.matchAll(/\b(spf|dkim|dmarc)=([a-z]+)/gi)) { const k = m[1].toLowerCase(), v = m[2].toLowerCase(); r[k] = r[k] && r[k] !== v ? 'conflict' : v; } }
@@ -47,7 +48,7 @@ function authPasses(auth) {
   else return false;
   const seen = ['spf', 'dkim', 'dmarc'].filter(k => r[k] !== undefined);
   if (!seen.length || seen.some(k => r[k] !== 'pass' && r[k] !== 'none' && r[k] !== 'neutral')) return false; // fail, softfail, temperror, conflict...
-  return r.dmarc === 'pass' || r.dkim === 'pass';
+  return r.dmarc === 'pass'; // DMARC must pass; DKIM alone is not enough
 }
 
 // Parse the body into {key: string}. Only blank lines and key="JSON string" lines are allowed.
@@ -75,7 +76,8 @@ export function parseBody(body) {
  * Validate one message. Nothing is executed or stored here.
  * message: {from, subject, body, auth?}
  * options: {senders: [addresses], maxAgeHours, now (ISO string or Date), seen: Set|Array of ids already used, recipients?: [strings the `to` line may be], requireAuth?: boolean}
- * Returns {ok, action, reason} and, when ok, also {id, issued, expires, note?, task?, step?, version?, auth_checked, untrusted: true}.
+ * Returns {ok, action, reason} and, when ok, also {id, issued, expires, note?, task?, step?, version?, auth_checked, report_only, untrusted: true}.
+ * report_only is true for COORDINATE when authentication was not checked: report it to the owner, do not claim or complete anything.
  */
 export function validateInstruction(message = {}, options = {}) {
   const senders = (options.senders ?? []).map(s => String(s).trim().toLowerCase()).filter(Boolean);
@@ -116,6 +118,8 @@ export function validateInstruction(message = {}, options = {}) {
   if (seen.has(f.id)) return no('duplicate_id', action);
   const res = {ok: true, action, reason: 'accepted', id: f.id, issued: f.issued, expires: f.expires, auth_checked: authChecked, untrusted: true};
   for (const k of ['note', 'task', 'step', 'version']) if (f[k] !== undefined && f[k] !== '') res[k] = f[k];
+  // Without checked authentication a sender address alone is weak evidence: a COORDINATE message may be reported to the owner, never acted on.
+  res.report_only = action === 'COORDINATE' && !authChecked;
   return res;
 }
 
