@@ -2,9 +2,11 @@
 
 Keep one log per playbook run (usually a week). Real counts only; leave a line blank rather than guess. Do not record private details about people; use first name and initial.
 
-| Date | Action taken | Who (first name, initial) | Channel | Sent by you? | Outcome so far | Next step and date |
-|---|---|---|---|---|---|---|
-| 2026-12-10 | Follow-up note | Sam K. | email | yes | no reply yet | check again 2026-12-17 |
+| Date | Action taken | Who (first name, initial) | Channel | `approval_status` | `send_status` | Outcome so far | Next step and date |
+|---|---|---|---|---|---|---|---|
+| 2026-12-10 | Follow-up note | Sam K. | email | approved | sent_by_person | no reply yet | check again 2026-12-17 |
+
+`approval_status` is `draft`, `approved` or `rejected`. `send_status` is `not_sent`, `sent_by_person`, `replied` or `bounced`. The owner sets both; see [worksheet 2](02-relationship-pipeline.md). "Sent by you" in earlier versions is now `send_status`.
 
 ## End of run
 
@@ -14,4 +16,4 @@ Keep one log per playbook run (usually a week). Real counts only; leave a line b
 - What you will change next run, in one sentence:
 - Anyone to move to Dormant, Closed or Do Not Contact:
 
-Connected assistants can keep the same log as a note and record the real totals with the self-reported activity tool. They must use your counts, not their own estimates.
+Connected assistants can keep the same log as notes in the [`OUTCOME v1` shape](../procedures/record-keeping.md) and record the real totals with the self-reported activity tool. They must use your counts, not their own estimates.

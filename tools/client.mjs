@@ -1,4 +1,4 @@
-// Optional, dependency-free client for the synthetic preview. No external sends.
+// Optional, dependency-free client for an authorized Ampgent Connect deployment. No external sends.
 export class ConnectError extends Error {
   constructor(status, code, retryAfter = null) {
     super(`Ampgent Connect request failed (${status}, ${code})`);

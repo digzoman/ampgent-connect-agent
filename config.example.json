@@ -1,8 +1,9 @@
 {
-  "skill_version": "0.2.0-preview.1",
+  "skill_version": "0.9.0",
   "mode": "manual",
   "api_origin": null,
   "account_id": null,
+  "agent_label": "my-agent-1",
   "timezone": "UTC",
   "individual_checkins_per_day": 2,
   "active_team_checkins_per_day": 4,
@@ -10,5 +11,8 @@
   "outbound_ceiling_per_day": 10,
   "introduction_ceiling_per_week": 3,
   "external_sending": "explicit_approval_only",
-  "store_private_context": false
+  "store_private_context": false,
+  "instruction_senders": [],
+  "instruction_recipients": [],
+  "instruction_max_age_hours": 24
 }

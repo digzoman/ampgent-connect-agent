@@ -14,9 +14,24 @@ Keep 10 to 25 relationships. This is a working list, not a database. Use first n
 
 ## Template (copy as a table or as lines)
 
-| Person | Company or role | How you know them | Stage | Last real contact | Why it matters | Next step and date |
-|---|---|---|---|---|---|---|
-| Alex R. | Operations lead, mid-size logistics firm | Worked together on a project in 2024 | Dormant | 2025-03 | Their team buys scheduling software | Share a short article on route planning; ask how it is going (by Friday) |
+| Person | Company or role | How you know them | Stage | Last real contact | Strength | Why it matters | Next step and date | Draft `approval_status` | `send_status` |
+|---|---|---|---|---|---|---|---|---|---|
+| Alex R. | Operations lead, mid-size logistics firm | Worked together on a project in 2024 | Dormant | 2025-03 | faint | Their team buys scheduling software | Share a short article on route planning; ask how it is going (by Friday) | draft | not_sent |
+
+## Draft status fields
+
+Every draft you hold for a person carries two fields. The owner decides the first; the owner reports the second. The assistant never sets `approved` or marks something sent on its own.
+
+| Field | Values | Meaning |
+|---|---|---|
+| `approval_status` | `draft`, `approved`, `rejected` | `draft` = written, not yet reviewed; `approved` = the owner reviewed it and is happy to send it; `rejected` = the owner does not want it (keep a one-line reason) |
+| `send_status` | `not_sent`, `sent_by_person`, `replied`, `bounced` | `not_sent` = nothing has gone out; `sent_by_person` = the owner says they sent it; `replied` = the person answered; `bounced` = it did not arrive |
+
+A draft can only move to `sent_by_person` after it is `approved`. `replied` and `bounced` come from what the owner sees. Only these status words (never the draft text) go into the server record.
+
+## Strength column
+
+Optional. Use the band from [relationship strength](../procedures/relationship-strength.md) (strong, moderate, weak, faint, none), worked out from dates and direction only. It helps choose the kind of next step; it never overrules a "no" or a do-not-contact.
 
 ## Rules of thumb
 

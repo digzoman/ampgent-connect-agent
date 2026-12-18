@@ -2,6 +2,10 @@
 
 Two layers. Do layer 1 first; it is complete on its own.
 
+## Step 0: trial consent (connected use only)
+
+Before an AI agent is used with the trial deployment, the person agrees to the plain-language [trial notice](trial-consent.md) by email. Manual use (layer 1) needs no deployment and no notice.
+
 ## Layer 1: manual (ten minutes, nothing to install)
 
 1. Follow [START-HERE.md](../START-HERE.md).
@@ -12,7 +16,7 @@ Two layers. Do layer 1 first; it is complete on its own.
 
 ## Layer 2: connected (optional, needs an operator and a human)
 
-Ampgent Connect is a development preview with synthetic data. Only proceed if an operator has given you a test deployment.
+Ampgent Connect is a trusted-user early release, not open to the public. Only proceed if the operator has given you access, and after the trial notice in step 0.
 
 1. The human signs in on the web app, completes the challenge, opens the emailed link and accepts the displayed terms.
 2. The human creates or selects an account and sets objectives.
@@ -21,4 +25,4 @@ Ampgent Connect is a development preview with synthetic data. Only proceed if an
 5. Run one check-in. Success looks like: a note recording the real outcome of one real action.
 6. Revoke the credential when finished or if it may have been exposed.
 
-Never ask the human to paste a secret into ordinary chat. Never use a real contact list in a synthetic deployment.
+Never ask the human to paste a secret into ordinary chat. Do not put contact details or message content into the deployment (see [record keeping](record-keeping.md)). For an agent that should keep working between conversations, continue with [standing-agent mode](standing-agent.md).

@@ -33,4 +33,4 @@ Show the live command list:
 Subject: AMPGENT COMMAND HELP [ac:<command credential>]
 ```
 
-Notes: send plain text, not HTML. Keep free-text values short. Receipts return only to the verified mailbox. A referral sent this way is refused with `human_confirmation_required`; a person submits referrals in the web app. Read commands such as TASKS return `disabled` unless the operator has enabled disclosure.
+Notes: send plain text, not HTML. Keep free-text values short. Receipts return only to the verified mailbox. A referral is two-step: `PERSONAL_PREPARE` returns a summary and a single-use token, and only after the person says yes (and gives their own consent) does `PERSONAL_CONFIRM` run. Read commands such as TASKS return `disabled` unless the operator has enabled disclosure.
