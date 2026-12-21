@@ -4,7 +4,7 @@ For a person who has been given an AI agent, such as a Meta Muse agent, and want
 
 ## 0. Agree to the trial notice (first, before anything else)
 
-Your operator emails you a short trial notice. It says this is a trial, what the operator is not responsible for, and that you stay responsible for reviewing what your agent does. Reply to that email (use Reply, so the notice is quoted below your answer) with `I AGREE` on its own line **above** the quoted text and do not edit the quoted text. A reply that does not quote the notice will not count. Details: [trial consent](procedures/trial-consent.md). Do not use the agent with Ampgent Connect until this is done.
+Your agent first gives you a plain overview and asks whether you want to continue. It then shows you the [0.9 trial notice](docs/trial-notice.md) and a mailto link to the Ampgent consent inbox. Read the notice, ask questions, and, if you agree, press **Send** from your own mailbox. Tell the agent you pressed Send; the operator checks the inbox and confirms receipt. Do not use the agent with Ampgent Connect until both confirmations are in. Details: [trial consent](procedures/trial-consent.md).
 
 ## 1. What to paste
 

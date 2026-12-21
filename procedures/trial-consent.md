@@ -1,4 +1,4 @@
-# Trial consent by email (do this first)
+# Trial consent by mailto link (do this first)
 
 Before anyone uses an AI agent with this skill on the trial deployment, the person agrees to a short, plain trial notice by email. It says this is a trial, what the operator is not responsible for, and that the person stays responsible for reviewing what their agent does. The notice text is [docs/trial-notice.md](../docs/trial-notice.md). It is not lawyer-reviewed.
 
@@ -6,18 +6,25 @@ This is a record that the person saw and agreed to the exact text. It is not a s
 
 ## Steps (the operator, or the owner for their own team)
 
-1. **Make the email.** `node tools/consent.mjs make` prints a subject and a body. The body holds the notice between `-----BEGIN NOTICE-----` and `-----END NOTICE-----`, a notice id (`TN-` and 12 characters) and a SHA-256 fingerprint of the text, and tells the person to reply with `I AGREE` on its own line above the quoted text, without editing it.
-2. **Send it yourself** from the operator's mailbox to the person's address. An agent does not send this mail.
-3. **The person replies** with `I AGREE` above the quoted notice. If they have a question or do not agree, they say so in words and nothing is recorded.
-4. **Check the reply.** Save the reply body to a file and run:
+1. **Give a plain overview and ask whether to continue.** Explain that this is an early trial, the operator's limits, and the person's responsibility for reviewing the agent. Do not start consent until the person wants to continue.
+2. **Show the notice.** Show the full [0.9 trial notice](../docs/trial-notice.md) and answer questions. If they still want to continue, create a link using a private operator config based on [config.example.json](../config.example.json). Set `consent_to` to the Ampgent consent inbox. `consent_notice_url` defaults to the stable public notice page and may be changed by the operator.
+
+```bash
+node tools/consent.mjs link --config config.local.json
+```
+
+Give the teammate the printed mailto link. It opens a draft to the consent inbox with subject `I agree to Ampgent Connect terms version 0.9` and a short agreement, notice id, SHA-256 fingerprint, and full-notice link. The person presses **Send** from their own mailbox. The agent never sends it. Share the printed plain-text body if their mail app ignores mailto links.
+
+3. **Wait for receipt.** The agent asks the teammate to confirm they pressed Send. The operator checks the consent inbox and confirms receipt to the agent. The agent does no Ampgent Connect work until both confirmations are present. A teammate's statement alone is not receipt, and an operator's receipt alone does not confirm the teammate chose to send.
+4. **Keep the record.** The operator records the notice id, fingerprint, sender and receipt time in a private log outside the Git checkout. The link does not send or verify mail. The operator checks the actual inbox message and confirms that its notice id and fingerprint match the values printed by the tool.
+
+The helper's `make` and `verify` commands remain available for existing workflows. `make` prints the full quoted-notice email; `verify` checks that legacy reply format and is not part of the new mailto flow:
 
 ```bash
 node tools/consent.mjs verify --reply reply.txt --from "<sender address as shown in the mail app>" --sender "<the person's address>"
 ```
 
-It prints one JSON line. `ok: true` only if all of these hold: the sender matches the expected address; the quoted notice is exactly the original (same id, same words, nothing added, removed or reworded; line wrapping and quote marks do not matter); and `I AGREE` appears on its own line, in the person's own words, above the quoted block. It refuses edited, missing, truncated, doubled or extra-clause notices, forwarded mail, other senders, empty replies, and a phrase that only appears inside the quoted text. A refusal gives a short reason such as `notice_edited` or `agreement_missing`.
-5. **Keep the record.** On success the line includes `record`: one line of JSON with the notice id, the fingerprint, the sender and the time. Append it to the operator's own log. Keep that log private, outside any Git checkout.
-6. **Only then** set the person up: [MUSE-QUICKSTART.md](../MUSE-QUICKSTART.md), [standing-agent mode](standing-agent.md), [onboarding](onboarding.md).
+5. **Only then** set the person up: [MUSE-QUICKSTART.md](../MUSE-QUICKSTART.md), [standing-agent mode](standing-agent.md), [onboarding](onboarding.md).
 
 If the notice text changes, the id and fingerprint change, and earlier agreements stay valid only for the earlier text. Ask again for the new one.
 

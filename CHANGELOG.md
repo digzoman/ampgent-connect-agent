@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased: consent link
+
+- Replaced the operator-sent long notice email and quoted-reply path with a short mailto consent link. Added `consent_to` (operator configured, no default) and `consent_notice_url` (stable public notice URL default), plus `node tools/consent.mjs link`. The legacy `make` and `verify` commands remain available.
+- The agent waits for the teammate to say they pressed Send and for the operator to confirm receipt before doing any Ampgent Connect work.
+
 ## 0.9.0 — 2026-12-17
 
 First release for use on the trusted-user team deployment. Not a public release; Ampgent Connect itself stays closed to the public.
