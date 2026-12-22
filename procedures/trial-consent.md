@@ -7,7 +7,7 @@ This is a record that the person saw and agreed to the exact text. It is not a s
 ## Steps (the operator, or the owner for their own team)
 
 1. **Give a plain overview and ask whether to continue.** Explain that this is an early trial, the operator's limits, and the person's responsibility for reviewing the agent. Do not start consent until the person wants to continue.
-2. **Show the notice.** Show the full [0.9 trial notice](../docs/trial-notice.md) and answer questions. If they still want to continue, create a link using a private operator config based on [config.example.json](../config.example.json). `consent_to` defaults to the Ampgent consent inbox (consent@connect.ampgent.com); set it only to use a different inbox. `consent_notice_url` defaults to the stable public notice page and may be changed by the operator.
+2. **Show the notice.** Show the full [0.9 trial notice](../docs/trial-notice.md) and answer questions. If they still want to continue, create a link using a private operator config based on [config.example.json](../config.example.json). `consent_to` defaults to the Ampgent consent inbox (consent@connect.ampgent.com); set it only to use a different inbox. `channel` defaults to `stable` and selects the notice page on `main`, `beta` or `edge`. The copied config sets `consent_notice_url` to `null`, so it follows the selected channel. Keep `consent_notice_sha256` equal to the normalized text fingerprint in the example; the helper refuses to make a link if its local notice text does not match that fingerprint. If an operator changes the notice text, update and review the fingerprint with it.
 
 ```bash
 node tools/consent.mjs link --config config.local.json

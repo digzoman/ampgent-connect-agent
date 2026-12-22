@@ -8,6 +8,8 @@ You do not need Ampgent Connect, a server, GitHub, MCP or a paid AI subscription
 >
 > [paste the contents of SKILL.md here, or the link https://github.com/digzoman/ampgent-connect-agent/blob/main/SKILL.md if your assistant can open links]
 
+Public and general users should use the `stable` channel (`main`). Invited testers should use `beta`; internal team users should use `edge`. See [release channels](docs/release-channels.md).
+
 If your assistant cannot open links, open [SKILL.md](SKILL.md) in a browser and paste its text.
 
 ## Step 2. Answer the interview (about 10 minutes)

@@ -9,6 +9,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {resolve, dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {validateConfig} from './config.mjs';
 
 export const BEGIN = '-----BEGIN NOTICE-----', END = '-----END NOTICE-----';
 export const AGREE = 'I AGREE';
@@ -123,7 +124,8 @@ export function main(argv, io = {log: console.log, err: console.error}) {
     if (cmd === 'make') { const m = make({notice, id: o.id}); io.log('Subject: ' + m.subject + '\n\n' + m.body); return 0; }
     if (cmd === 'link') {
       if (!o.config) { io.err('consent: missing --config'); return 2; }
-      const config = JSON.parse(readFileSync(resolve(o.config), 'utf8'));
+      const config = validateConfig(JSON.parse(readFileSync(resolve(o.config), 'utf8')));
+      if (sha256(notice) !== config.consent_notice_sha256) { io.err('consent: notice fingerprint mismatch'); return 2; }
       const m = link({notice, id: o.id, to: config.consent_to ?? DEFAULT_CONSENT_TO, noticeUrl: config.consent_notice_url ?? DEFAULT_NOTICE_URL});
       io.log('Mailto: ' + m.url + '\n\nPlain-text body:\n' + m.body);
       return 0;
