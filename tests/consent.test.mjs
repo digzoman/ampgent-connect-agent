@@ -122,7 +122,7 @@ test('CLI: make prints the email, verify returns a record and exit codes', () =>
 });
 
 test('link: notice URL must be a real https address', () => {
-  for (const bad of ['https://', 'https:///x', 'http://example.test/x', 'https://user:pw@example.test/x', 'https://localhost/x', 'javascript:alert(1)']) assert.throws(() => link({notice: NOTICE, to: 'consent@example.test', noticeUrl: bad}), /invalid link configuration/, bad);
+  for (const bad of ['https://', 'https:///x', 'http://example.test/x', 'https://user:pw@example.test/x', 'https://localhost/x', 'javascript:alert(1)', 'https://example.test/x\nCc: a@b.test', 'https://example.test/\r\nx', 'https://exam\tple.test/x', 'https://example.test/a b']) assert.throws(() => link({notice: NOTICE, to: 'consent@example.test', noticeUrl: bad}), /invalid link configuration/, bad);
 });
 
 test('the tool is local-only', () => {

@@ -50,7 +50,7 @@ export function make({notice, id} = {}) {
   return {id: nid, hash, subject: `Trial notice ${nid}: reply ${AGREE} to agree`, body};
 }
 
-function validHttps(u) { try { const x = new URL(u); return x.protocol === 'https:' && /^[a-z0-9]([a-z0-9.-]*[a-z0-9])?\.[a-z]{2,}$/i.test(x.hostname) && !x.username && !x.password; } catch { return false; } }
+function validHttps(u) { if (typeof u !== 'string' || /[\u0000-\u0020\u007f-\u009f\u2028\u2029]/.test(u)) return false; try { const x = new URL(u); return x.protocol === 'https:' && /^[a-z0-9]([a-z0-9.-]*[a-z0-9])?\.[a-z]{2,}$/i.test(x.hostname) && !x.username && !x.password; } catch { return false; } }
 
 /** Build a percent-encoded mailto link. Recipient is intentionally operator-configured. */
 export function link({notice, id, to, noticeUrl = DEFAULT_NOTICE_URL} = {}) {
