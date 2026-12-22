@@ -13,7 +13,7 @@ This is a record that the person saw and agreed to the exact text. It is not a s
 node tools/consent.mjs link --config config.local.json
 ```
 
-Give the teammate the printed mailto link. It opens a draft to the consent inbox with subject `I agree to Ampgent Connect terms version 0.9` and a short agreement, notice id, SHA-256 fingerprint, and full-notice link. The person presses **Send** from their own mailbox. The agent never sends it. Share the printed plain-text body if their mail app ignores mailto links.
+Give the teammate the printed mailto link. It opens a draft to the consent inbox with subject `I agree to the Ampgent Connect trial notice version 0.9` and a short agreement, notice id, SHA-256 fingerprint, and full-notice link. The person presses **Send** from their own mailbox. The agent never sends it. Share the printed plain-text body if their mail app ignores mailto links.
 
 3. **Wait for receipt.** The agent asks the teammate to confirm they pressed Send. The operator checks the consent inbox and confirms receipt to the agent. The agent does no Ampgent Connect work until both confirmations are present. A teammate's statement alone is not receipt, and an operator's receipt alone does not confirm the teammate chose to send.
 4. **Keep the record.** The operator records the notice id, fingerprint, sender and receipt time in a private log outside the Git checkout. The link does not send or verify mail. The operator checks the actual inbox message and confirms that its notice id and fingerprint match the values printed by the tool.

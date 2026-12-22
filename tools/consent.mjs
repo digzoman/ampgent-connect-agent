@@ -50,19 +50,21 @@ export function make({notice, id} = {}) {
   return {id: nid, hash, subject: `Trial notice ${nid}: reply ${AGREE} to agree`, body};
 }
 
+function validHttps(u) { try { const x = new URL(u); return x.protocol === 'https:' && /^[a-z0-9]([a-z0-9.-]*[a-z0-9])?\.[a-z]{2,}$/i.test(x.hostname) && !x.username && !x.password; } catch { return false; } }
+
 /** Build a percent-encoded mailto link. Recipient is intentionally operator-configured. */
 export function link({notice, id, to, noticeUrl = DEFAULT_NOTICE_URL} = {}) {
   const recipient = address(to);
-  if (!recipient || typeof noticeUrl !== 'string' || !/^https:\/\//.test(noticeUrl) || BAD.test(noticeUrl)) throw new Error('consent: invalid link configuration');
+  if (!recipient || typeof noticeUrl !== 'string' || !validHttps(noticeUrl) || BAD.test(noticeUrl)) throw new Error('consent: invalid link configuration');
   const base = make({notice, id});
-  const subject = 'I agree to Ampgent Connect terms version 0.9';
+  const subject = 'I agree to the Ampgent Connect trial notice version 0.9';
   const body = [
-    'I agree to Ampgent Connect terms version 0.9.',
+    'I agree to the Ampgent Connect trial notice version 0.9.',
     `Notice ID: ${base.id}`,
     `Notice SHA-256: ${base.hash}`,
     `Full notice: ${noticeUrl}`
   ].join('\n');
-  const url = `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const url = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   if (url.length >= 2000) throw new Error('consent: mailto URL exceeds 1999 characters');
   return {id: base.id, hash: base.hash, subject, body, url};
 }

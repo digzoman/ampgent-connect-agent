@@ -27,13 +27,13 @@ test('make: markers, id, hash and the reply instruction', () => {
 test('link: short encoded mailto carries the exact subject, agreement, id, fingerprint and notice URL', () => {
   const m = link({notice: NOTICE, to: 'consent@example.test'});
   assert.equal(m.id, 'TN-1f404b190b7e');
-  assert.equal(m.subject, 'I agree to Ampgent Connect terms version 0.9');
+  assert.equal(m.subject, 'I agree to the Ampgent Connect trial notice version 0.9');
   assert.ok(m.url.length < 2000);
-  assert.match(m.url, /^mailto:consent%40example\.test\?/);
+  assert.match(m.url, /^mailto:consent@example\.test\?/);
   const params = new URL(m.url).searchParams;
   assert.equal(params.get('subject'), m.subject);
   assert.equal(params.get('body'), m.body);
-  assert.match(m.body, /^I agree to Ampgent Connect terms version 0\.9\.$/m);
+  assert.match(m.body, /^I agree to the Ampgent Connect trial notice version 0\.9\.$/m);
   assert.ok(m.body.includes('Notice ID: ' + m.id));
   assert.ok(m.body.includes('Notice SHA-256: ' + m.hash));
   assert.ok(m.body.includes('Full notice: ' + DEFAULT_NOTICE_URL));
@@ -114,10 +114,14 @@ test('CLI: make prints the email, verify returns a record and exit codes', () =>
   const out = []; const io = {log: s => out.push(s), err: s => out.push('ERR ' + s)};
   assert.equal(main(['make'], io), 0); assert.match(out.at(-1), new RegExp(BEGIN)); assert.ok(out.at(-1).includes(mail.id));
   assert.equal(main(['link', '--config', cfg], io), 0); assert.match(out.at(-1), /^Mailto: mailto:/); assert.match(out.at(-1), /Plain-text body:/); assert.ok(out.at(-1).includes(mail.id));
-  writeFileSync(cfg, JSON.stringify({})); assert.equal(main(['link', '--config', cfg], io), 0); assert.ok(out.at(-1).includes('consent%40connect.ampgent.com') || out.at(-1).includes('consent@connect.ampgent.com'), 'default consent inbox'); writeFileSync(cfg, JSON.stringify({consent_to: 'not-an-address'})); assert.equal(main(['link', '--config', cfg], io), 2);
+  writeFileSync(cfg, JSON.stringify({})); assert.equal(main(['link', '--config', cfg], io), 0); assert.ok(out.at(-1).includes('mailto:consent@connect.ampgent.com?'), 'default consent inbox'); writeFileSync(cfg, JSON.stringify({consent_to: 'not-an-address'})); assert.equal(main(['link', '--config', cfg], io), 2);
   assert.equal(main(['verify', '--reply', f, '--from', SENDER, '--sender', SENDER, '--now', NOW], io), 0); assert.equal(JSON.parse(out.at(-1)).ok, true);
   assert.equal(main(['verify', '--reply', f, '--from', 'x@example.test', '--sender', SENDER], io), 1); assert.equal(JSON.parse(out.at(-1)).reason, 'sender_mismatch');
   assert.equal(main(['verify', '--reply', f], io), 2); assert.equal(main(['nope'], io), 2); assert.equal(main(['--help'], io), 0);
+});
+
+test('link: notice URL must be a real https address', () => {
+  for (const bad of ['https://', 'https:///x', 'http://example.test/x', 'https://user:pw@example.test/x', 'https://localhost/x', 'javascript:alert(1)']) assert.throws(() => link({notice: mail.notice ?? NOTICE_FOR_LINK, to: 'consent@example.test', noticeUrl: bad}), /invalid link configuration/, bad);
 });
 
 test('the tool is local-only', () => {
