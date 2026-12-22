@@ -55,6 +55,7 @@ function validHttps(u) { try { const x = new URL(u); return x.protocol === 'http
 /** Build a percent-encoded mailto link. Recipient is intentionally operator-configured. */
 export function link({notice, id, to, noticeUrl = DEFAULT_NOTICE_URL} = {}) {
   const recipient = address(to);
+  if (recipient && /[%?&#]/.test(recipient)) throw new Error('consent: invalid link configuration');
   if (!recipient || typeof noticeUrl !== 'string' || !validHttps(noticeUrl) || BAD.test(noticeUrl)) throw new Error('consent: invalid link configuration');
   const base = make({notice, id});
   const subject = 'I agree to the Ampgent Connect trial notice version 0.9';

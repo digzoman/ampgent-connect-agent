@@ -39,6 +39,7 @@ test('link: short encoded mailto carries the exact subject, agreement, id, finge
   assert.ok(m.body.includes('Full notice: ' + DEFAULT_NOTICE_URL));
   assert.throws(() => link({notice: NOTICE}), /invalid link configuration/);
   assert.throws(() => link({notice: NOTICE, to: 'not-an-address'}), /invalid link configuration/);
+  assert.throws(() => link({notice: NOTICE, to: 'a%40b@example.test'}), /invalid link configuration/);
 });
 
 test('verify: a clean reply with I AGREE above the quoted notice is accepted and yields a one-line record', () => {
@@ -121,7 +122,7 @@ test('CLI: make prints the email, verify returns a record and exit codes', () =>
 });
 
 test('link: notice URL must be a real https address', () => {
-  for (const bad of ['https://', 'https:///x', 'http://example.test/x', 'https://user:pw@example.test/x', 'https://localhost/x', 'javascript:alert(1)']) assert.throws(() => link({notice: mail.notice ?? NOTICE_FOR_LINK, to: 'consent@example.test', noticeUrl: bad}), /invalid link configuration/, bad);
+  for (const bad of ['https://', 'https:///x', 'http://example.test/x', 'https://user:pw@example.test/x', 'https://localhost/x', 'javascript:alert(1)']) assert.throws(() => link({notice: NOTICE, to: 'consent@example.test', noticeUrl: bad}), /invalid link configuration/, bad);
 });
 
 test('the tool is local-only', () => {
