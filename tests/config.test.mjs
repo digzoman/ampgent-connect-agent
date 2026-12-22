@@ -35,15 +35,21 @@ test('standing-agent update check maps stable to main', () => {
   assert.doesNotMatch(doc, /raw\.githubusercontent\.com\/digzoman\/ampgent-connect-agent\/<channel>/);
 });
 
-test('unknown channels, malformed configuration and invalid notice URL are rejected', () => {
+test('unknown channels and malformed configuration are rejected', () => {
   for (const channel of ['main', 'preview', '', null, 1]) assert.throws(() => validateConfig({channel}), /release channel/);
   for (const value of [null, [], 'stable']) assert.throws(() => validateConfig(value), /configuration/);
-  assert.throws(() => validateConfig({consent_notice_url: 'http://example.test'}), /notice URL/);
 });
 
-test('an explicit valid operator notice URL is preserved with the expected notice fingerprint', () => {
-  const url = 'https://example.test/notice';
-  assert.equal(validateConfig({channel: 'beta', consent_notice_url: url, consent_notice_sha256: NOTICE_HASH}).consent_notice_url, url);
+test('a stale explicit notice URL is replaced with the selected channel URL', () => {
+  assert.equal(
+    validateConfig({channel: 'beta', consent_notice_url: 'https://github.com/digzoman/ampgent-connect-agent/blob/main/docs/trial-notice.md', consent_notice_sha256: NOTICE_HASH}).consent_notice_url,
+    'https://github.com/digzoman/ampgent-connect-agent/blob/beta/docs/trial-notice.md'
+  );
+});
+
+test('the edge branch VERSION carries the edge channel suffix', () => {
+  const version = readFileSync(fileURLToPath(new URL('../VERSION', import.meta.url)), 'utf8').trim();
+  assert.match(version, /^\d+\.\d+\.\d+-edge$/);
 });
 
 test('notice fingerprints are required and must be lowercase SHA-256 hex', () => {
