@@ -2,6 +2,8 @@
 
 For a person who has been given an AI agent, such as a Meta Muse agent, and wants it to work with the Ampgent Connect skill. About 20 minutes. We do not know exactly what every agent can do, so each step says what to try and what to do if it cannot.
 
+Use the channel matching your invitation: public and general users use `stable` (`main`), invited testers use `beta`, and internal team users use `edge`. Keep the channel in private configuration; see [release channels](docs/release-channels.md). Team-facing standing-agent instructions are in the [edge branch](https://github.com/digzoman/ampgent-connect-agent/blob/edge/procedures/standing-agent.md).
+
 ## 0. Agree to the trial notice (first, before anything else)
 
 Your agent first gives you a plain overview and asks whether you want to continue. It then shows you the [0.9 trial notice](docs/trial-notice.md) and a mailto link to the Ampgent consent inbox. Read the notice, ask questions, and, if you agree, press **Send** from your own mailbox. Tell the agent you pressed Send; the operator checks the inbox and confirms receipt. Do not use the agent with Ampgent Connect until both confirmations are in. Details: [trial consent](procedures/trial-consent.md).

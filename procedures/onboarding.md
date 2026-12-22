@@ -2,6 +2,8 @@
 
 Two layers. Do layer 1 first; it is complete on its own.
 
+Public and general users follow the stable `main` branch. Invited testers use `beta`; internal team use follows `edge`. See [release channels](../docs/release-channels.md). Team-facing standing-agent instructions are available on the [edge branch](https://github.com/digzoman/ampgent-connect-agent/blob/edge/procedures/standing-agent.md).
+
 ## Step 0: trial consent (connected use only)
 
 Before an AI agent is used with the trial deployment, the person agrees to the plain-language [trial notice](trial-consent.md) by email. Manual use (layer 1) needs no deployment and no notice.

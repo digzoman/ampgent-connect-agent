@@ -4,6 +4,7 @@ import {readFileSync, mkdtempSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {make, link, verify, normalize, sha256, noticeFromDoc, main, BEGIN, END, DEFAULT_NOTICE_URL} from '../tools/consent.mjs';
+import {validateConfig} from '../tools/config.mjs';
 
 const NOTICE = noticeFromDoc();
 const SENDER = 'person@example.test', NOW = '2026-12-17T15:00:00Z';
@@ -123,6 +124,26 @@ test('CLI: make prints the email, verify returns a record and exit codes', () =>
 
 test('link: notice URL must be a real https address', () => {
   for (const bad of ['https://', 'https:///x', 'http://example.test/x', 'https://user:pw@example.test/x', 'https://localhost/x', 'javascript:alert(1)', 'https://example.test/x\nCc: a@b.test', 'https://example.test/\r\nx', 'https://exam\tple.test/x', 'https://example.test/a b']) assert.throws(() => link({notice: NOTICE, to: 'consent@example.test', noticeUrl: bad}), /invalid link configuration/, bad);
+});
+
+test('channel-specific consent links preserve the notice ID and fingerprint', () => {
+  const links = ['edge', 'beta', 'stable'].map(channel => {
+    const config = validateConfig({channel});
+    const branch = channel === 'stable' ? 'main' : channel;
+    assert.match(config.consent_notice_url, new RegExp(`/blob/${branch}/docs/trial-notice\\.md$`));
+    return link({notice: NOTICE, to: 'consent@example.test', noticeUrl: config.consent_notice_url});
+  });
+  assert.deepEqual(links.map(x => x.id), [mail.id, mail.id, mail.id]);
+  assert.deepEqual(links.map(x => x.hash), [mail.hash, mail.hash, mail.hash]);
+});
+
+test('CLI link uses the configured channel branch', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'consent-channel-'));
+  const configPath = join(dir, 'config.json');
+  writeFileSync(configPath, JSON.stringify({channel: 'beta', consent_to: 'consent@example.test'}));
+  let output = '';
+  assert.equal(main(['link', '--config', configPath], {log: x => {output = x;}, err: () => {}}), 0);
+  assert.match(output, /blob\/beta\/docs\/trial-notice\.md/);
 });
 
 test('the tool is local-only', () => {

@@ -7,7 +7,7 @@ This is a record that the person saw and agreed to the exact text. It is not a s
 ## Steps (the operator, or the owner for their own team)
 
 1. **Give a plain overview and ask whether to continue.** Explain that this is an early trial, the operator's limits, and the person's responsibility for reviewing the agent. Do not start consent until the person wants to continue.
-2. **Show the notice.** Show the full [0.9 trial notice](../docs/trial-notice.md) and answer questions. If they still want to continue, create a link using a private operator config based on [config.example.json](../config.example.json). `consent_to` defaults to the Ampgent consent inbox (consent@connect.ampgent.com); set it only to use a different inbox. `consent_notice_url` defaults to the stable public notice page and may be changed by the operator.
+2. **Show the notice.** Show the full [0.9 trial notice](../docs/trial-notice.md) and answer questions. If they still want to continue, create a link using a private operator config based on [config.example.json](../config.example.json). `consent_to` defaults to the Ampgent consent inbox (consent@connect.ampgent.com); set it only to use a different inbox. `channel` defaults to `stable` and selects the notice page on `main`, `beta` or `edge`. `consent_notice_url` defaults to that channel's public notice page and may be changed by the operator.
 
 ```bash
 node tools/consent.mjs link --config config.local.json
