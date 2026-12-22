@@ -6,6 +6,11 @@
 - The consent helper now chooses the notice URL from the configured channel and checks the normalized local notice text against the configured SHA-256 fingerprint before creating a link. The notice text and ID remain the same across channels unless the notice version changes.
 - No release was cut; no private team or personal data was added.
 
+## Unreleased: network onboarding
+
+- Added an ordered owner setup for WhatsApp, required email, contacts and LinkedIn, with skippable optional channels and local-first contact handling.
+- Added explicit per-channel risk acceptance before automated WhatsApp or LinkedIn use and linked the procedure from both getting-started guides.
+
 ## Unreleased: consent link
 
 - Replaced the operator-sent long notice email and quoted-reply path with a short mailto consent link. Added `consent_to` (defaults to the Ampgent consent inbox consent@connect.ampgent.com; the operator may override it) and `consent_notice_url` (stable public notice URL default), plus `node tools/consent.mjs link`. The legacy `make` and `verify` commands remain available.
