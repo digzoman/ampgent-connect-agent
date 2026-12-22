@@ -13,6 +13,7 @@ import {fileURLToPath} from 'node:url';
 export const BEGIN = '-----BEGIN NOTICE-----', END = '-----END NOTICE-----';
 export const AGREE = 'I AGREE';
 export const LIMITS = Object.freeze({maxNoticeChars: 6000, maxReplyBytes: 200_000});
+export const DEFAULT_CONSENT_TO = 'consent@connect.ampgent.com';
 export const DEFAULT_NOTICE_URL = 'https://github.com/digzoman/ampgent-connect-agent/blob/main/docs/trial-notice.md';
 const BAD = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u00AD\u200B-\u200F\u2028\u2029\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]/;
 
@@ -120,7 +121,7 @@ export function main(argv, io = {log: console.log, err: console.error}) {
     if (cmd === 'link') {
       if (!o.config) { io.err('consent: missing --config'); return 2; }
       const config = JSON.parse(readFileSync(resolve(o.config), 'utf8'));
-      const m = link({notice, id: o.id, to: config.consent_to, noticeUrl: config.consent_notice_url ?? DEFAULT_NOTICE_URL});
+      const m = link({notice, id: o.id, to: config.consent_to ?? DEFAULT_CONSENT_TO, noticeUrl: config.consent_notice_url ?? DEFAULT_NOTICE_URL});
       io.log('Mailto: ' + m.url + '\n\nPlain-text body:\n' + m.body);
       return 0;
     }

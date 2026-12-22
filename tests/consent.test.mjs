@@ -114,7 +114,7 @@ test('CLI: make prints the email, verify returns a record and exit codes', () =>
   const out = []; const io = {log: s => out.push(s), err: s => out.push('ERR ' + s)};
   assert.equal(main(['make'], io), 0); assert.match(out.at(-1), new RegExp(BEGIN)); assert.ok(out.at(-1).includes(mail.id));
   assert.equal(main(['link', '--config', cfg], io), 0); assert.match(out.at(-1), /^Mailto: mailto:/); assert.match(out.at(-1), /Plain-text body:/); assert.ok(out.at(-1).includes(mail.id));
-  writeFileSync(cfg, JSON.stringify({})); assert.equal(main(['link', '--config', cfg], io), 2);
+  writeFileSync(cfg, JSON.stringify({})); assert.equal(main(['link', '--config', cfg], io), 0); assert.ok(out.at(-1).includes('consent%40connect.ampgent.com') || out.at(-1).includes('consent@connect.ampgent.com'), 'default consent inbox'); writeFileSync(cfg, JSON.stringify({consent_to: 'not-an-address'})); assert.equal(main(['link', '--config', cfg], io), 2);
   assert.equal(main(['verify', '--reply', f, '--from', SENDER, '--sender', SENDER, '--now', NOW], io), 0); assert.equal(JSON.parse(out.at(-1)).ok, true);
   assert.equal(main(['verify', '--reply', f, '--from', 'x@example.test', '--sender', SENDER], io), 1); assert.equal(JSON.parse(out.at(-1)).reason, 'sender_mismatch');
   assert.equal(main(['verify', '--reply', f], io), 2); assert.equal(main(['nope'], io), 2); assert.equal(main(['--help'], io), 0);
