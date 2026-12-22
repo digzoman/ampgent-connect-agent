@@ -32,6 +32,8 @@ Come back twice a day for two minutes if you are an individual, or use the weekl
 
 [Standing-agent mode](procedures/standing-agent.md) sets your assistant up once so that, each time it wakes up (on a schedule, or when you paste "check in"), it checks for a newer version of this skill, reads instructions from Ampgent, refreshes context, does the check-in, records the outcomes and reports. If you were given a Meta Muse or other new agent to use, start with [MUSE-QUICKSTART.md](MUSE-QUICKSTART.md). Before any agent is used with the Ampgent Connect trial, you agree to a short [trial notice](procedures/trial-consent.md) by email.
 
+For a connected networking setup, follow [network tool onboarding](procedures/onboarding.md#network-tools): WhatsApp, required email, contacts, then LinkedIn. WhatsApp and LinkedIn automation each require the risk notice and your explicit acceptance first.
+
 ## When you are ready for more
 
 - Connected assistants (Claude, ChatGPT, Grok, Muse and others) can read and write your shared notes and tasks and coordinate with your team through Ampgent Connect when an operator has given you access. See [procedures/connected-mode.md](procedures/connected-mode.md) and the [capability matrix](https://github.com/digzoman/ampgent-connect/blob/main/docs/supported-clients.md).

@@ -1,6 +1,6 @@
 # Onboarding
 
-Two layers. Do layer 1 first; it is complete on its own.
+Two layers. Do layer 1 first; it is complete on its own. For a connected networking setup, walk the owner through [network tools](#network-tools) in order. Ask the owner to mark each step connected or skipped; never infer a connection from an account name, invitation or available tool.
 
 Public and general users follow the stable `main` branch. Invited testers use `beta`; internal team use follows `edge`. See [release channels](../docs/release-channels.md). Team-facing standing-agent instructions are available on the [edge branch](https://github.com/digzoman/ampgent-connect-agent/blob/edge/procedures/standing-agent.md).
 
@@ -28,3 +28,22 @@ Ampgent Connect is a trusted-user early release, not open to the public. Only pr
 6. Revoke the credential when finished or if it may have been exposed.
 
 Never ask the human to paste a secret into ordinary chat. Do not put contact details or message content into the deployment (see [record keeping](record-keeping.md)). For an agent that should keep working between conversations, continue with [standing-agent mode](standing-agent.md).
+
+## Network tools
+
+Use this checklist after the owner has chosen to set up their networking tools. Explain that the owner connects each service using an authorized connector or their own provider settings. Do not claim a service is connected until a harmless check succeeds. Keep a simple status for each step: `connected`, `skipped`, or `not available`.
+
+1. **WhatsApp (optional).** Ask whether the owner wants WhatsApp available. Before enabling or making any automated use of it, show the risk notice below and get the owner's explicit acceptance for WhatsApp. If they decline or cannot connect it, mark it skipped or not available and continue.
+2. **Email (required).** Help the owner connect the email account they choose, using an authorized email integration. Confirm it with a harmless read. Email is the minimum for completing connected network setup. If the owner skips email or it is unavailable, stop connected network setup and continue in [manual mode](../START-HERE.md); do not treat other connected tools as a substitute.
+3. **Contacts.** Offer either an authorized Google Contacts connection, or a local export such as Apple Contacts processed with the [local contact import tool](contact-import.md). The owner chooses what to share. Contact exports stay in the owner's local workspace and must not be uploaded to Ampgent Connect or committed to the repository. If neither option is available, mark this step skipped and continue with the owner's manually supplied, minimal context.
+4. **LinkedIn (optional).** Ask whether the owner wants LinkedIn available. Before enabling or making any automated use of it, show the risk notice below and get the owner's explicit acceptance for LinkedIn. If they decline or cannot connect it, mark it skipped or not available and finish with the tools that are connected.
+
+### Risk notice for automated WhatsApp or LinkedIn use
+
+Show this notice before enabling automated access to either channel, even if the owner accepted it for the other channel:
+
+> Automated access or activity on WhatsApp or LinkedIn may violate that provider's rules or trigger limits, restrictions or suspension of your account. Check the current rules for your account and region. You can skip automated use of either channel and still continue with email and contacts. Do you understand this risk and explicitly accept it for **[WhatsApp or LinkedIn]**?
+
+Proceed with automated use for that channel only after the owner clearly says yes in the live conversation. Record only the channel and acceptance status in the working checklist. If they decline, are unsure, or the provider's rules are unclear, do not enable automated use; mark that channel skipped and continue. This acceptance does not authorize sending messages or override the skill's draft-first rules.
+
+At the end, report which steps are connected, skipped or unavailable. Do not include contact lists, message content, credentials or private links in the report.

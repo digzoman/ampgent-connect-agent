@@ -38,6 +38,8 @@ Whichever you use, a scheduled agent only prepares and reports. It does not send
 
 ## 4. First-day checklist
 
+For network tools, follow [network tool onboarding](procedures/onboarding.md#network-tools) in order: WhatsApp, required email, contacts, LinkedIn. Mark each step connected, skipped or not available. Email is required for connected network setup; if it is skipped or unavailable, continue in manual mode. Accept the risk notice separately before any automated WhatsApp or LinkedIn use.
+
 - [ ] Trial notice agreed by email, and the operator has the record.
 - [ ] Agent told the ground rules and the skill (step 1) and reports its mode.
 - [ ] Connection tested with one harmless read, or manual mode chosen on purpose.
