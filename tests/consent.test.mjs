@@ -7,6 +7,7 @@ import {make, link, verify, normalize, sha256, noticeFromDoc, main, BEGIN, END, 
 import {validateConfig} from '../tools/config.mjs';
 
 const NOTICE = noticeFromDoc();
+const NOTICE_HASH = '1f404b190b7eb0d570f0beab082361d4f03a51f695a756d1b128ca460dc049ad';
 const SENDER = 'person@example.test', NOW = '2026-12-17T15:00:00Z';
 const mail = make({notice: NOTICE});
 const quote = (text, depth = 1) => text.split('\n').map(l => '>'.repeat(depth) + ' ' + l).join('\n');
@@ -112,11 +113,11 @@ test('verify: double agreement is accepted once, and nothing throws on odd input
 
 test('CLI: make prints the email, verify returns a record and exit codes', () => {
   const dir = mkdtempSync(join(tmpdir(), 'consent-')), f = join(dir, 'reply.txt'), cfg = join(dir, 'config.json'); writeFileSync(f, reply('I AGREE').body);
-  writeFileSync(cfg, JSON.stringify({consent_to: 'consent@example.test'}));
+  writeFileSync(cfg, JSON.stringify({consent_to: 'consent@example.test', consent_notice_sha256: NOTICE_HASH}));
   const out = []; const io = {log: s => out.push(s), err: s => out.push('ERR ' + s)};
   assert.equal(main(['make'], io), 0); assert.match(out.at(-1), new RegExp(BEGIN)); assert.ok(out.at(-1).includes(mail.id));
   assert.equal(main(['link', '--config', cfg], io), 0); assert.match(out.at(-1), /^Mailto: mailto:/); assert.match(out.at(-1), /Plain-text body:/); assert.ok(out.at(-1).includes(mail.id));
-  writeFileSync(cfg, JSON.stringify({})); assert.equal(main(['link', '--config', cfg], io), 0); assert.ok(out.at(-1).includes('mailto:consent@connect.ampgent.com?'), 'default consent inbox'); writeFileSync(cfg, JSON.stringify({consent_to: 'not-an-address'})); assert.equal(main(['link', '--config', cfg], io), 2);
+  writeFileSync(cfg, JSON.stringify({consent_notice_sha256: NOTICE_HASH})); assert.equal(main(['link', '--config', cfg], io), 0); assert.ok(out.at(-1).includes('mailto:consent@connect.ampgent.com?'), 'default consent inbox'); writeFileSync(cfg, JSON.stringify({consent_to: 'not-an-address', consent_notice_sha256: NOTICE_HASH})); assert.equal(main(['link', '--config', cfg], io), 2);
   assert.equal(main(['verify', '--reply', f, '--from', SENDER, '--sender', SENDER, '--now', NOW], io), 0); assert.equal(JSON.parse(out.at(-1)).ok, true);
   assert.equal(main(['verify', '--reply', f, '--from', 'x@example.test', '--sender', SENDER], io), 1); assert.equal(JSON.parse(out.at(-1)).reason, 'sender_mismatch');
   assert.equal(main(['verify', '--reply', f], io), 2); assert.equal(main(['nope'], io), 2); assert.equal(main(['--help'], io), 0);
@@ -128,22 +129,32 @@ test('link: notice URL must be a real https address', () => {
 
 test('channel-specific consent links preserve the notice ID and fingerprint', () => {
   const links = ['edge', 'beta', 'stable'].map(channel => {
-    const config = validateConfig({channel});
+    const config = validateConfig({channel, consent_notice_sha256: NOTICE_HASH});
     const branch = channel === 'stable' ? 'main' : channel;
     assert.match(config.consent_notice_url, new RegExp(`/blob/${branch}/docs/trial-notice\\.md$`));
     return link({notice: NOTICE, to: 'consent@example.test', noticeUrl: config.consent_notice_url});
   });
   assert.deepEqual(links.map(x => x.id), [mail.id, mail.id, mail.id]);
   assert.deepEqual(links.map(x => x.hash), [mail.hash, mail.hash, mail.hash]);
+  assert.equal(sha256(NOTICE), NOTICE_HASH, 'every channel URL must show the exact text fingerprint used by the consent helper');
 });
 
 test('CLI link uses the configured channel branch', () => {
   const dir = mkdtempSync(join(tmpdir(), 'consent-channel-'));
   const configPath = join(dir, 'config.json');
-  writeFileSync(configPath, JSON.stringify({channel: 'beta', consent_to: 'consent@example.test'}));
+  writeFileSync(configPath, JSON.stringify({channel: 'beta', consent_to: 'consent@example.test', consent_notice_sha256: NOTICE_HASH}));
   let output = '';
   assert.equal(main(['link', '--config', configPath], {log: x => {output = x;}, err: () => {}}), 0);
   assert.match(output, /blob\/beta\/docs\/trial-notice\.md/);
+});
+
+test('CLI refuses to generate a link when the verified local text differs from the configured channel fingerprint', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'consent-mismatch-'));
+  const configPath = join(dir, 'config.json');
+  writeFileSync(configPath, JSON.stringify({channel: 'beta', consent_to: 'consent@example.test', consent_notice_sha256: '0'.repeat(64)}));
+  const errors = [];
+  assert.equal(main(['link', '--config', configPath], {log: () => {}, err: x => errors.push(x)}), 2);
+  assert.deepEqual(errors, ['consent: notice fingerprint mismatch']);
 });
 
 test('the tool is local-only', () => {

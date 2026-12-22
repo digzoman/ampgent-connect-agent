@@ -3,7 +3,7 @@
 ## Unreleased: release channels
 
 - Added the `edge`, `beta` and `stable` channel setting (default `stable`), channel-specific standing-agent update checks and onboarding guidance, plus the public release-channel reference. The skill version is unchanged; channel suffixes apply to release tags only.
-- The consent helper now chooses the notice URL from the configured channel. The notice text and ID remain the same across channels unless the notice version changes.
+- The consent helper now chooses the notice URL from the configured channel and checks the normalized local notice text against the configured SHA-256 fingerprint before creating a link. The notice text and ID remain the same across channels unless the notice version changes.
 - No release was cut; no private team or personal data was added.
 
 ## Unreleased: consent link

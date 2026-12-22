@@ -10,5 +10,7 @@ export function validateConfig(value = {}) {
   let parsed;
   try { parsed = new URL(noticeUrl); } catch { throw new TypeError('Invalid consent notice URL'); }
   if (parsed.protocol !== 'https:' || !parsed.hostname || parsed.username || parsed.password || parsed.search || parsed.hash) throw new TypeError('Invalid consent notice URL');
-  return {...value, channel, consent_notice_url: noticeUrl};
+  const noticeHash = value.consent_notice_sha256;
+  if (typeof noticeHash !== 'string' || !/^[a-f0-9]{64}$/.test(noticeHash)) throw new TypeError('Invalid consent notice fingerprint');
+  return {...value, channel, consent_notice_url: noticeUrl, consent_notice_sha256: noticeHash};
 }

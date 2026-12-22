@@ -125,6 +125,7 @@ export function main(argv, io = {log: console.log, err: console.error}) {
     if (cmd === 'link') {
       if (!o.config) { io.err('consent: missing --config'); return 2; }
       const config = validateConfig(JSON.parse(readFileSync(resolve(o.config), 'utf8')));
+      if (sha256(notice) !== config.consent_notice_sha256) { io.err('consent: notice fingerprint mismatch'); return 2; }
       const m = link({notice, id: o.id, to: config.consent_to ?? DEFAULT_CONSENT_TO, noticeUrl: config.consent_notice_url ?? DEFAULT_NOTICE_URL});
       io.log('Mailto: ' + m.url + '\n\nPlain-text body:\n' + m.body);
       return 0;
