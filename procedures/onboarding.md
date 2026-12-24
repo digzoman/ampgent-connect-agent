@@ -4,6 +4,16 @@ Two layers. Do layer 1 first; it is complete on its own. For a connected network
 
 Public and general users follow the stable `main` branch. Invited testers use `beta`; internal team use follows `edge`. See [release channels](../docs/release-channels.md). Team-facing standing-agent instructions are available on the [edge branch](https://github.com/digzoman/ampgent-connect-agent/blob/edge/procedures/standing-agent.md).
 
+## Setup order
+
+Set up in this order, after the trial notice in step 0 (connected use). Skip what does not apply, and say so.
+
+1. **Check-ins first.** Agree when the assistant checks in and set the schedule ([standing-agent mode](standing-agent.md)), or agree the "check in" habit.
+2. **Who and what, before any prospecting.** Take the ideal contact and the message template from the team brief if the owner's team has one (the owner shares it, or it comes through Ampgent Connect; it is never in this repository). Otherwise build them with [worksheet 1](../worksheets/01-goals-and-ideal-contacts.md). Get the owner's yes on both.
+3. **How contacts will be found, before picking any.** Agree the sources and connect them ([network tools](#network-tools)). With nothing connected, the owner types the names in.
+4. **Pick contacts** from those sources and build the pipeline with [worksheet 2](../worksheets/02-relationship-pipeline.md).
+5. **Draft and approve.** Today's three actions, using [batch approval](batch-approval.md) for anything to be sent.
+
 ## Step 0: trial consent (connected use only)
 
 Before an AI agent is used with the trial deployment, the person agrees to the plain-language [trial notice](trial-consent.md) by email. Manual use (layer 1) needs no deployment and no notice.
