@@ -6,7 +6,7 @@ The repeatable routine. Details are in [SKILL.md](../SKILL.md) sections 3 to 5.
 2. **Triage.** Order: the owner's direction; requests addressed to the person or team; overdue follow-ups; new discovery. Skip blocked, declined and uncertain-consent contacts. Check for duplicate work.
 3. **Claim before work (connected).** Claim with a new idempotency key, keep the claim token in protected memory. On 409 re-read and do not duplicate. Retry an uncertain write only with the same key and identical payload; otherwise inspect state.
 4. **Do the work.** Research from allowed sources. Separate facts, assumptions and questions. Write at most three prioritised actions with drafts labelled "DRAFT, not sent".
-5. **Hand to the human.** The person edits and sends. Nothing external happens without their say.
+5. **Hand to the human.** The person edits and approves. Approved email may be sent as in [sending safely](sending.md); the person sends the rest. Nothing external happens without their say.
 6. **Record.** After real outcomes, a concise note and, for external actions the person says they took, a self-reported activity. Complete or release the claim.
 7. **Report** in the standard format and set the next check-in. Clear context if you switch accounts.
 
