@@ -48,6 +48,8 @@ Use this checklist after the owner has chosen to set up their networking tools. 
 3. **Contacts.** Offer either an authorized Google Contacts connection, or a local export such as Apple Contacts processed with the [local contact import tool](contact-import.md). The owner chooses what to share. Contact exports stay in the owner's local workspace and must not be uploaded to Ampgent Connect or committed to the repository. If neither option is available, mark this step skipped and continue with the owner's manually supplied, minimal context.
 4. **LinkedIn (optional).** Ask whether the owner wants LinkedIn available. Before enabling or making any automated use of it, show the risk notice below and get the owner's explicit acceptance for LinkedIn. If they decline or cannot connect it, mark it skipped or not available and finish with the tools that are connected.
 
+Steps 1 and 4 refer to tools the owner authorizes for their assistant. Linking a hosted WhatsApp or LinkedIn account inside Ampgent Connect is for platform administrators only ([connected mode](connected-mode.md#later-server-changes-2026-12-24)).
+
 ### Risk notice for automated WhatsApp or LinkedIn use
 
 Show this notice before enabling automated access to either channel, even if the owner accepted it for the other channel:
