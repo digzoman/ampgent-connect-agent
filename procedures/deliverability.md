@@ -6,9 +6,9 @@ For outreach you send from the person's own mailbox. It adds to [sending safely]
 
 The numbers are cautious starting points of ours, not any provider's limits or promises. A provider's maximum is not a target.
 
-- Start with about 10 new outreach emails a day or fewer, especially from a new or rarely used address or domain.
+- Start with about 10 outreach emails a day or fewer, follow-ups included, especially from a new or rarely used address or domain.
 - If replies are normal and nothing below goes wrong, add about 5 a day each week. Stay at about 30 a day or fewer.
-- Count follow-ups too, and send few of them.
+- Send few follow-ups.
 - Keep the gaps in [sending safely](sending.md#pace). Do not send a whole day's mail in one burst where you can avoid it.
 - Put into a batch only what fits today's volume.
 
@@ -24,7 +24,7 @@ The numbers are cautious starting points of ours, not any provider's limits or p
 - Use addresses you found at a source you can name or that the person already has. Do not guess address patterns or use bought lists.
 - A hard bounce (the address does not exist) means never send there again. If several messages bounce or are refused, stop the batch and tell the person.
 - Honour an opt-out as soon as you see it, and keep a do-not-contact list so it holds in later batches.
-- Follow the anti-spam law that applies to the recipient; see [finding contacts](finding-contacts.md). This is not legal advice.
+- Follow the anti-spam law that applies to the recipient; see [finding contacts](finding-contacts.md). For commercial email, Canada's anti-spam law (CASL) generally also requires consent (express or implied), identifying the sender with a contact address, and a way to unsubscribe that is honoured within 10 business days. This is not legal advice.
 
 ## Own domain
 
