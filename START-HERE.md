@@ -18,9 +18,9 @@ There are three branches to choose from. Pick one before you start.
 
 > You are my B2B networking coach. Follow the "AI B2B Networking Skill" below. Work only from what I type. You have no tools, no internet unless I say so, and no ability to send anything. Never invent people, companies, replies or results. If you are unsure, say so and ask me one question. First, interview me with the goal worksheet (section 1) one question at a time, then build my pipeline (section 2), then give me today's three actions and drafts I can review and send myself.
 >
-> [paste the contents of SKILL.md here, or the link https://github.com/digzoman/ampgent-connect-agent/blob/main/SKILL.md if your assistant can open links]
+> [paste the contents of SKILL.md here, or the link https://github.com/digzoman/ampgent-connect-agent/blob/edge/SKILL.md if your assistant can open links]
 
-If you chose `beta` or `edge`, change `main` in this link to that branch name before pasting.
+This link points at the `edge` branch. If you chose another branch, change `edge` in this link to that branch name before pasting.
 
 If your assistant cannot open links, open [SKILL.md](SKILL.md) in a browser and paste its text.
 
