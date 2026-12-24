@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.3-edge (2026-12-24): email deliverability
+
+- New [email deliverability](procedures/deliverability.md) guidance for outreach from the owner's own mailbox: cautious volume, message content, bounces, opt-outs, SPF/DKIM/DMARC and warning signs. Linked from [sending safely](procedures/sending.md).
+- Guidance only: the helpers, ground rules and approval requirements are unchanged.
+
 ## 0.9.2-edge (2026-12-24): coaching messages are format v1
 
 - [Instructions from Ampgent](procedures/instructions-from-ampgent.md#coaching-messages-from-the-server): server coaching messages now follow format v1, replacing the 0.9.1-edge note that they do not. Accepted only if the owner lists the sender; advice only.
