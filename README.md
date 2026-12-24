@@ -1,3 +1,5 @@
+> **This branch is not in use right now. If you're here and weren't told to use a different branch, something is probably wrong. Check our email or ask us.**
+
 # Ampgent Connect Agent
 
 **AI B2B Networking Skill, 0.9.0.** A free, portable set of instructions, worksheets and playbooks that turns any AI chat assistant (or a person with a notebook) into a practical B2B networking and business-development coach. It needs no server, no GitHub account, no MCP and no paid AI subscription. When an operator has given you access to an Ampgent Connect deployment, the same routine can also read and record shared notes and tasks, which makes it much more useful for teams.
