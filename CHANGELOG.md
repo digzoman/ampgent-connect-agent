@@ -11,6 +11,10 @@
 - Added an ordered owner setup for WhatsApp, required email, contacts and LinkedIn, with skippable optional channels and local-first contact handling.
 - Added explicit per-channel risk acceptance before automated WhatsApp or LinkedIn use and linked the procedure from both getting-started guides.
 
+## Unreleased: which branch to use
+
+- The entry files now name the `main`, `beta` and `edge` branches. Use `main` if unsure, or another branch if an email from us specifically tells you to. The person chooses; an agent asks its owner.
+
 ## Unreleased: consent link
 
 - Replaced the operator-sent long notice email and quoted-reply path with a short mailto consent link. Added `consent_to` (defaults to the Ampgent consent inbox consent@connect.ampgent.com; the operator may override it) and `consent_notice_url` (stable public notice URL default), plus `node tools/consent.mjs link`. The legacy `make` and `verify` commands remain available.
@@ -58,7 +62,6 @@ Documentation only; the client utility is unchanged. Clarifies that inbound emai
 ## 0.1.0-preview.1 — 2026-12-09
 
 Initial portable skill, manual procedures, optional workspace, four draft-first playbooks and dependency-free HTTPS utility. API examples target authorized synthetic preview only. GET fixture, live client compatibility, email fallback, directory/referrals and MCP limitations documented. No application release, automatic scheduler or external sending.
-
 
 ## Integration evidence update (2026-12-09)
 
