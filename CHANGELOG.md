@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased: which branch to use
+
+- The entry files now name the `main`, `beta` and `edge` branches. Use `main` if unsure, or another branch if an email from us specifically tells you to. The person chooses; an agent asks its owner.
+
 ## Unreleased: consent link
 
 - Replaced the operator-sent long notice email and quoted-reply path with a short mailto consent link. Added `consent_to` (defaults to the Ampgent consent inbox consent@connect.ampgent.com; the operator may override it) and `consent_notice_url` (stable public notice URL default), plus `node tools/consent.mjs link`. The legacy `make` and `verify` commands remain available.
