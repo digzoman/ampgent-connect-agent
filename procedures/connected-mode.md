@@ -79,13 +79,13 @@ Source: the server's screen-action parity audit. "Prepare" means the agent start
 - Issuing API credentials, email-command credentials and browser links, because each shows a secret once.
 - Granting someone owner rights.
 - Creating an account, inviting someone to register, and exporting their data (no agent path today).
-- Re-granting LinkedIn access, and linking a hosted LinkedIn or WhatsApp account (platform administrators only; see below).
+- Linking a hosted LinkedIn or WhatsApp account (only a platform administrator who also owns that account; see below).
 
 Whatever a screen allows the person, the agent's path has the same limits and no extra consent. The 0.9 rule is simple: prepare, show the summary, confirm only on the person's yes in the live conversation, and a scheduled run never confirms two-step actions ([standing-agent mode](standing-agent.md)).
 
 ## Later server changes (2026-12-24)
 
-- **Hosted account linking is for platform administrators only.** `start_linkedin_connection` / `LINKEDIN_START` and `start_whatsapp_connection` / `WHATSAPP_START` refuse everyone else, including account owners (`platform_admin_required`). Tell the owner to ask their operator.
+- **Hosted account linking is for platform administrators only.** `start_linkedin_connection` / `LINKEDIN_START` and `start_whatsapp_connection` / `WHATSAPP_START` work only for a platform administrator who also owns that account; anyone else is refused (owners who are not administrators get `platform_admin_required`). Tell the owner to ask their operator.
 - **Owners can disconnect, in two steps.** `prepare_disconnect_linkedin_provider` then `confirm_disconnect_linkedin_provider`, or the `..._whatsapp_provider` pair; by email `LINKEDIN_DISCONNECT_PREPARE` / `LINKEDIN_DISCONNECT_CONFIRM` and the `WHATSAPP_` pair. Show the summary and confirm only on the owner's yes in the live conversation. This is a local disconnect: Ampgent stops reading, but nothing is deleted or changed at LinkedIn or WhatsApp.
 - **Team lead lists are not available yet.** Their tools and `TEAM_LEAD` commands appear in `tools/list` and `HELP`, but the feature is switched off. Do not offer or use them; a call returns `disabled`.
 - **Coaching messages:** see [instructions from Ampgent](instructions-from-ampgent.md#coaching-messages-from-the-server).
