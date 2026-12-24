@@ -2,6 +2,18 @@
 
 You do not need Ampgent Connect, a server, GitHub, MCP or a paid AI subscription to get value from this skill. A free chat assistant and a note-taking app are enough. Everything below works on information you choose to type in.
 
+## Which branch to use
+
+This repository has three branches. Pick one before you start.
+
+| Branch | Who it is for | Start here |
+|---|---|---|
+| `main` | General use (stable) | [START-HERE.md on main](https://github.com/digzoman/ampgent-connect-agent/blob/main/START-HERE.md) |
+| `beta` | Invited testers | [START-HERE.md on beta](https://github.com/digzoman/ampgent-connect-agent/blob/beta/START-HERE.md) |
+| `edge` | Our internal team | [START-HERE.md on edge](https://github.com/digzoman/ampgent-connect-agent/blob/edge/START-HERE.md) |
+
+**If you're not sure, use `main`.** If you've been specifically instructed in an email from us to use one of the other branches, use that one. Links to files on GitHub may point to `main`, so if you picked another branch, open the same file on that branch. An agent that is already set up on a branch stays on it until its owner changes it.
+
 ## Step 1. Paste this into any AI chat
 
 > You are my B2B networking coach. Follow the "AI B2B Networking Skill" below. Work only from what I type. You have no tools, no internet unless I say so, and no ability to send anything. Never invent people, companies, replies or results. If you are unsure, say so and ask me one question. First, interview me with the goal worksheet (section 1) one question at a time, then build my pipeline (section 2), then give me today's three actions and drafts I can review and send myself.

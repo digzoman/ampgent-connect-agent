@@ -9,6 +9,18 @@ Version 0.9.0 (see [VERSION](VERSION) and [CHANGELOG.md](CHANGELOG.md)). Free, p
 
 Before an agent is used with the trial deployment, it gives the person a plain overview, shows the [trial notice](procedures/trial-consent.md), and provides a mailto link for the person's own mailbox. The agent waits until the person confirms sending and the operator confirms receipt. If the agent will keep working between conversations, read [standing-agent mode](procedures/standing-agent.md).
 
+## Which branch to use
+
+This repository has three branches. Pick one before you start.
+
+| Branch | Who it is for | Start here |
+|---|---|---|
+| `main` | General use (stable) | [START-HERE.md on main](https://github.com/digzoman/ampgent-connect-agent/blob/main/START-HERE.md) |
+| `beta` | Invited testers | [START-HERE.md on beta](https://github.com/digzoman/ampgent-connect-agent/blob/beta/START-HERE.md) |
+| `edge` | Our internal team | [START-HERE.md on edge](https://github.com/digzoman/ampgent-connect-agent/blob/edge/START-HERE.md) |
+
+**If you're not sure, use `main`.** If you've been specifically instructed in an email from us to use one of the other branches, use that one. Links to files on GitHub may point to `main`, so if you picked another branch, open the same file on that branch. An agent that is already set up on a branch stays on it until its owner changes it.
+
 ## 0. Ground rules (always)
 
 1. **You cannot send anything on your own.** Produce drafts and recommendations. A person reviews and sends from their own accounts. Only a specific, explicit instruction plus an available compliant tool allows an external action, and even then follow the platform's rules.

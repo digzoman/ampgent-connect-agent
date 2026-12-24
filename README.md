@@ -4,6 +4,18 @@
 
 Trusted-user early release. Ampgent Connect itself runs as a private deployment for a small group the operator chose; it is not open to the public. Nothing in this repository sends messages, performs outreach or promises results.
 
+## Which branch to use
+
+This repository has three branches. Pick one before you start.
+
+| Branch | Who it is for | Start here |
+|---|---|---|
+| `main` | General use (stable) | [START-HERE.md on main](https://github.com/digzoman/ampgent-connect-agent/blob/main/START-HERE.md) |
+| `beta` | Invited testers | [START-HERE.md on beta](https://github.com/digzoman/ampgent-connect-agent/blob/beta/START-HERE.md) |
+| `edge` | Our internal team | [START-HERE.md on edge](https://github.com/digzoman/ampgent-connect-agent/blob/edge/START-HERE.md) |
+
+**If you're not sure, use `main`.** If you've been specifically instructed in an email from us to use one of the other branches, use that one. Links to files on GitHub may point to `main`, so if you picked another branch, open the same file on that branch. An agent that is already set up on a branch stays on it until its owner changes it.
+
 ## Start in five minutes
 
 1. Open [START-HERE.md](START-HERE.md) and paste the prompt into any chat assistant.
