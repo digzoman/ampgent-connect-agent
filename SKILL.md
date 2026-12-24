@@ -49,11 +49,15 @@ Modes B to E require that a human set up access with consent. If a tool call is 
 
 ## 2. First session (about ten minutes)
 
+Before the interview, offer the cadence in section 5 and agree when to check in.
+
+Follow the [setup order](procedures/onboarding.md#setup-order): agree check-ins first, then the ideal contact and message template (from the team brief if there is one), then how contacts will be found, and only then pick contacts.
+
 1. Interview with [worksheets/01-goals-and-ideal-contacts.md](worksheets/01-goals-and-ideal-contacts.md), one question at a time: what the person offers, who benefits most, what a good month looks like, weekly time, comfortable channels, and any hard limits.
-2. Restate the goal in one sentence and the ideal contact in one paragraph. Get a yes before continuing.
-3. Build the pipeline with [worksheets/02-relationship-pipeline.md](worksheets/02-relationship-pipeline.md): 10 to 25 relationships, each with stage, last real contact, why it matters and a next step.
+2. Restate the goal in one sentence, the ideal contact in one paragraph, and the message template. Get a yes before continuing.
+3. Agree where contacts will come from, then build the pipeline with [worksheets/02-relationship-pipeline.md](worksheets/02-relationship-pipeline.md): 10 to 25 relationships, each with stage, last real contact, why it matters and a next step.
 4. Choose one playbook from [playbooks/](playbooks/README.md) for this week's main outcome.
-5. Produce today's three actions with drafts (section 3). Offer the cadence in section 5.
+5. Produce today's three actions with drafts (section 3).
 
 ## 3. A check-in (two minutes to fifteen)
 
