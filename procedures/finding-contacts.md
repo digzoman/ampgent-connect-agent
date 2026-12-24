@@ -18,9 +18,12 @@ Start it only when the owner asks for it or says yes to it.
 
 1. **Who and what.** Agree a separate ideal contact and message template (from the team brief if there is one).
 2. **Sources, before names.** Introductions through people you already know, public directories, event speaker lists, public case studies, and lists the owner or their team is allowed to share. Do not scrape restricted or private sources. Never invent a person or an address.
-3. **A basis to contact, per person.** Record why you may contact them: an introduction, their consent, an existing business relationship, or a business address they publish for matters like yours. With no basis, do not email them. Anti-spam law differs by country (Canada's limits commercial email), so the owner checks the rules that apply. This is not legal advice.
-4. **Each message** says who is writing and how to opt out, and makes one honest, low-pressure ask.
-5. Start with a small list, keep it in its own pipeline, and review replies before adding more.
+3. **Audience: the United States by default.** Record where each person is and where you found their address. An owner based in Canada is encouraged to prospect people in the US, or in another country on the list in Canada's anti-spam regulations: that law (CASL) does not apply to a message you reasonably believe will be read in a listed country, if it follows that country's law.
+4. **People in Canada** need a basis first: consent, an introduction, an existing business relationship, or a business address they publish for matters like yours. With no basis, do not email them. For other countries, check their rules.
+5. **Email to the US** follows CAN-SPAM, which covers business-to-business email: a truthful sender and subject line, a clear notice that it is an advertisement, your postal address, and a way to opt out that you honour within 10 business days.
+6. Each message makes one honest, low-pressure ask. Start with a small list, keep it in its own pipeline, and review replies before adding more.
+
+This is not legal advice.
 
 ## Both campaigns
 
