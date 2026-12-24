@@ -21,6 +21,7 @@ When you are only checking messages, **do not mark them as read** unless the per
 - Wait a random 20 to 40 seconds between messages to the same contact.
 - Show the typing indicator while sending, where the channel and tool have one. Email has none.
 - If you cannot wait, send fewer. Never skip the gap.
+- For daily volume, message content, bounces and opt-outs, follow [email deliverability](deliverability.md).
 
 These rules apply to any messaging channel and any route. WhatsApp and LinkedIn automation would also need the [risk notice](onboarding.md#risk-notice-for-automated-whatsapp-or-linkedin-use) accepted first.
 
