@@ -20,6 +20,6 @@ The trial notice ID and text must be identical on all three channels unless the 
 
 Each time a release is promoted, on the branch being promoted to:
 
-1. Point both paste-in prompt links at that branch: the `SKILL.md` link in `START-HERE.md` and the link in `MUSE-QUICKSTART.md`, with the sentence after or before each one.
+1. Point both paste-in prompt links at that branch: the `SKILL.md` link in `START-HERE.md` and the link in `MUSE-QUICKSTART.md`, with the sentence after or before each one. In the same two prompts, set the release channel line to that branch's channel (`stable` for `main`, `beta` or `edge`).
 2. Set `VERSION` to that branch's suffix (none on `main`).
 3. Check the notice at the top of `README.md`. Keep, change or remove it so it matches whether the branch is in use.
