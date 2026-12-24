@@ -166,3 +166,12 @@ test('the tool is local-only: no network, process or dynamic-code APIs', () => {
   const src = readFileSync(new URL('../tools/instruction.mjs', import.meta.url), 'utf8');
   for (const bad of [/node:(http|https|net|dns|tls|child_process|worker_threads|dgram|vm)/, /\bfetch\s*\(/, /XMLHttpRequest|WebSocket|navigator\./, /\beval\s*\(|new Function/, /process\.env/, /\bimport\(/]) assert.doesNotMatch(src, bad);
 });
+
+test('server coaching shape: accepted only when its sender is listed', () => {
+  const sender = 'notifications@connect.ampgent.com';
+  const message = {from: sender, subject: SUBJECT_PREFIX + ' ADVICE', body: body({id: 'coach_' + '0'.repeat(32), action: 'ADVICE', note: 'Coach: COACH v1 | stage=reply | finding=example | do=review it | by=2026-12-18', signature: 'unsigned'})};
+  const r = validateInstruction(message, opts({senders: [sender], recipients: [base.to]}));
+  assert.equal(r.ok, true); assert.equal(r.action, 'ADVICE'); assert.equal(r.report_only, false);
+  assert.equal(validateInstruction(message, opts()).reason, 'sender_not_allowed');
+  assert.equal(validateInstruction({...message, auth: 'dmarc=fail'}, opts({senders: [sender]})).reason, 'auth_failed');
+});

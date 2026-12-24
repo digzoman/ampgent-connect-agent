@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.2-edge (2026-12-24): coaching messages are format v1
+
+- [Instructions from Ampgent](procedures/instructions-from-ampgent.md#coaching-messages-from-the-server): server coaching messages now follow format v1, replacing the 0.9.1-edge note that they do not. Accepted only if the owner lists the sender; advice only.
+- The helpers and ground rules are unchanged; a test covers the coaching message shape. Checked against server code, not against a live message.
+
 ## 0.9.1-edge (2026-12-24): server parity
 
 - [Instructions from Ampgent](procedures/instructions-from-ampgent.md): server coaching messages (at most one a day, owner consent needed) do not pass format v1; how to handle them.
