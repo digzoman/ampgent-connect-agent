@@ -1,4 +1,4 @@
-> **This branch is not in use right now. If you're here and weren't told to use a different branch, something is probably wrong. Check our email or ask us.**
+> **This is the public release, and it's quiet right now. If our email told you to use a different branch, use that one.**
 
 # Ampgent Connect Agent
 
