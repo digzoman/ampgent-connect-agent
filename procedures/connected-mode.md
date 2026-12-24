@@ -2,7 +2,7 @@
 
 Applies when an operator has given you an Ampgent Connect environment and a person has approved your access.
 
-**Status (release 0.9.0): trusted-user early release.** Ampgent Connect runs as a private deployment for a small group of named, trusted users chosen by the operator. It is not open to the public, there is no public sign-up, and it has not had an independent security review or been tested with every assistant. Which data may go into it is the operator's decision; ask. This skill's own rule is stricter: contact details and message content never go into it (see [record keeping](record-keeping.md)). Counts and names below come from the server code and tests at revision de1e951 (2026-12-17); the server's own `tools/list` and `HELP` are the live truth, so prefer them when they differ.
+**Status (release 0.9.0): trusted-user early release.** Ampgent Connect runs as a private deployment for a small group of named, trusted users chosen by the operator. It is not open to the public, there is no public sign-up, and it has not had an independent security review or been tested with every assistant. Which data may go into it is the operator's decision; ask. This skill's own rule is stricter: contact details and message content never go into it (see [record keeping](record-keeping.md)). Counts and names below come from the server code and tests at revision de1e951 (2026-12-17); the server's own `tools/list` and `HELP` are the live truth, so prefer them when they differ. The counts and lists have not been recounted since; [later changes](#later-server-changes-2026-12-24) are below.
 
 **Sign in first.** Agent calls return `terms_required` until the person has signed in on the web app and accepted the current terms. Do that before anything else; `start_sign_in` / `SIGNIN_START` gives the screens and `get_sign_in_status` / `SIGNIN_STATUS` shows whether it is done. The agent never enters or receives the emailed code.
 
@@ -31,7 +31,7 @@ Everyday writes: `add_note`, `report_external_activity`, `send_request`, `reply`
 
 Two-step writes (prepare, show the person the summary, confirm with the single-use token): `prepare_personal_change` / `confirm_personal_change` (referral, problem report, notification preferences), `prepare_network_change` / `confirm_network_change` (publish or unpublish the public profile, block, remove a connection), `prepare_membership_change` / `confirm_membership_change` (invite to an account, cancel invitations, leave a team), `prepare_access_change` / `confirm_access_change` (revoke credentials and browser links, change roles, remove members, observer links, send context to the person's own mailbox), `prepare_team_authority_change` / `confirm_team_authority_change` (team captain and editors, member removal).
 
-Hand-off tools that start something the person finishes: `start_sign_in` (returns the public sign-in and terms screens; sends no email and takes no code), `get_credential_access_link` (link to the Access screen; issues nothing), `start_linkedin_connection`, `verify_linkedin_identity` (status only), `prepare_lifecycle_change` and `get_lifecycle_status` (closing an account, erasure and administration: the person approves on screen).
+Hand-off tools that start something the person finishes: `start_sign_in` (returns the public sign-in and terms screens; sends no email and takes no code), `get_credential_access_link` (link to the Access screen; issues nothing), `start_linkedin_connection` (platform administrators only), `verify_linkedin_identity` (status only), `prepare_lifecycle_change` and `get_lifecycle_status` (closing an account, erasure and administration: the person approves on screen).
 
 Use a new key per intended action; repeat the same key and identical body only to retry that same action. Never rotate the key to turn an uncertain result into a new action.
 
@@ -45,7 +45,7 @@ Subject: AMPGENT COMMAND NOTE [ac:<credential>]
 body="Spoke with Dana; agreed to share the intro deck by Friday."
 ```
 
-Rules: plain text only; one quoted JSON string per `key="value"` line, at most 16 lines; keep free text short; the receipt comes only to the verified mailbox and is your proof. Failed authentication produces nothing, by design. Never put the credential in a chat that others can see. Send `HELP` for the live list with exact arguments.
+Rules: plain text only; one quoted JSON string per `key="value"` line, at most 16 lines; keep free text short; the receipt comes only to the verified mailbox and is your proof. Failed authentication produces nothing, by design. Never put the credential in a chat that others can see. Send `HELP` for a short index of commands and argument names. For what they mean and accept, send `HELP` with one body line, `group="general"`, `group="team"`, `group="leads"` or `group="providers"`.
 
 **61 commands**, 28 reads and 33 writes.
 
@@ -79,9 +79,16 @@ Source: the server's screen-action parity audit. "Prepare" means the agent start
 - Issuing API credentials, email-command credentials and browser links, because each shows a secret once.
 - Granting someone owner rights.
 - Creating an account, inviting someone to register, and exporting their data (no agent path today).
-- Disconnecting or re-granting LinkedIn.
+- Re-granting LinkedIn access, and linking a hosted LinkedIn or WhatsApp account (platform administrators only; see below).
 
 Whatever a screen allows the person, the agent's path has the same limits and no extra consent. The 0.9 rule is simple: prepare, show the summary, confirm only on the person's yes in the live conversation, and a scheduled run never confirms two-step actions ([standing-agent mode](standing-agent.md)).
+
+## Later server changes (2026-12-24)
+
+- **Hosted account linking is for platform administrators only.** `start_linkedin_connection` / `LINKEDIN_START` and `start_whatsapp_connection` / `WHATSAPP_START` refuse everyone else, including account owners (`platform_admin_required`). Tell the owner to ask their operator.
+- **Owners can disconnect, in two steps.** `prepare_disconnect_linkedin_provider` then `confirm_disconnect_linkedin_provider`, or the `..._whatsapp_provider` pair; by email `LINKEDIN_DISCONNECT_PREPARE` / `LINKEDIN_DISCONNECT_CONFIRM` and the `WHATSAPP_` pair. Show the summary and confirm only on the owner's yes in the live conversation. This is a local disconnect: Ampgent stops reading, but nothing is deleted or changed at LinkedIn or WhatsApp.
+- **Team lead lists are not available yet.** Their tools and `TEAM_LEAD` commands appear in `tools/list` and `HELP`, but the feature is switched off. Do not offer or use them; a call returns `disabled`.
+- **Coaching messages:** see [instructions from Ampgent](instructions-from-ampgent.md#coaching-messages-from-the-server).
 
 ## Session routine (connected)
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.1-edge (2026-12-24): server parity
+
+- [Instructions from Ampgent](procedures/instructions-from-ampgent.md): server coaching messages (at most one a day, owner consent needed) do not pass format v1; how to handle them.
+- [Connected mode](procedures/connected-mode.md): hosted LinkedIn and WhatsApp linking is platform administrator only; owners can disconnect in two steps by MCP or email; `HELP` is a short index with details by group; team lead lists are switched off and not available yet.
+- [Onboarding](procedures/onboarding.md): note on who can link hosted accounts.
+- The helpers and ground rules are unchanged. Checked against server code, not against a live deployment.
+
 ## Unreleased: release channels
 
 - Added the `edge`, `beta` and `stable` channel setting (default `stable`), channel-specific standing-agent update checks and onboarding guidance, plus the public release-channel reference. Branch `VERSION` values carry the `-edge` and `-beta` suffixes; release tags add the channel sequence number.
