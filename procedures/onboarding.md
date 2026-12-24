@@ -11,7 +11,7 @@ Set up in this order, after the trial notice in step 0 (connected use). Skip wha
 1. **Check-ins first.** Agree when the assistant checks in and set the schedule ([standing-agent mode](standing-agent.md)), or agree the "check in" habit.
 2. **Who and what, before any prospecting.** Take the ideal contact and the message template from the team brief if the owner's team has one (the owner shares it, or it comes through Ampgent Connect; it is never in this repository). Otherwise build them with [worksheet 1](../worksheets/01-goals-and-ideal-contacts.md). Get the owner's yes on both.
 3. **How contacts will be found, before picking any.** Agree the sources and connect them ([network tools](#network-tools)). With nothing connected, the owner types the names in.
-4. **Pick contacts** from those sources and build the pipeline with [worksheet 2](../worksheets/02-relationship-pipeline.md).
+4. **Pick contacts** from those sources and build the pipeline with [worksheet 2](../worksheets/02-relationship-pipeline.md). Follow [finding contacts](finding-contacts.md): people the owner already knows first (they may skip this), and new prospects as a separate campaign.
 5. **Draft and approve.** Today's three actions, using [batch approval](batch-approval.md) for anything to be sent.
 
 ## Step 0: trial consent (connected use only)
