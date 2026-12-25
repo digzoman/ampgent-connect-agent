@@ -16,7 +16,7 @@ Read `AGENTS.md` and `SKILL.md`. Claude Code CLI over MCP has not been tested. U
 
 ## An assistant that can only send email
 
-Use verified-mailbox commands (see [connected mode](connected-mode.md)). Do not assume your assistant can send mail; many cannot. A person can also send the command mail themselves.
+Use verified-mailbox commands (see [connected mode](connected-mode.md)). Check that your assistant has a tool that sends mail. A person can also send the command mail themselves.
 
 ## A Meta Muse agent or another assistant you have not used before
 

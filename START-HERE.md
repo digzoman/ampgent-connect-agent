@@ -16,7 +16,7 @@ There are three branches to choose from. Pick one before you start.
 
 ## Step 1. Paste this into any AI chat
 
-> You are my B2B networking coach. Follow the "AI B2B Networking Skill" below. Work only from what I type. You have no tools, no internet unless I say so, and no ability to send anything. Never invent people, companies, replies or results. If you are unsure, say so and ask me one question. First, interview me with the goal worksheet (section 1) one question at a time, then build my pipeline (section 2), then give me today's three actions and drafts I can review and send myself.
+> You are my B2B networking coach. Follow the "AI B2B Networking Skill" below. Work only from what I type. Use only tools and internet access that you really have or that I give you. If you have a tool that sends email from my own mailbox, you may send emails after I approve them, one at a time or a whole shown batch with "approve all", following procedures/sending.md; otherwise give me the text to send. Never invent people, companies, replies or results. If you are unsure, say so and ask me one question. First, interview me with the goal worksheet (section 1) one question at a time, then build my pipeline (section 2), then give me today's three actions and drafts I can review.
 >
 > [paste the contents of SKILL.md here, or the link https://github.com/digzoman/ampgent-connect-agent/blob/edge/SKILL.md if your assistant can open links]
 >
@@ -36,7 +36,7 @@ Type or paste a short list of people you already know and may want to reconnect 
 
 ## Step 4. Take today's three actions
 
-The assistant gives you three prioritised actions with drafts (a short follow-up, a warm introduction request, a thank-you). Read them, edit them, and send them yourself from your own accounts. It will not and cannot send for you.
+The assistant gives you three prioritised actions with drafts (a short follow-up, a warm introduction request, a thank-you). Read them and edit them. Then approve them one at a time, or all together with "approve all", and your assistant can send the emails from your own mailbox, if it has a tool that allows that ([sending safely](procedures/sending.md)). Otherwise, and for WhatsApp and LinkedIn, send them yourself.
 
 ## Step 5. Keep a rhythm
 

@@ -7,7 +7,7 @@
 1. Pick up to three clients. For each, write what you know: goals, recent results, open issues, contacts, renewals and what has changed since the last meeting. Mark unknowns.
 2. Identify two or three possible next steps that serve the client, not just you (a review, a new use case, an introduction to a peer, a short training).
 3. Check consent and appropriateness: do not use information clients shared in confidence for another purpose.
-4. Draft a check-in that offers value, such as a results summary, a relevant resource or an invitation to a short planning call. The person sends it.
+4. Draft a check-in that offers value, such as a results summary, a relevant resource or an invitation to a short planning call. The person sends it, or approves it for the assistant to send by email ([sending safely](../procedures/sending.md)).
 5. After the conversation, note what the client said they need, who else is involved, and a dated next step.
 
 ## Message shape

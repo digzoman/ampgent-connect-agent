@@ -4,7 +4,7 @@ A small routine beats a big plan. These are ceilings, not targets. Skipping a da
 
 ## Individual (about 10 minutes a day)
 
-- **Morning (5 minutes):** Open your pipeline. Pick at most three actions in this order: someone who replied, someone due for follow-up today, one new relationship. Send them yourself.
+- **Morning (5 minutes):** Open your pipeline. Pick at most three actions in this order: someone who replied, someone due for follow-up today, one new relationship. Send them yourself, or approve them (one at a time or "approve all") for your assistant to send by email.
 - **Afternoon (5 minutes):** Tell the assistant what happened (who replied, what was agreed). Update the stage and the next step.
 - **Volume ceiling:** for LinkedIn, the [strongly suggested daily limits](../procedures/sending.md#daily-linkedin-limits-strongly-suggested) (free skill: 5 connection requests and 10 messages a day); for email, [email deliverability](../procedures/deliverability.md). Up to 3 new introductions a week. Send only what you can personalise.
 

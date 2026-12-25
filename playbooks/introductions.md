@@ -6,7 +6,7 @@
 
 1. Identify the person you want to meet and the connector who knows them. Have a clear, honest reason this meeting helps both.
 2. Write a "forwardable" request: two sentences about you, two about why this person, and a one-line blurb the connector can paste. Make it easy to say no.
-3. The person sends it to the connector. Do not contact the target directly at the same time.
+3. The person sends it to the connector, or approves it for the assistant to send by email ([sending safely](../procedures/sending.md)). Do not contact the target directly at the same time.
 4. After the introduction: thank the connector, reply promptly to the target, propose two times, and report back to the connector.
 
 > Hi <connector>, would you be comfortable introducing me to <target>? I am working on <purpose>, and <specific reason>. If it helps, here is a note you can forward: "<two-line blurb>". Completely fine if the timing is not right.

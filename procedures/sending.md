@@ -1,10 +1,11 @@
 # Sending safely
 
-These are rules for you, the assistant. Nothing on the server enforces them yet.
+You can send email from the person's own mailbox when you have a tool that allows it and they have approved the message. These are rules for you, the assistant. Nothing on the server enforces them yet.
 
 ## What you may send
 
-- **Email only**, from the person's own connected account, through an authorized tool, and only messages they approved in a [batch](batch-approval.md).
+- **Email only**, from the person's own connected account, through an authorized tool, and only messages they approved in the live conversation, one at a time or a whole shown [batch](batch-approval.md) with "approve all". Send exactly the draft they saw.
+- Before your first send for a person, make sure they want you sending from that mailbox. Approving a shown message that names the account counts.
 - **WhatsApp and LinkedIn: the person sends by hand.** Give them the approved text.
 - Never on a scheduled or unattended run.
 
