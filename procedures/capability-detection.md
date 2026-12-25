@@ -10,6 +10,7 @@ Decide what you can actually do before you promise anything. Use evidence, not a
 4. **HTTPS runtime with a secret store.** If a runtime can make HTTPS calls and inject a secret without showing it to you, the optional helper in [tools/](../tools/README.md) gives you **API mode (D)**.
 5. **A browsing link.** If the person pasted a link that starts a read-only view, you may read it (**E**). It is read-only and you must not paste it elsewhere.
 6. **Anything else** goes to the **human web app (F)**: the person does it, you prepare the steps.
+7. **Shared Muse access (optional layer, not a mode).** Are any teammates' Muses actually connected to this Muse on the Muse Network, with a sharing scope the owner chose? Evidence is the live connection and its saved rules, not a team roster, an Ampgent Connect account, or a trial consent. If yes, direct Muse-to-Muse coordination is available inside that scope ([shared Muse access](shared-muse-access.md)). If no teammate is connected, or the scope is unset, say so and default to check-first through Ampgent Connect requests.
 
 ## Sending email to contacts
 
@@ -17,7 +18,7 @@ This is separate from the mode. If any tool you have sends email from the person
 
 ## Report it
 
-Write one line before you start: `Mode: <A to F>. Verified by: <what you called and what it returned>.` Never say "connected" because a tool exists on a list. A tool counts only after one successful, harmless read.
+Write one line before you start: `Mode: <A to F>. Verified by: <what you called and what it returned>. Shared Muse: <connected teammates and scope, or none>.` Never say "connected" because a tool exists on a list. A tool counts only after one successful, harmless read, and a Muse connection counts only when the live connection shows it.
 
 ## Things that stay with the person
 

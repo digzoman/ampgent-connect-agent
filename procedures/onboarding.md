@@ -13,6 +13,7 @@ Set up in this order, after the trial notice in step 0 (connected use). Skip wha
 3. **How contacts will be found, before picking any.** Agree the sources and connect them ([network tools](#network-tools)). With nothing connected, the owner types the names in.
 4. **Pick contacts** from those sources and build the pipeline with [worksheet 2](../worksheets/02-relationship-pipeline.md). Follow [finding contacts](finding-contacts.md): people the owner already knows first (they may skip this), and new prospects as a separate campaign.
 5. **Draft and approve.** Today's three actions, using [batch approval](batch-approval.md) for anything to be sent.
+6. **Optional, per teammate: shared Muse access.** If a teammate has a Muse, both owners may connect their Muses for direct coordination, choose a sharing scope (task updates only is the team default), and test one ping plus one real handoff. Separate yes from trial consent and Ampgent Connect access. See [shared Muse access](shared-muse-access.md). Skip it plainly when a teammate is not connected.
 
 ## Step 0: trial consent (connected use only)
 
