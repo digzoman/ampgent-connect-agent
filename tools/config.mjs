@@ -15,7 +15,12 @@ export function validateConfig(value = {}) {
   const shared = value.shared_muse_access;
   if (shared !== undefined) {
     if (!shared || typeof shared !== 'object' || Array.isArray(shared)) throw new TypeError('Invalid shared Muse access configuration');
+    const allowed = new Set(['enabled', 'default_scope', 'record_durable_outcomes']);
+    for (const key of Object.keys(shared)) {
+      if (!allowed.has(key)) throw new TypeError('Invalid shared Muse access configuration');
+    }
     if (shared.enabled !== undefined && typeof shared.enabled !== 'boolean') throw new TypeError('Invalid shared Muse access configuration');
+    if (shared.enabled === true && shared.default_scope === undefined) throw new TypeError('Shared Muse access requires a sharing scope');
     if (shared.default_scope !== undefined && !SHARED_MUSE_SCOPES.includes(shared.default_scope)) throw new TypeError('Invalid shared Muse sharing scope');
     if (shared.record_durable_outcomes !== undefined && typeof shared.record_durable_outcomes !== 'boolean') throw new TypeError('Invalid shared Muse access configuration');
     // Durable outcomes always go to the Ampgent Connect record. A config
