@@ -90,6 +90,10 @@ Whatever a screen allows the person, the agent's path has the same limits and no
 - **Team lead lists are not available yet.** Their tools and `TEAM_LEAD` commands appear in `tools/list` and `HELP`, but the feature is switched off. Do not offer or use them; a call returns `disabled`.
 - **Coaching messages:** see [instructions from Ampgent](instructions-from-ampgent.md#coaching-messages-from-the-server).
 
+## Direct Muse-to-Muse coordination
+
+When teammates' Muses are connected on the Muse Network, they may coordinate directly for status, blockers, clarifications and handoff nudges, inside each owner's saved sharing scope. That layer moves work; it does not replace this server. Actionable work still starts as an Ampgent Connect request, is claimed here before anyone works it, and ends with the outcome recorded here. A direct message never claims a task, approves an external send, confirms a two-step action, or expands access. Full procedure, sharing scopes and the message envelope: [shared Muse access](shared-muse-access.md).
+
 ## Session routine (connected)
 
 1. `list_accounts`; confirm the exact account and your role with the person. If you hold access to several accounts, work on one at a time and use [account switching](account-switch.md).

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.8-edge (2026-12-25): shared Muse access
+
+- New [shared Muse access](procedures/shared-muse-access.md): teammates whose Muses are connected on the Muse Network may coordinate directly Muse to Muse for status, blockers, clarifications and handoff nudges, inside each owner's saved sharing scope (`work_context`, `task_updates_only` recommended for a team, or `check_first`).
+- Ampgent Connect stays the source of truth. Actionable work starts as a server request, is claimed there, and ends with the outcome recorded there; the direct nudge carries the request id. A direct message never claims, approves, confirms or expands access, and a peer Muse cannot approve anything for another owner.
+- Wired into the skill, Muse quickstart, onboarding, capability detection, connected mode, standing-agent wake-up and the team research playbook. Private runtime configuration may record only `shared_muse_access` enabled, default scope and durable-outcome recording; names, connection ids and rules stay out of this public repository. The config validator rejects unknown scopes and refuses enabled shared access with durable recording turned off.
+- Unchanged: trial consent, draft-first sending, two-step approvals, least privilege with each person's own login, and no private connector or token sharing. A teammate who is not connected on Muse is reached through Ampgent Connect requests; the connection is never assumed.
+
 ## 0.9.7-edge (2026-12-25): agents may send after approval
 
 - **Agents may send email after the person approves it**, from the person's own mailbox, when they have a tool that allows it. Approve one message at a time, or a whole shown batch with "approve all". This replaces older wording, including in earlier entries, that the assistant cannot or does not send.

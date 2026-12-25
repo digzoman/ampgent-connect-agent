@@ -38,6 +38,17 @@ Paste this into the agent as its first message (or into its instructions or syst
 
 If a step fails, ask the agent to report the exact error. Do not paste a secret to make it work, and do not try workarounds. Tell your operator what happened.
 
+## 2a. Optional: connect teammates' Muses directly
+
+If a teammate also has a Muse, the two of you may connect your Muses on the Muse Network so they can coordinate directly: status, blockers, clarifications and handoff nudges, without waiting for the next check-in. This is separate from Ampgent Connect access and from trial consent; each needs its own yes.
+
+1. Confirm the connection really is your teammate before accepting.
+2. Pick what your Muse may share without asking you each time. Recommended for a team: **task updates only** (status, blockers and results on assigned shared work). Broader work context, or check-first, are the other choices. Save the choice as the sharing rule on that connection.
+3. Test it: one harmless status ping, then one real handoff. The Ampgent Connect request is created first, the direct nudge carries its id, the task is claimed on the server, and the outcome is recorded there. The chat moves the work; the server record proves it.
+4. Never share a private connector, token or broader account access through the connection. Each person connects their own tools with their own login, least privilege.
+
+Full procedure: [shared Muse access](procedures/shared-muse-access.md). A teammate who is not connected is reached through Ampgent Connect requests; do not assume the connection exists.
+
 ## 3. Set up the periodic check
 
 The routine is in [standing-agent mode](procedures/standing-agent.md). Try these in order:
@@ -55,6 +66,7 @@ For network tools, follow [network tool onboarding](procedures/onboarding.md#net
 - [ ] Trial notice agreed by email, and the operator has the record.
 - [ ] Agent told the ground rules and the skill (step 1) and reports its mode.
 - [ ] Connection tested with one harmless read, or manual mode chosen on purpose.
+- [ ] Optional, per teammate: Muses connected on the Muse Network, identity confirmed, sharing scope chosen and saved, one ping and one real handoff tested. Or explicitly skipped.
 - [ ] Goal interview done ([worksheet 1](worksheets/01-goals-and-ideal-contacts.md)) and pipeline of 10 to 25 relationships built ([worksheet 2](worksheets/02-relationship-pipeline.md)). Contact details stay in your own files, not in the agent's chat or the server.
 - [ ] Local files kept outside any Git checkout, in a folder only you can read ([workspace](workspace/README.md)).
 - [ ] One check-in done: three actions with drafts marked "DRAFT, not sent". You review and edit, then approve one at a time or "approve all" for the agent to send by email, or send them yourself.

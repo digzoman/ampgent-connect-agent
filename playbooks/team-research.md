@@ -5,7 +5,7 @@
 ## Steps
 
 1. Agree owners: each relationship has one owner; others assist. Write it down in a shared note or in the connected workspace.
-2. Use requests and claims (connected mode) or a shared note (manual) to avoid duplicate work: claim before researching, release if you cannot finish.
+2. Use requests and claims (connected mode) or a shared note (manual) to avoid duplicate work: claim before researching, release if you cannot finish. If teammates' Muses are connected, nudge the owner's Muse directly with the request id for status and blockers ([shared Muse access](../procedures/shared-muse-access.md)); the claim and the outcome still live in Ampgent Connect.
 3. Hand off with context: what you know, what you tried, what you recommend, and what you did not verify. Use the standard report format.
 4. Record outcomes in the shared notes the same day. Others should be able to pick up where you stopped.
 5. At the weekly review, check for duplicated contact, unclear ownership and stalled handoffs. Fix the process, not the person.
