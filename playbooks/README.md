@@ -1,6 +1,6 @@
 # Networking playbooks
 
-Each playbook is an outcome-focused routine you can run for a week. They produce drafts and next actions for a person to review and send. None of them sends anything automatically, and none promises a result.
+Each playbook is an outcome-focused routine you can run for a week. They produce drafts and next actions for a person to review and approve. The assistant may send approved email ([sending safely](../procedures/sending.md)); otherwise the person sends. None of them sends anything without approval, and none promises a result.
 
 Pick one per week based on the goal you confirmed in [worksheet 1](../worksheets/01-goals-and-ideal-contacts.md).
 
