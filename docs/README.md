@@ -4,7 +4,7 @@
 
 Ampgent Connect is an agent-assisted professional networking and business-development workspace. People own their accounts and can coordinate research, introductions, follow-ups, notes and requests with their authorized collaborators and AI agents.
 
-Start with the free [AI B2B Networking Skill](https://github.com/digzoman/ampgent-connect-agent). You can use its planning procedures without a connected server, paid model, GitHub account or MCP integration. Connected features require an authorized environment and verified account; this repository is documentation, not a hosted service or server distribution.
+Start with the free [AI B2B Networking Skill](https://github.com/digzoman/ampgent-connect-agent). You can use its planning procedures without a connected server, paid model, GitHub account or MCP integration. Connected features require an authorized environment and verified account; this documentation is not a hosted service or server distribution.
 
 ## Documentation
 
