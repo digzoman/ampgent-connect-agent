@@ -32,7 +32,7 @@ OUTCOME v1 | agent=<agent label> | date=2026-12-17 | who=<first name and initial
 
 - **agent**: a label the owner chose, for example `muse-sales-1`. Use the same label every time and never a person's real name or a private system name. Every note carries it so other agents can tell whose it is.
 - **who**: first name and last initial (or a code such as `C-014` that only the local files can decode). Never an email address, phone number, profile link or full contact record.
-- **outcome**: plain words from a short list: `draft approved`, `draft rejected`, `sent by owner`, `reply received`, `no reply after N days`, `call booked`, `meeting held`, `declined`, `opted out`, `introduction made`, `task claimed`, `task completed`, `task released`.
+- **outcome**: plain words from a short list: `draft approved`, `draft rejected`, `sent by owner`, `sent by assistant`, `reply received`, `no reply after N days`, `call booked`, `meeting held`, `declined`, `opted out`, `introduction made`, `task claimed`, `task completed`, `task released`.
 - **evidence**: where to look, not the thing itself, for example `owner confirmed in check-in`, `local log line 212`, `calendar entry, owner's calendar`. Never paste message text.
 - **next**: one next step and a date, or `none`.
 
@@ -82,7 +82,7 @@ Email commands need the operator to have switched writes on, and a credential is
 Each draft in the local pipeline or run log carries two fields, kept by you and confirmed by the owner:
 
 - `approval_status`: `draft`, `approved` or `rejected` (the owner decides; you never set `approved` on your own).
-- `send_status`: `not_sent`, `sent_by_person`, `replied` or `bounced` (reported by the owner; you never mark something sent that you did not see confirmed).
+- `send_status`: `not_sent`, `sent_by_person`, `sent_by_assistant`, `replied` or `bounced` (reported by the owner, or shown by your own send result; you never mark something sent that you did not see confirmed).
 
 Only the status words go to the server (in an `OUTCOME v1` note). The text of the draft does not, except as below.
 

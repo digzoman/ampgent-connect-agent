@@ -1,8 +1,8 @@
 # Ampgent Connect Agent
 
-**AI B2B Networking Skill, 0.9.6.** A free, portable set of instructions, worksheets and playbooks that turns any AI chat assistant (or a person with a notebook) into a practical B2B networking and business-development coach. It needs no server, no GitHub account, no MCP and no paid AI subscription. When an operator has given you access to an Ampgent Connect deployment, the same routine can also read and record shared notes and tasks, which makes it much more useful for teams.
+**AI B2B Networking Skill, 0.9.7.** A free, portable set of instructions, worksheets and playbooks that turns any AI chat assistant (or a person with a notebook) into a practical B2B networking and business-development coach. It needs no server, no GitHub account, no MCP and no paid AI subscription. When an operator has given you access to an Ampgent Connect deployment, the same routine can also read and record shared notes and tasks, which makes it much more useful for teams.
 
-Trusted-user early release. Ampgent Connect itself runs as a private deployment for a small group the operator chose; it is not open to the public. Nothing in this repository sends messages, performs outreach or promises results.
+Trusted-user early release. Ampgent Connect itself runs as a private deployment for a small group the operator chose; it is not open to the public. Your assistant can send email from your own mailbox, if it has a tool that allows that, after you approve it: one message at a time, or a shown batch with "approve all" ([sending safely](procedures/sending.md)). The helper scripts in this repository send nothing, and nothing here promises results.
 
 ## Which branch to use
 
@@ -21,14 +21,14 @@ There are three branches to choose from. Pick one before you start.
 1. Open [START-HERE.md](START-HERE.md) and paste the prompt into any chat assistant.
 2. Answer the [goal interview](worksheets/01-goals-and-ideal-contacts.md).
 3. Build a [pipeline](worksheets/02-relationship-pipeline.md) of 10 to 25 relationships.
-4. Take today's three actions and send them yourself.
+4. Take today's three actions. Approve them one at a time or with "approve all" for your assistant to send by email, or send them yourself.
 
 ## What is inside
 
 - [SKILL.md](SKILL.md): the full skill, with six capability modes (manual, MCP, verified-mailbox commands, API helper, read-only link, human web).
 - [worksheets/](worksheets/): goals and ideal contacts, relationship pipeline, follow-up routine, weekly review.
 - [playbooks/](playbooks/README.md): relationship follow-up, dormant reactivation, agency partnership discovery, warm introductions and referral preparation, employer and opportunity research, existing client expansion, team research and handoff.
-- [procedures/](procedures/): [capability detection](procedures/capability-detection.md), [connected mode](procedures/connected-mode.md) (63 MCP tools, 61 email commands, who approves what), [standing-agent mode](procedures/standing-agent.md), [instructions from Ampgent](procedures/instructions-from-ampgent.md), [record keeping](procedures/record-keeping.md), [relationship strength](procedures/relationship-strength.md), [trial consent](procedures/trial-consent.md), [client paths](procedures/clients.md), [onboarding](procedures/onboarding.md), [networking loop](procedures/networking-loop.md), [account switching](procedures/account-switch.md).
+- [procedures/](procedures/): [capability detection](procedures/capability-detection.md), [connected mode](procedures/connected-mode.md) (63 MCP tools, 61 email commands, who approves what), [standing-agent mode](procedures/standing-agent.md), [instructions from Ampgent](procedures/instructions-from-ampgent.md), [record keeping](procedures/record-keeping.md), [relationship strength](procedures/relationship-strength.md), [trial consent](procedures/trial-consent.md), [client paths](procedures/clients.md), [onboarding](procedures/onboarding.md), [batch approval](procedures/batch-approval.md), [sending safely](procedures/sending.md), [networking loop](procedures/networking-loop.md), [account switching](procedures/account-switch.md).
 - [MUSE-QUICKSTART.md](MUSE-QUICKSTART.md): what to paste into a Meta Muse (or any) agent, how to connect it, how to set up the periodic check, and a first-day checklist. [docs/trial-notice.md](docs/trial-notice.md): the trial notice. [VERSION](VERSION).
 - [examples/](examples/): a first check-in, a connected session and email commands, all synthetic.
 - [AGENTS.md](AGENTS.md): rules for coding agents working with this repository.

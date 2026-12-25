@@ -6,7 +6,7 @@ Keep one log per playbook run (usually a week). Real counts only; leave a line b
 |---|---|---|---|---|---|---|---|
 | 2026-12-10 | Follow-up note | Sam K. | email | approved | sent_by_person | no reply yet | check again 2026-12-17 |
 
-`approval_status` is `draft`, `approved` or `rejected`. `send_status` is `not_sent`, `sent_by_person`, `replied` or `bounced`. The owner sets both; see [worksheet 2](02-relationship-pipeline.md). "Sent by you" in earlier versions is now `send_status`.
+`approval_status` is `draft`, `approved` or `rejected`. `send_status` is `not_sent`, `sent_by_person`, `sent_by_assistant`, `replied` or `bounced`. The owner decides approval, and sending is recorded as reported or as the send result shows; see [worksheet 2](02-relationship-pipeline.md). "Sent by you" in earlier versions is now `send_status`.
 
 ## End of run
 

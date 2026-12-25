@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.7-edge (2026-12-25): agents may send after approval
+
+- **Agents may send email after the person approves it**, from the person's own mailbox, when they have a tool that allows it. Approve one message at a time, or a whole shown batch with "approve all". This replaces older wording, including in earlier entries, that the assistant cannot or does not send.
+- An update alone turns nothing on. The person still has to connect a mail tool, want the assistant sending from it, and approve the exact messages. [Standing-agent mode](procedures/standing-agent.md) says the same for updates.
+- Unchanged: exact shown drafts only, opt-outs and daily limits, no sending on scheduled or unattended runs, an email or note is never an approval, WhatsApp and LinkedIn messages are sent by hand, and automated use of either still needs the risk notice.
+- New `send_status` value: `sent_by_assistant`.
+
 ## 0.9.6-edge (2026-12-25): shared drafts for teams
 
 - A team may keep outreach [draft text in a shared note](procedures/record-keeping.md#shared-drafts-for-teams) so the account owner can read it.

@@ -24,7 +24,7 @@ Before an AI agent is used with the trial deployment, the person agrees to the p
 2. Complete [worksheet 1](../worksheets/01-goals-and-ideal-contacts.md) and confirm the summary.
 3. Build the first pipeline with [worksheet 2](../worksheets/02-relationship-pipeline.md).
 4. Pick one playbook and take today's three actions.
-5. Success looks like: a confirmed goal, a pipeline of 10 to 25 relationships, three drafts you reviewed and sent yourself, and a date for the next check-in.
+5. Success looks like: a confirmed goal, a pipeline of 10 to 25 relationships, three drafts you reviewed and then sent, or approved for the assistant to send by email, and a date for the next check-in.
 
 ## Layer 2: connected (optional, needs an operator and a human)
 

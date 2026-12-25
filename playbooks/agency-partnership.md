@@ -8,7 +8,7 @@
 2. List candidate partners from sources you are allowed to use: your own network, public directories, event speaker lists, public case studies. Do not scrape private data or restricted sites.
 3. Score each candidate from 1 to 3 on fit, access (do you know someone who knows them), and signal (a public reason to talk now). Keep only the top five for this week.
 4. For each, write a one-paragraph hypothesis: why a partnership helps their clients, and one small thing you can offer first (a resource, an introduction, a short joint call).
-5. Draft an outreach note (or a request for a warm introduction through a shared contact). The person sends it.
+5. Draft an outreach note (or a request for a warm introduction through a shared contact). The person sends it, or approves it for the assistant to send by email ([sending safely](../procedures/sending.md)).
 6. Track replies. After a first call, write down agreed next steps and a date. Offer a small pilot rather than a large commitment.
 
 ## Message shape

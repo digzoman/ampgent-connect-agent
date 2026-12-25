@@ -7,7 +7,7 @@
 1. Sort the pipeline by last real contact and stage. Take Warm and Active relationships first.
 2. For each of up to three people today, find one genuine reason to write: something they shared or achieved, a question you can answer, an article that helps them, a mutual connection, a milestone, or an update on something you discussed.
 3. Draft a short message (three to five sentences): a specific opening, the useful thing, one low-pressure ask or none. Offer a plain variant and a warmer variant.
-4. The person edits and sends it. Record the date and the next step.
+4. The person edits it, then sends it or approves it for the assistant to send by email ([sending safely](../procedures/sending.md)). Record the date and the next step.
 5. After the reply (or after the waiting period), update the stage.
 
 ## Message shape

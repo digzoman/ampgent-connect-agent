@@ -13,7 +13,7 @@ Applies when an operator has given you an Ampgent Connect environment and a pers
 - **Continuity:** the next session, or another agent, starts from the real record, not from memory.
 - **Preparing the person's other actions:** many things the person can click on screen an agent can now prepare or do by the same tools, with the person's approval where it matters (see the approval table).
 
-It does **not** send external email or messages, perform outreach, or move money. Activity reports are advisory self-reports of things a person did elsewhere. An agent has exactly the authority of the person who gave it access, up to the maximum role they chose on the consent screen, and no more.
+Ampgent Connect itself does **not** send external email or messages, perform outreach, or move money. Your assistant can send email with its own mail tool, from the person's own mailbox, after they approve it ([sending safely](sending.md)). Activity reports are advisory self-reports of things a person did elsewhere. An agent has exactly the authority of the person who gave it access, up to the maximum role they chose on the consent screen, and no more.
 
 ## Paths
 

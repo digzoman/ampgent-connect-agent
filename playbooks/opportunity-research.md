@@ -8,7 +8,7 @@
 2. For each employer, gather public information you are allowed to use: what they do, recent news, open roles, public team pages. Separate facts from guesses.
 3. Map relationships: who in your pipeline works there, used to work there, or knows someone who does. Prefer a warm route to a cold application.
 4. Prepare for each: a short note about why you are a fit (evidence, not adjectives), two questions to ask, and one thing you could contribute.
-5. Draft a message to a warm contact asking for a conversation to learn about the team (not asking for a job). The person sends it.
+5. Draft a message to a warm contact asking for a conversation to learn about the team (not asking for a job). The person sends it, or approves it for the assistant to send by email ([sending safely](../procedures/sending.md)).
 6. After conversations, record what you learned and the next step; apply only when you and the role align.
 
 ## Message shape

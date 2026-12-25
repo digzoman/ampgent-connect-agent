@@ -20,7 +20,7 @@ The terminal prints counts only (rows, duplicates, flags, categories, stages), n
 
 4. Open `duplicates.md`. Rows listed under "Merged automatically" shared an email, or the same name plus the same company or phone number. Rows under "Please check by hand" share only a name or a phone number and were **not** merged. Fix your source file if needed and run again.
 5. Open `pipeline.md`. It shows first name and last initial, company, category, stage, last contact and a suggested next step, ranked by priority. Emails and phone numbers are left out unless you pass `--details`. Paste only the rows you want into your assistant, and only what you are comfortable sharing with that assistant.
-6. Pick the top three. Draft with [the skill](../SKILL.md) and send yourself.
+6. Pick the top three. Draft with [the skill](../SKILL.md) and send it yourself, or approve it for your assistant to send by email ([sending safely](sending.md)).
 
 ## How it decides (so you can overrule it)
 

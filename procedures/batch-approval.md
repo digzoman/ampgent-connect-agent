@@ -1,6 +1,6 @@
-# Approving a batch of messages
+# Approving messages
 
-How to show drafts so the person can approve many at once. Sending them follows [sending safely](sending.md).
+The person may approve messages one at a time, or a whole shown batch at once with "approve all". This is how to show drafts for either. Sending them follows [sending safely](sending.md).
 
 ## Show the batch
 
@@ -14,7 +14,7 @@ Number every message. Use a card or web page if your tool can make one; otherwis
 
 ## Take the answer
 
-The person can answer in one line, for example "approve all", "approve all except 3 and 7", or "2: make it friendlier". A changed message is shown again before it can be sent. If the answer is unclear, ask; do not guess.
+The person can approve one message ("approve 2") or answer in one line, for example "approve all", "approve all except 3 and 7", or "2: make it friendlier". Once approved, send the email yourself if you have a tool that allows it; if not, say so and give them the text. A changed message is shown again before it can be sent. If the answer is unclear, ask; do not guess.
 
 ## What an approval covers
 

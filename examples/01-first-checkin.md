@@ -28,8 +28,8 @@ Top three actions
     DRAFT (not sent): "Hi Priya, would you be comfortable introducing me to one of your practice managers? I am looking for a conversation, not a sale. Here is a note you can forward: ..."
  3. Lee T. (dormant, former client of a friend) - Dormant - skip until you confirm how you know them (2 min)
 Recorded since last time: nothing yet
-Waiting on: your review and sends   Blockers: none
+Waiting on: your review ("approve all" or one at a time)   Blockers: none
 Next check-in: tomorrow morning - Pipeline changes: 3 added
 ```
 
-The assistant did not send anything, did not invent replies, and asked the person to confirm before relying on a doubtful relationship.
+The assistant had no mail tool in this manual session, so it sent nothing. It did not invent replies, and asked the person to confirm before relying on a doubtful relationship.
