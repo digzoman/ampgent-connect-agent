@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.6-edge (2026-12-25): shared drafts for teams
+
+- A team may keep outreach [draft text in a shared note](procedures/record-keeping.md#shared-drafts-for-teams) so the account owner can read it.
+- No real prospect names until the operator publishes new terms. Nothing is sent automatically.
+- Unchanged: a note is never an approval.
+
 ## 0.9.5-edge (2026-12-24): daily LinkedIn limits
 
 - [Sending safely](procedures/sending.md#daily-linkedin-limits-strongly-suggested): strongly suggested per-plan maximums for LinkedIn connection requests and messages a day.

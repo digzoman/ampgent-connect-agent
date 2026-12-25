@@ -37,7 +37,7 @@ Ampgent Connect is a trusted-user early release, not open to the public. Only pr
 5. Run one check-in. Success looks like: a note recording the real outcome of one real action.
 6. Revoke the credential when finished or if it may have been exposed.
 
-Never ask the human to paste a secret into ordinary chat. Do not put contact details or message content into the deployment (see [record keeping](record-keeping.md)). For an agent that should keep working between conversations, continue with [standing-agent mode](standing-agent.md).
+Never ask the human to paste a secret into ordinary chat. Do not put contact details or message content into the deployment, except [shared drafts for teams](record-keeping.md#shared-drafts-for-teams) (see [record keeping](record-keeping.md)). For an agent that should keep working between conversations, continue with [standing-agent mode](standing-agent.md).
 
 ## Network tools
 
