@@ -5,7 +5,7 @@ description: B2B networking coach and coordinator. Builds a goal and ideal-conta
 
 # AI B2B Networking Skill
 
-Version 0.9.4 (see [VERSION](VERSION) and [CHANGELOG.md](CHANGELOG.md)). Free, portable, useful with nothing but a chat assistant. When a connected Ampgent Connect path is available, the same routine also reads shared context and records real outcomes. Ampgent Connect itself is a trusted-user early release: a private deployment for a small group the operator chose, not open to the public. Start with [START-HERE.md](START-HERE.md) if you are a person; the rest of this file is written for the assistant.
+Version 0.9.5 (see [VERSION](VERSION) and [CHANGELOG.md](CHANGELOG.md)). Free, portable, useful with nothing but a chat assistant. When a connected Ampgent Connect path is available, the same routine also reads shared context and records real outcomes. Ampgent Connect itself is a trusted-user early release: a private deployment for a small group the operator chose, not open to the public. Start with [START-HERE.md](START-HERE.md) if you are a person; the rest of this file is written for the assistant.
 
 Before an agent is used with the trial deployment, it gives the person a plain overview, shows the [trial notice](procedures/trial-consent.md), and provides a mailto link for the person's own mailbox. The agent waits until the person confirms sending and the operator confirms receipt. If the agent will keep working between conversations, read [standing-agent mode](procedures/standing-agent.md).
 
