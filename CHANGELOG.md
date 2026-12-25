@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.4-edge (2026-12-24): links in email
+
+- [Sending safely](procedures/sending.md#links-in-email): read a sent or drafted message back and check its links; some mail tools rewrite them into redirect addresses.
+- Guidance only.
+
 ## 0.9.3-edge (2026-12-24): email deliverability
 
 - New [email deliverability](procedures/deliverability.md) guidance for outreach from the owner's own mailbox: cautious volume, message content, bounces, opt-outs, SPF/DKIM/DMARC and warning signs. Linked from [sending safely](procedures/sending.md).
