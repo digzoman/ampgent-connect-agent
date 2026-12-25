@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.5-edge (2026-12-24): daily LinkedIn limits
+
+- [Sending safely](procedures/sending.md#daily-linkedin-limits-strongly-suggested): strongly suggested per-plan maximums for LinkedIn connection requests and messages a day.
+- [Follow-up routine](worksheets/03-follow-up-routine.md): the general ceiling of 10 new outbound messages a day now points to these limits (LinkedIn) and to email deliverability (email).
+- Guidance only: approval requirements and email volume numbers are unchanged.
+
 ## 0.9.4-edge (2026-12-24): links in email
 
 - [Sending safely](procedures/sending.md#links-in-email): read a sent or drafted message back and check its links; some mail tools rewrite them into redirect addresses.

@@ -8,6 +8,22 @@ These are rules for you, the assistant. Nothing on the server enforces them yet.
 - **WhatsApp and LinkedIn: the person sends by hand.** Give them the approved text.
 - Never on a scheduled or unattended run.
 
+## Daily LinkedIn limits (strongly suggested)
+
+These are **strongly suggested maximums**, not guarantees, entitlements or LinkedIn's rules. Lower is fine.
+
+| Plan | Connection requests a day | Messages a day |
+|---|---|---|
+| Free skill | 5 | 10 |
+| LinkedIn MCP & API ($99 a month) | 15 | 20 |
+| Managed Agent ($499 a month) | 15 | 20 |
+| Managed Agent Pro ($999 a month) | 30 | 40 |
+
+- They apply per person, per LinkedIn account, per day, whatever the route (by hand or through any tool). Everything sent that day counts together.
+- Stop on any warning or restriction from the platform and tell the person.
+- They do not replace any approval requirement above or in [batch approval](batch-approval.md). Send only what the person approves; a number here is not permission to send and not a target.
+- These are LinkedIn figures. Email volume follows [email deliverability](deliverability.md).
+
 ## Before each send
 
 1. Check for a new reply, an opt-out, or the same message already sent. If any, hold that item and tell the person.

@@ -1,6 +1,6 @@
 # Email deliverability
 
-For outreach you send from the person's own mailbox. It adds to [sending safely](sending.md) and [batch approval](batch-approval.md) and relaxes neither. Nothing here guarantees that mail reaches the inbox.
+For outreach you send from the person's own mailbox; LinkedIn has its own [daily limits](sending.md#daily-linkedin-limits-strongly-suggested). It adds to [sending safely](sending.md) and [batch approval](batch-approval.md) and relaxes neither. Nothing here guarantees that mail reaches the inbox.
 
 ## Volume and spacing
 
