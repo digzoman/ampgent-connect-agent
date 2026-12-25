@@ -44,6 +44,6 @@ Come back twice a day for two minutes if you are an individual, or use the weekl
 
 ## When you are ready for more
 
-- Connected assistants (Claude, ChatGPT, Grok, Muse and others) can read and write your shared notes and tasks and coordinate with your team through Ampgent Connect when an operator has given you access. See [procedures/connected-mode.md](procedures/connected-mode.md) and the [capability matrix](https://github.com/digzoman/ampgent-connect/blob/main/docs/supported-clients.md).
+- Connected assistants (Claude, ChatGPT, Grok, Muse and others) can read and write your shared notes and tasks and coordinate with your team through Ampgent Connect when an operator has given you access. See [procedures/connected-mode.md](procedures/connected-mode.md) and the [capability matrix](docs/supported-clients.md).
 - Ampgent Connect is a trusted-user early release: a private deployment for a small group the operator chose. It is not open to the public, and nothing in this repository starts external outreach or promises results.
 - Local files are short-term working memory. The durable record is the Ampgent Connect server, written through the connector or email commands ([record keeping](procedures/record-keeping.md)). Without a connection, nothing is backed up: copy your pipeline somewhere safe.
