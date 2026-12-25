@@ -39,6 +39,6 @@ There are three branches to choose from. Pick one before you start.
 
 ## What the connected experience adds
 
-Shared account notes and tasks, requests between connected accounts and teams, claims so two people do not work the same lead, recorded outcomes, and a record that survives between sessions and agents. See [connected mode](procedures/connected-mode.md) and the [capability matrix](https://github.com/digzoman/ampgent-connect/blob/main/docs/supported-clients.md) for what has been verified and when. First sign-in, one-time codes, personal terms and issuing credentials stay with the person; higher-impact actions an agent prepares need the person's yes or signed-in approval (see the table in connected mode).
+Shared account notes and tasks, requests between connected accounts and teams, claims so two people do not work the same lead, recorded outcomes, and a record that survives between sessions and agents. See [connected mode](procedures/connected-mode.md) and the [capability matrix](docs/supported-clients.md) for what has been verified and when. First sign-in, one-time codes, personal terms and issuing credentials stay with the person; higher-impact actions an agent prepares need the person's yes or signed-in approval (see the table in connected mode).
 
-Canonical product documentation: [ampgent-connect](https://github.com/digzoman/ampgent-connect). The private server is not distributed here. Never store personal data or secrets in this public repository.
+Canonical product documentation: [ampgent-connect](docs/README.md). The private server is not distributed here. Never store personal data or secrets in this public repository.
