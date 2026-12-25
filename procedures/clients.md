@@ -1,6 +1,6 @@
 # Client paths
 
-The canonical [capability matrix](https://github.com/digzoman/ampgent-connect/blob/main/docs/supported-clients.md) is authoritative and carries the evidence dates. This page tells you what to do.
+The canonical [capability matrix](../docs/supported-clients.md) is authoritative and carries the evidence dates. This page tells you what to do.
 
 ## Any free chat assistant (no account, no tools)
 
