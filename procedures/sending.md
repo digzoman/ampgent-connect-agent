@@ -32,3 +32,11 @@ If a send fails or you cannot tell whether it went, stop. Check the sent folder 
 ## Report
 
 For each numbered item say sent, not sent (with the reason) or unknown. Record only what you can show.
+
+## Links in email
+
+Some mail tools rewrite every link when they create a draft or send, for example into a `https://www.google.com/url?q=...` redirect. The recipient then meets a warning page, and sign-up or sign-in links can look broken.
+
+- After drafting or sending a message with a link, read the stored message back and check that each link is exactly the one you meant.
+- If a link was rewritten, do not send that draft. Use a send path that leaves links unchanged, or ask the person to paste the link into a message they write themselves, then check it the same way.
+- If it has already gone out rewritten, tell the person. Do not resend without their approval.
