@@ -4,8 +4,9 @@ You can send email from the person's own mailbox when you have a tool that allow
 
 ## What you may send
 
-- **Email only**, from the person's own connected account, through an authorized tool, and only messages they approved in the live conversation, one at a time or a whole shown [batch](batch-approval.md) with "approve all". Send exactly the draft they saw.
+- **Email**, from the person's own connected account, through an authorized tool, and only messages they approved in the live conversation, one at a time or a whole shown [batch](batch-approval.md) with "approve all". Send exactly the draft they saw.
 - Before your first send for a person, make sure they want you sending from that mailbox. Approving a shown message that names the account counts.
+- **Instagram and Facebook:** only through an agent or app that uses Meta's official API, only text the person approved, and only as set out in [Instagram and Facebook messages](#instagram-and-facebook-messages). Otherwise the person sends by hand.
 - **WhatsApp and LinkedIn: the person sends by hand.** Give them the approved text.
 - Never on a scheduled or unattended run.
 
@@ -24,6 +25,35 @@ These are **strongly suggested maximums**, not guarantees, entitlements or Linke
 - Stop on any warning or restriction from the platform and tell the person.
 - They do not replace any approval requirement above or in [batch approval](batch-approval.md). Send only what the person approves; a number here is not permission to send and not a target.
 - These are LinkedIn figures. Email volume follows [email deliverability](deliverability.md).
+
+## Instagram and Facebook messages
+
+**Route**
+
+- Automate only with an agent or app that uses Meta's official API, connected by the person. No browser automation, scraping or unofficial tools. Send only the text the person approved.
+- Through the official API, reply only inside Meta's allowed window, generally 24 hours from the person's last message. Meta lists limited exceptions; a human-agent tag is for replies a person writes themselves, not for you.
+- Never send a cold first message through the API. When the tool cannot send a message, give the person the text to send by hand.
+- Check Meta's current terms; they can change. Meta's API speed limits are not a safe outreach volume.
+
+**Daily number (suggested)**
+
+This is a suggestion from this skill, not a Meta rule and not a target.
+
+- Messages the person starts: at most **20 a day per account**, and never above 30, until the account has shown it can be trusted with more. A newer or rarely used account starts at about 10.
+- Count messages, not contacts. Every bubble and every attempt counts, hand-sent ones included. Default to one bubble per person.
+- **Replies count toward the day's total** for the account, so keep room for them. Do not use the whole number on first messages.
+- Answer priority people before any bulk or holiday greeting.
+
+**Order and pattern**
+
+- Warm, recent and likely to reply first. Spread dormant contacts over several days.
+- Avoid what looks like spam: similar wording, several bubbles, many dormant contacts and few replies, all together.
+
+**Limit, warning or block**
+
+Stop, send no tests, and tell the person. The next day, with their OK, send one priority message as a test, then go slowly. Never retry a send whose result is unclear.
+
+Keep [daily counts](record-keeping.md#instagram-and-facebook-daily-counts) for each account.
 
 ## Before each send
 
