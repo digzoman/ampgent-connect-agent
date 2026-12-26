@@ -39,9 +39,9 @@ These are **strongly suggested maximums**, not guarantees, entitlements or Linke
 
 This is a suggestion from this skill, not a Meta rule and not a target.
 
-- Messages the person starts: at most **20 a day per account**, and never above 30, until the account has shown it can be trusted with more. A newer or rarely used account starts at about 10.
+- All messages, replies included: at most **20 a day per account**, and never above 30, until the account has shown it can be trusted with more. A newer or rarely used account starts at about 10.
 - Count messages, not contacts. Every bubble and every attempt counts, hand-sent ones included. Default to one bubble per person.
-- **Replies count toward the day's total** for the account, so keep room for them. Do not use the whole number on first messages.
+- **Replies count toward that total**, so keep room for them. Do not use the whole number on first messages. If someone is still waiting for a reply once it is reached, tell the person and let them decide.
 - Answer priority people before any bulk or holiday greeting.
 
 **Order and pattern**
