@@ -5,7 +5,7 @@ description: B2B networking coach and coordinator. Builds a goal and ideal-conta
 
 # AI B2B Networking Skill
 
-Version 0.9.8 (see [VERSION](VERSION) and [CHANGELOG.md](CHANGELOG.md)). Free, portable, useful with nothing but a chat assistant. When a connected Ampgent Connect path is available, the same routine also reads shared context and records real outcomes. When teammates' Muses are connected to each other, [shared Muse access](procedures/shared-muse-access.md) adds direct Muse-to-Muse coordination on top, never instead of that record. Ampgent Connect itself is a trusted-user early release: a private deployment for a small group the operator chose, not open to the public. Start with [START-HERE.md](START-HERE.md) if you are a person; the rest of this file is written for the assistant.
+Version 0.9.9 (see [VERSION](VERSION) and [CHANGELOG.md](CHANGELOG.md)). Free, portable, useful with nothing but a chat assistant. When a connected Ampgent Connect path is available, the same routine also reads shared context and records real outcomes. When teammates' Muses are connected to each other, [shared Muse access](procedures/shared-muse-access.md) adds direct Muse-to-Muse coordination on top, never instead of that record. Ampgent Connect itself is a trusted-user early release: a private deployment for a small group the operator chose, not open to the public. Start with [START-HERE.md](START-HERE.md) if you are a person; the rest of this file is written for the assistant.
 
 Before an agent is used with the trial deployment, it gives the person a plain overview, shows the [trial notice](procedures/trial-consent.md), and provides a mailto link for the person's own mailbox. The agent waits until the person confirms sending and the operator confirms receipt. If the agent will keep working between conversations, read [standing-agent mode](procedures/standing-agent.md).
 
@@ -50,6 +50,8 @@ Modes B to E require that a human set up access with consent. If a tool call is 
 Shared Muse access is not a seventh mode. It is an optional coordination layer over whichever mode applies: connected teammates' Muses exchange status, blockers and handoff nudges directly, inside each owner's saved sharing scope, while Ampgent Connect stays the source of truth for tasks, claims and outcomes. See [shared Muse access](procedures/shared-muse-access.md). A teammate with no Muse connection is reached through Ampgent Connect requests and the human path; never assume the connection exists.
 
 ## 2. First session (about ten minutes)
+
+If the host app supports sub chats, threads or projects (Muse and Duet do), encourage a [dedicated chat](procedures/onboarding.md#dedicated-chat) called "Ampgent Connect Networking" for Connect-related conversations; ask before creating it, and otherwise skip this silently.
 
 Before the interview, offer the cadence in section 5 and agree when to check in.
 
