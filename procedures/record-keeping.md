@@ -20,6 +20,10 @@ Records live in two places with different jobs.
 - Contact details (emails, phone numbers, profile links), message content and private research stay here and nowhere else.
 - Delete scratch files when the work is done. Keep one account's files apart from another's.
 
+## Instagram and Facebook daily counts
+
+For each account and day, keep in the local log: messages attempted, delivered and failed, plus reply rate and block rate. Write `unknown` where your tool or the person cannot show a number. Count every bubble and attempt, replies and hand-sent messages included, and check the day's total before sending ([message limits](sending.md#instagram-and-facebook-messages)).
+
 ## What is written to the server, and when
 
 After **each real outcome**, not each idea. A real outcome is something that happened and that you can point to: the owner says they sent a message, a reply arrived, a call or meeting happened or was booked, a draft was approved or rejected, a task was claimed, completed or released, a contact declined or asked not to be contacted.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.10-edge (2026-12-26): Instagram and Facebook message limits
+
+- [Instagram and Facebook messages](procedures/sending.md#instagram-and-facebook-messages): the agent may send approved messages only through an agent or app that uses Meta's official API, replies only inside Meta's allowed window, and never sends a cold first message that way.
+- Suggested maximum of 20 messages a day per account, replies included (never above 30; about 10 for a new or rarely used one). Replies count toward the day's total, so the agent keeps room for them. This is not a Meta rule or a target.
+- Stop on any rate limit, warning or block. New [daily counts](procedures/record-keeping.md#instagram-and-facebook-daily-counts) kept locally.
+- Unchanged: approval of exact text, no sending on scheduled or unattended runs, WhatsApp and LinkedIn by hand.
+
 ## 0.9.9-edge (2026-12-26): a dedicated chat for Connect work
 
 - Where the host app supports sub chats, threads or projects (Muse and Duet are known to), the agent encourages a [dedicated chat](procedures/onboarding.md#dedicated-chat) called "Ampgent Connect Networking" and keeps Connect-related conversations there. It asks before creating one, and skips this silently elsewhere.
