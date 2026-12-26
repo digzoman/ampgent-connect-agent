@@ -64,6 +64,7 @@ Whichever you use, a scheduled agent only prepares and reports. It does not send
 For network tools, follow [network tool onboarding](procedures/onboarding.md#network-tools) in order: WhatsApp, required email, contacts, LinkedIn. Mark each step connected, skipped or not available. Email is required for connected network setup; if it is skipped or unavailable, continue in manual mode. Accept the risk notice separately before any automated WhatsApp or LinkedIn use.
 
 - [ ] Trial notice agreed by email, and the operator has the record.
+- [ ] If your app supports it, a [dedicated chat](procedures/onboarding.md#dedicated-chat) called "Ampgent Connect Networking" created with your yes, or skipped.
 - [ ] Agent told the ground rules and the skill (step 1) and reports its mode.
 - [ ] Connection tested with one harmless read, or manual mode chosen on purpose.
 - [ ] Optional, per teammate: Muses connected on the Muse Network, identity confirmed, sharing scope chosen and saved, one ping and one real handoff tested. Or explicitly skipped.

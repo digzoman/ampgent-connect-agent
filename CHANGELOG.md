@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.9-edge (2026-12-26): a dedicated chat for Connect work
+
+- Where the host app supports sub chats, threads or projects (Muse and Duet are known to), the agent encourages a [dedicated chat](procedures/onboarding.md#dedicated-chat) called "Ampgent Connect Networking" and keeps Connect-related conversations there. It asks before creating one, and skips this silently elsewhere.
+- Private data is not copied between chats beyond what the task needs. Consent, approval and sending rules are unchanged.
+
 ## 0.9.8-edge (2026-12-25): shared Muse access
 
 - New [shared Muse access](procedures/shared-muse-access.md): teammates whose Muses are connected on the Muse Network may coordinate directly Muse to Muse for status, blockers, clarifications and handoff nudges, inside each owner's saved sharing scope (`work_context`, `task_updates_only` recommended for a team, or `check_first`).
