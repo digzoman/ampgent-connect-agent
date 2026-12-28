@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (edge): settings guidance
+
+- New [settings](procedures/settings.md): the agent reads the server's settings list, explains each setting in the server's words, gives its page link and lets the person make the change. Needs a server release that offers the list.
+
 ## 0.9.10-edge (2026-12-26): Instagram and Facebook message limits
 
 - [Instagram and Facebook messages](procedures/sending.md#instagram-and-facebook-messages): the agent may send approved messages only through an agent or app that uses Meta's official API, replies only inside Meta's allowed window, and never sends a cold first message that way.
