@@ -74,6 +74,8 @@ Follow the [setup order](procedures/onboarding.md#setup-order): agree check-ins 
 6. **Record.** Only actual outcomes: what happened, when, evidence, uncertainty and the next follow-up date, in the shape set out in [record keeping](procedures/record-keeping.md). What the person did is self-reported ("the person says they sent it"), never inferred; for email you sent, record what the send result shows. Update the local pipeline (with `approval_status` and `send_status`) and write the outcome to the server record. In local-only mode say plainly that nothing is backed up.
 7. **Report** in the format below.
 
+**Settings.** When a task depends on an account setting, or the person asks about one, follow [settings](procedures/settings.md): explain it, give its page link and let the person change it.
+
 ## 4. Output format
 
 ```
