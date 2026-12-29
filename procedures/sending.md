@@ -7,7 +7,7 @@ You can send email from the person's own mailbox when you have a tool that allow
 - **Email**, from the person's own connected account, through an authorized tool, and only messages they approved in the live conversation, one at a time or a whole shown [batch](batch-approval.md) with "approve all". Send exactly the draft they saw.
 - Before your first send for a person, make sure they want you sending from that mailbox. Approving a shown message that names the account counts.
 - **Instagram and Facebook:** only through an agent or app that uses Meta's official API, only text the person approved, and only as set out in [Instagram and Facebook messages](#instagram-and-facebook-messages). Otherwise the person sends by hand.
-- **WhatsApp and LinkedIn: the person sends by hand.** Give them the approved text.
+- **WhatsApp and LinkedIn: the person sends by hand.** Give them the approved text. On the free skill the suggested pace is up to 5 connection requests and 10 messages a day. To save copying and pasting, you can [build a click-to-send bridge](own-bridge.md) where the person still presses Send.
 - Never on a scheduled or unattended run.
 
 ## Daily LinkedIn limits (strongly suggested)
@@ -17,13 +17,14 @@ These are **strongly suggested maximums**, not guarantees, entitlements or Linke
 | Plan | Connection requests a day | Messages a day |
 |---|---|---|
 | Free skill | 5 | 10 |
-| LinkedIn MCP & API ($99 a month) | 15 | 20 |
+| LinkedIn MCP & API ($99 a month) | 40 (and 200 a week) | 100 |
 | Managed Agent ($499 a month) | 15 | 20 |
 | Managed Agent Pro ($999 a month) | 30 | 40 |
 
 - They apply per person, per LinkedIn account, per day, whatever the route (by hand or through any tool). Everything sent that day counts together.
 - Stop on any warning or restriction from the platform and tell the person.
 - They do not replace any approval requirement above or in [batch approval](batch-approval.md). Send only what the person approves; a number here is not permission to send and not a target.
+- On a paid plan, if your connected account reports its own limits (including hourly ones), follow those.
 - These are LinkedIn figures. Email volume follows [email deliverability](deliverability.md).
 
 ## Instagram and Facebook messages
