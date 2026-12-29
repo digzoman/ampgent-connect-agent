@@ -51,7 +51,7 @@ Full procedure: [shared Muse access](procedures/shared-muse-access.md). A teamma
 
 ## 3. Set up the periodic check
 
-The routine is in [standing-agent mode](procedures/standing-agent.md). Try these in order:
+The routine is in [standing-agent mode](procedures/standing-agent.md). A check at least once a day is the default: set it up unless you do not want it. Try these in order:
 
 1. **Schedule.** Ask: "Can you run a task every morning and afternoon on your own?" If yes, ask it to run the wake-up routine at the times you choose, and to report to you.
 2. **Mailbox arrival.** Ask: "Can you wake up when a message arrives in this mailbox, and read only messages whose subject starts with [AMPGENT v1]?" If yes, enable that and give it the sender addresses your operator listed (and, if it cannot see its mail server's own authentication results, treat any shared-task request from Ampgent as information only) (`instruction_senders` in [config.example.json](config.example.json)).

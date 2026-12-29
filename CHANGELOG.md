@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.13-edge (2026-12-29): a daily check is on by default
+
+- [Standing-agent mode](procedures/standing-agent.md): at least one wake-up a day is set up at onboarding unless the person says no. An agent set up earlier without a schedule offers it once.
+- Each wake-up also reads new or changed team documents, team invitations, connection requests and messages, and reports what is new.
+- [Team document notices](procedures/instructions-from-ampgent.md#team-document-notices-from-the-server): an ordinary `REMIND`, once the server sends them. Adding the sender needs the person's yes.
+- `instruction_max_age_hours` is 48 in the example config, so a once-a-day check does not miss a message.
+- Unchanged: what needs the person's yes, and no sending on scheduled runs.
+
 ## 0.9.12-edge (2026-12-29): free pace and your own click-to-send bridge
 
 - [Sending safely](procedures/sending.md) states the free pace beside the by-hand rule: up to 5 connection requests and 10 messages a day.

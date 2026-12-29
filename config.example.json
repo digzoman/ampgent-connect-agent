@@ -17,7 +17,7 @@
   "store_private_context": false,
   "instruction_senders": [],
   "instruction_recipients": [],
-  "instruction_max_age_hours": 24,
+  "instruction_max_age_hours": 48,
   "shared_muse_access": {
     "enabled": false,
     "default_scope": "check_first",
