@@ -1,6 +1,8 @@
 # Trial notice (template)
 
-This is the plain-language notice a person agrees to by email before an AI agent is used with Ampgent Connect. The text between the two lines of dashes is the notice. [tools/consent.mjs](../tools/consent.mjs) puts exactly this text into the email, so change it here, not in the email. If you change a word, every earlier agreement is for the old text, and a new one is needed.
+**No longer part of setup (since 0.9.11).** People with an Ampgent Connect account accept the terms on the website instead; see [terms acceptance](../procedures/trial-consent.md). This page is kept for earlier agreements and for the optional email helper.
+
+This is the plain-language notice that was agreed to by email before an AI agent was used with Ampgent Connect. The text between the two lines of dashes is the notice. [tools/consent.mjs](../tools/consent.mjs) puts exactly this text into the email, so change it here, not in the email. If you change a word, every earlier agreement is for the old text, and a new one is needed.
 
 Not reviewed by a lawyer. It is a plain statement of how the trial works, not a legal contract, and the operator's own terms still apply.
 

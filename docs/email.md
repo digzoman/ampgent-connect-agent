@@ -28,7 +28,9 @@ Send plain text from your verified address to `reply@connect.ampgent.com`:
 
 Verified live: HELP, NOTE, LINK (needs `label` and `consent_confirmed="true"`), revocation cutoff. While real-account disclosure is disabled, read commands such as CONTEXT and TASKS return `disabled`. The credential is not an API token, session or browsing link. Revoking it stops future commands; copies of old mail are not erased.
 
-### Command reference (22 commands)
+### Command reference
+
+This table is an older snapshot. The live `HELP` reply is authoritative.
 
 Generated from the server's command registry on 2026-12-10. `*` marks a required argument. Every argument is a quoted JSON string, even numbers and booleans, for example `limit="5"` or `important="true"`. Unknown arguments, duplicate keys and malformed lines fail the whole command. "Rate" is the per-credential cap per hour for that command; there is also a daily cap per credential and an hourly cap per sender.
 

@@ -44,7 +44,7 @@ Come back twice a day for two minutes if you are an individual, or use the weekl
 
 ## Want the assistant to keep going on its own?
 
-[Standing-agent mode](procedures/standing-agent.md) sets your assistant up once so that, each time it wakes up (on a schedule, or when you paste "check in"), it checks for a newer version of this skill, reads instructions from Ampgent, refreshes context, does the check-in, records the outcomes and reports. If you were given a Meta Muse or other new agent to use, start with [MUSE-QUICKSTART.md](MUSE-QUICKSTART.md). Before any agent is used with the Ampgent Connect trial, you agree to a short [trial notice](procedures/trial-consent.md) by email.
+[Standing-agent mode](procedures/standing-agent.md) sets your assistant up once so that, each time it wakes up (on a schedule, or when you paste "check in"), it checks for a newer version of this skill, reads instructions from Ampgent, refreshes context, does the check-in, records the outcomes and reports. If you were given a Meta Muse or other new agent to use, start with [MUSE-QUICKSTART.md](MUSE-QUICKSTART.md). Before an agent uses your Ampgent Connect account, you [accept the terms](procedures/trial-consent.md) on the website; no consent email is needed.
 
 For a connected networking setup, follow [network tool onboarding](procedures/onboarding.md#network-tools): WhatsApp, required email, contacts, then LinkedIn. WhatsApp and LinkedIn automation each require the risk notice and your explicit acceptance first.
 

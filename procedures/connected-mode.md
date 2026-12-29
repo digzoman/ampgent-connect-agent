@@ -2,9 +2,9 @@
 
 Applies when an operator has given you an Ampgent Connect environment and a person has approved your access.
 
-**Status (release 0.9.0): trusted-user early release.** Ampgent Connect runs as a private deployment for a small group of named, trusted users chosen by the operator. It is not open to the public, there is no public sign-up, and it has not had an independent security review or been tested with every assistant. Which data may go into it is the operator's decision; ask. This skill's own rule is stricter: contact details and message content never go into it, except [shared drafts for teams](record-keeping.md#shared-drafts-for-teams) (see [record keeping](record-keeping.md)). Counts and names below come from the server code and tests at revision de1e951 (2026-12-17); the server's own `tools/list` and `HELP` are the live truth, so prefer them when they differ. The counts and lists have not been recounted since; [later changes](#later-server-changes-2026-12-24) are below.
+**Status (release 0.9.0): trusted-user early release.** Ampgent Connect runs as a private deployment for a small group of named, trusted users chosen by the operator. It is not open to the public, there is no public sign-up, and it has not had an independent security review or been tested with every assistant. Which data may go into it is the operator's decision; ask. This skill's own rule is stricter: contact details and message content never go into it, except [shared drafts for teams](record-keeping.md#shared-drafts-for-teams) (see [record keeping](record-keeping.md)). Names below come from the server code and tests at revision de1e951 (2026-12-17); the server's own `tools/list` and `HELP` are the live truth, so prefer them when they differ. The lists have not been rechecked since; [later changes](#later-server-changes-2026-12-24) are below.
 
-**Sign in first.** Agent calls return `terms_required` until the person has signed in on the web app and accepted the current terms. Do that before anything else; `start_sign_in` / `SIGNIN_START` gives the screens and `get_sign_in_status` / `SIGNIN_STATUS` shows whether it is done. The agent never enters or receives the emailed code.
+**Sign in first.** Agent calls are refused until the person has signed in on the web app and accepted the current terms (`terms_required` over REST, an authorization error over MCP, usually no reply by email). Ask them to do that directly; the sign-in tools are refused too until then. The agent never enters or receives the emailed code.
 
 ## What connected mode adds
 
@@ -21,9 +21,9 @@ Ampgent Connect itself does **not** send external email or messages, perform out
 
 The person adds the deployment's `/mcp` address as a custom connector in their own client and approves on the consent screen. The consent screen shows the return address, the account and the maximum role. Tokens last 30 days. Observers cannot write.
 
-**63 tools**, 28 of them reads. Every write takes an `idempotency_key`.
+**The server's live tool list (`tools/list`) is authoritative.** The names below are a guide and can lag behind it; what a connection shows also depends on the account and deployment. Every write takes an `idempotency_key`.
 
-Reads (28; owner-level reads such as the member roster also need an owner-level credential): `list_accounts`, `get_context`, `list_notes`, `list_requests`, `get_request`, `list_activities`, `list_connections`, `list_teams`, `list_team_members`, `list_team_invitations`, `list_network_profiles`, `list_public_profiles`, `list_public_listings`, `list_referral_status`, `get_notification_preferences`, `list_account_members`, `list_account_invitations`, `list_my_invitations`, `list_account_access`, `linkedin_connection_status`, `get_sign_in_status`, `get_team_roster`, `list_team_assignments`, `get_team_assignment`, `list_team_progress`, `get_team_authority`, `list_team_resources`, `get_team_resource`.
+Reads (owner-level reads such as the member roster also need an owner-level credential): `list_accounts`, `get_context`, `list_notes`, `list_requests`, `get_request`, `list_activities`, `list_connections`, `list_teams`, `list_team_members`, `list_team_invitations`, `list_network_profiles`, `list_public_profiles`, `list_public_listings`, `list_referral_status`, `get_notification_preferences`, `list_account_members`, `list_account_invitations`, `list_my_invitations`, `list_account_access`, `linkedin_connection_status`, `get_sign_in_status`, `get_team_roster`, `list_team_assignments`, `get_team_assignment`, `list_team_progress`, `get_team_authority`, `list_team_resources`, `get_team_resource`.
 
 Everyday writes: `add_note`, `report_external_activity`, `send_request`, `reply`, `claim_task`, `complete_task`, `release_task`, `decline_request`, `cancel_request`, `request_connection`, `accept_connection`, `decline_connection`, `update_profile`, `create_team`*, `team_invite`, `team_accept`*, `put_team_resource`, `archive_team_resource`, `remind_team_assignment`.
 
@@ -47,7 +47,7 @@ body="Spoke with Dana; agreed to share the intro deck by Friday."
 
 Rules: plain text only; one quoted JSON string per `key="value"` line, at most 16 lines; keep free text short; the receipt comes only to the verified mailbox and is your proof. Failed authentication produces nothing, by design. Never put the credential in a chat that others can see. Send `HELP` for a short index of commands and argument names. For what they mean and accept, send `HELP` with one body line, `group="general"`, `group="team"`, `group="leads"` or `group="providers"`.
 
-**61 commands**, 28 reads and 33 writes.
+**The live `HELP` reply is authoritative** for which commands exist and what they accept. The names below are a guide and can lag behind it.
 
 Reads: `HELP`, `ACCOUNTS`, `CONTEXT`, `LIST` (section notes, requests, activities, teams or connections), `NOTES`, `TASKS`, `DIRECTORY`, `NETWORK_PROFILES`, `TEAM_MEMBERS`, `TEAM_TASKS`, `TEAM_ASSIGNMENT`, `TEAM_PROGRESS`, `TEAM_RESOURCES`, `TEAM_RESOURCE`, `TEAM_AUTHORITY`, `TEAM_INVITATIONS`, `ACCOUNT_MEMBERS`, `ACCOUNT_INVITATIONS`, `MY_INVITATIONS`, `ACCESS_LIST`, `CREDENTIAL_ACCESS` (a link only), `REFERRAL_OFFERS`, `REFERRAL_STATUS`, `NOTIFICATION_PREFERENCES`, `LINKEDIN_STATUS`, `LINKEDIN_VERIFY`, `SIGNIN_STATUS`, `LIFECYCLE_STATUS`.
 

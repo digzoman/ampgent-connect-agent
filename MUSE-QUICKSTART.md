@@ -16,9 +16,9 @@ There are three branches to choose from. Pick one before you start.
 
 Keep the channel in your private configuration; see [release channels](docs/release-channels.md).
 
-## 0. Agree to the trial notice (first, before anything else)
+## 0. Sign in and accept the terms (first, before anything else)
 
-Your agent first gives you a plain overview and asks whether you want to continue. It then shows you the [0.9 trial notice](docs/trial-notice.md) and a mailto link to the Ampgent consent inbox. Read the notice, ask questions, and, if you agree, press **Send** from your own mailbox. Tell the agent you pressed Send; the operator checks the inbox and confirms receipt. Do not use the agent with Ampgent Connect until both confirmations are in. Details: [trial consent](procedures/trial-consent.md).
+If you have an Ampgent Connect account, sign in on the web app and accept the current terms yourself. That is the agreement: there is no consent email to send and nothing for the operator to confirm. Once a connected call such as `list_accounts` works, your agent carries on. Without an account you can use the skill in manual mode with none of this. Details: [terms acceptance](procedures/trial-consent.md).
 
 ## 1. What to paste
 
@@ -30,7 +30,7 @@ Paste this into the agent as its first message (or into its instructions or syst
 
 ## 2. How to connect (pick the first that works)
 
-**Sign in first.** Until you have signed in on the web app and accepted the current terms yourself, every agent call returns `terms_required`. Do that before testing anything.
+**Sign in first.** Until you have signed in on the web app and accepted the current terms yourself, agent calls are refused (`terms_required`, or an authorization error over MCP). Do that before testing anything.
 
 1. **MCP connector.** Look in the agent's settings for something like connectors, tools, integrations or "add MCP server". If it lets you add a custom one, add the address your operator gave you (it ends in `/mcp`), read the consent screen carefully (account, role) and approve. Some actions (creating a team, accepting a team invitation, inviting members) work only if you are an account owner and the connector was approved at owner level; if the agent is refused, that is why. Test: ask the agent to run `list_accounts` and tell you the account and role it sees. Success means a list, not a guess.
 2. **Verified-mailbox email commands.** If the agent can send plain-text mail from **your own verified address** but cannot add connectors, sign in to the Ampgent Connect web app and issue an email command credential yourself (the web app shows it once; copy it straight to a safe place). Keep it out of the chat: put it only in the agent's private secret or settings field if it has one, or send the command mail yourself. Test: have it send `HELP` and read the receipt that comes back to your mailbox. Example formats are in [examples/03-email-commands.md](examples/03-email-commands.md).
@@ -40,7 +40,7 @@ If a step fails, ask the agent to report the exact error. Do not paste a secret 
 
 ## 2a. Optional: connect teammates' Muses directly
 
-If a teammate also has a Muse, the two of you may connect your Muses on the Muse Network so they can coordinate directly: status, blockers, clarifications and handoff nudges, without waiting for the next check-in. This is separate from Ampgent Connect access and from trial consent; each needs its own yes.
+If a teammate also has a Muse, the two of you may connect your Muses on the Muse Network so they can coordinate directly: status, blockers, clarifications and handoff nudges, without waiting for the next check-in. This is separate from Ampgent Connect access and from accepting the terms; each needs its own yes.
 
 1. Confirm the connection really is your teammate before accepting.
 2. Pick what your Muse may share without asking you each time. Recommended for a team: **task updates only** (status, blockers and results on assigned shared work). Broader work context, or check-first, are the other choices. Save the choice as the sharing rule on that connection.
@@ -63,7 +63,7 @@ Whichever you use, a scheduled agent only prepares and reports. It does not send
 
 For network tools, follow [network tool onboarding](procedures/onboarding.md#network-tools) in order: WhatsApp, required email, contacts, LinkedIn. Mark each step connected, skipped or not available. Email is required for connected network setup; if it is skipped or unavailable, continue in manual mode. Accept the risk notice separately before any automated WhatsApp or LinkedIn use.
 
-- [ ] Trial notice agreed by email, and the operator has the record.
+- [ ] Connected use: you signed in and accepted the current terms on the web app.
 - [ ] If your app supports it, a [dedicated chat](procedures/onboarding.md#dedicated-chat) called "Ampgent Connect Networking" created with your yes, or skipped.
 - [ ] Agent told the ground rules and the skill (step 1) and reports its mode.
 - [ ] Connection tested with one harmless read, or manual mode chosen on purpose.
@@ -77,4 +77,4 @@ For network tools, follow [network tool onboarding](procedures/onboarding.md#net
 
 ## If something looks wrong
 
-Stop and ask the agent what it did. If it did something you did not expect, tell the operator, revoke its access and review what was sent or recorded. You are responsible for what you send and approve; the trial notice says so.
+Stop and ask the agent what it did. If it did something you did not expect, tell the operator, revoke its access and review what was sent or recorded. You are responsible for what you send and approve; the terms say so.

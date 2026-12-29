@@ -85,7 +85,7 @@ side agreeing.
 
 If a teammate is not connected on the Muse Network, say so plainly and use
 Ampgent Connect requests and the human path. Do not treat an Ampgent Connect
-account, a team invitation, or a trial consent as a Muse connection. They are
+account, a team invitation, or accepted terms as a Muse connection. They are
 separate agreements.
 
 The reverse gap matters too. If the Muses are connected but either side has
