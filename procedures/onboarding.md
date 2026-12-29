@@ -6,22 +6,22 @@ Public and general users follow the stable `main` branch. Invited testers use `b
 
 ## Setup order
 
-Set up in this order, after the trial notice in step 0 (connected use). Skip what does not apply, and say so. Where the assistant's app supports it, first offer a [dedicated chat](#dedicated-chat).
+Set up in this order, after the terms step in step 0 (connected use). Skip what does not apply, and say so. Where the assistant's app supports it, first offer a [dedicated chat](#dedicated-chat).
 
 1. **Check-ins first.** Agree when the assistant checks in and set the schedule ([standing-agent mode](standing-agent.md)), or agree the "check in" habit.
 2. **Who and what, before any prospecting.** Take the ideal contact and the message template from the team brief if the owner's team has one (the owner shares it, or it comes through Ampgent Connect; it is never in this repository). Otherwise build them with [worksheet 1](../worksheets/01-goals-and-ideal-contacts.md). Get the owner's yes on both.
 3. **How contacts will be found, before picking any.** Agree the sources and connect them ([network tools](#network-tools)). With nothing connected, the owner types the names in.
 4. **Pick contacts** from those sources and build the pipeline with [worksheet 2](../worksheets/02-relationship-pipeline.md). Follow [finding contacts](finding-contacts.md): people the owner already knows first (they may skip this), and new prospects as a separate campaign.
 5. **Draft and approve.** Today's three actions, using [batch approval](batch-approval.md) for anything to be sent.
-6. **Optional, per teammate: shared Muse access.** If a teammate has a Muse, both owners may connect their Muses for direct coordination, choose a sharing scope (task updates only is the team default), and test one ping plus one real handoff. Separate yes from trial consent and Ampgent Connect access. See [shared Muse access](shared-muse-access.md). Skip it plainly when a teammate is not connected.
+6. **Optional, per teammate: shared Muse access.** If a teammate has a Muse, both owners may connect their Muses for direct coordination, choose a sharing scope (task updates only is the team default), and test one ping plus one real handoff. Separate yes from accepting the terms and Ampgent Connect access. See [shared Muse access](shared-muse-access.md). Skip it plainly when a teammate is not connected.
 
 ## Dedicated chat
 
 If the host app supports sub chats, threads or projects (Muse and Duet are known to), encourage the owner to keep Ampgent Connect work in one called **Ampgent Connect Networking**. Ask before creating it; if one already exists, use it. Then keep Connect-related conversations there. Where the host does not support this, skip it silently. Never copy private data between chats beyond what the task needs. A new chat does not carry over approvals or change any consent or sending rule.
 
-## Step 0: trial consent (connected use only)
+## Step 0: accept the terms (connected use only)
 
-Before an AI agent is used with the trial deployment, the person agrees to the plain-language [trial notice](trial-consent.md) by email. Manual use (layer 1) needs no deployment and no notice.
+The person signs in on the Ampgent Connect web app and accepts the current terms there. A successful account call shows they have; do not ask for a consent email. See [terms acceptance](trial-consent.md). Manual use (layer 1) needs no deployment and no terms step.
 
 ## Layer 1: manual (ten minutes, nothing to install)
 
@@ -33,7 +33,7 @@ Before an AI agent is used with the trial deployment, the person agrees to the p
 
 ## Layer 2: connected (optional, needs an operator and a human)
 
-Ampgent Connect is a trusted-user early release, not open to the public. Only proceed if the operator has given you access, and after the trial notice in step 0.
+Ampgent Connect is a trusted-user early release, not open to the public. Only proceed if the operator has given you access, and after the terms step in step 0.
 
 1. The human signs in on the web app, completes the challenge, opens the emailed link and accepts the displayed terms.
 2. The human creates or selects an account and sets objectives.

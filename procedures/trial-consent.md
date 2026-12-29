@@ -1,38 +1,28 @@
-# Trial consent by mailto link (do this first)
+# Terms acceptance (do this first for connected use)
 
-Before anyone uses an AI agent with this skill on the trial deployment, the person agrees to a short, plain trial notice by email. It says this is a trial, what the operator is not responsible for, and that the person stays responsible for reviewing what their agent does. The notice text is [docs/trial-notice.md](../docs/trial-notice.md). It is not lawyer-reviewed.
+A person who uses Ampgent Connect accepts its current Terms of Service and Privacy Notice themselves, on the website, when they sign in. **That is the agreement. Do not ask for a consent email, and do not wait for an operator to confirm one.**
 
-This is a record that the person saw and agreed to the exact text. It is not a signature, it does not replace the operator's terms, and it never gives an agent permission to do anything the ground rules forbid.
+Manual use (no Ampgent Connect account) needs no sign-in, no terms step and no email.
 
-## Steps (the operator, or the owner for their own team)
+## How the agent knows
 
-1. **Give a plain overview and ask whether to continue.** Explain that this is an early trial, the operator's limits, and the person's responsibility for reviewing the agent. Do not start consent until the person wants to continue.
-2. **Show the notice.** Show the full [0.9 trial notice](../docs/trial-notice.md) and answer questions. If they still want to continue, create a link using a private operator config based on [config.example.json](../config.example.json). `consent_to` defaults to the Ampgent consent inbox (consent@connect.ampgent.com); set it only to use a different inbox. `channel` defaults to `stable` and selects the notice page on `main`, `beta` or `edge`. The copied config sets `consent_notice_url` to `null`, so it follows the selected channel. Keep `consent_notice_sha256` equal to the normalized text fingerprint in the example; the helper refuses to make a link if its local notice text does not match that fingerprint. If an operator changes the notice text, update and review the fingerprint with it.
+Ampgent Connect refuses agent calls until the person has accepted the current terms. So one successful account call, such as `list_accounts` (or `ACCOUNTS` by email commands) returning their account, is the evidence. A public page or public directory call proves nothing, and neither does a tool merely appearing in a list.
 
-```bash
-node tools/consent.mjs link --config config.local.json
-```
+## Steps
 
-Give the teammate the printed mailto link. It opens a draft to the consent inbox with subject `I agree to the Ampgent Connect trial notice version 0.9` and a short agreement, notice id, SHA-256 fingerprint, and full-notice link. The SHA-256 fingerprint covers the notice ID line plus the notice text, as in 0.9.0, so changing either changes the fingerprint. The person presses **Send** from their own mailbox. This one message is their own consent, so the agent does not send it for them. Share the printed plain-text body if their mail app ignores mailto links.
+1. **Give a short plain overview.** This is an early release, agents can make mistakes, and the person is responsible for reviewing what their agent does and everything they send or approve. They can stop at any time and ask for their data to be removed.
+2. **Try one harmless call** if a connection is already set up. If it succeeds, carry on with setup.
+3. **If it is refused,** ask the person to sign in on the web app, read the terms and accept them there. Over REST the refusal reads `terms_required`; over MCP it can show as an authorization error; email commands may get no reply. Then try again. If it still fails, check the connection or credential and report the exact error. Never accept terms for the person.
+4. **Later refusals.** When the terms change, the person is asked to accept the new version and calls are refused until they do. Ask them to sign in again.
 
-3. **Wait for receipt.** The agent asks the teammate to confirm they pressed Send. The operator checks the consent inbox and confirms receipt to the agent. The agent does no Ampgent Connect work until both confirmations are present. A teammate's statement alone is not receipt, and an operator's receipt alone does not confirm the teammate chose to send.
-4. **Keep the record.** The operator records the notice id, fingerprint, sender and receipt time in a private log outside the Git checkout. The link does not send or verify mail. The operator checks the actual inbox message and confirms that its notice id and fingerprint match the values printed by the tool.
+Accepting the terms does not give an agent permission to do anything the ground rules forbid. The separate [risk notice before automated WhatsApp or LinkedIn use](onboarding.md#risk-notice-for-automated-whatsapp-or-linkedin-use) still applies.
 
-The helper's `make` and `verify` commands remain available for existing workflows. `make` prints the full quoted-notice email; `verify` checks that legacy reply format and is not part of the new mailto flow:
-
-```bash
-node tools/consent.mjs verify --reply reply.txt --from "<sender address as shown in the mail app>" --sender "<the person's address>"
-```
-
-5. **Only then** set the person up: [MUSE-QUICKSTART.md](../MUSE-QUICKSTART.md), [standing-agent mode](standing-agent.md), [onboarding](onboarding.md).
-
-If the notice text changes, the id and fingerprint change, and earlier agreements stay valid only for the earlier text. Ask again for the new one.
-
-## What this does not prove
-
-- That the person really controls the mailbox. Check that the mail system's own sender checks (SPF, DKIM, DMARC) passed, as for [instructions from Ampgent](instructions-from-ampgent.md), and for anything important ask the person to confirm by another route.
-- That the person understood it. Keep the notice short and in plain words, and answer questions honestly.
+Then continue with [MUSE-QUICKSTART.md](../MUSE-QUICKSTART.md), [standing-agent mode](standing-agent.md) or [onboarding](onboarding.md).
 
 ## Stopping
 
 The person can stop at any time and ask for their data to be removed. Revoke their credentials, stop the agent's schedule and follow the operator's removal process. Record when you did.
+
+## The earlier email notice
+
+Before 0.9.11 the skill asked for a [trial notice](../docs/trial-notice.md) to be agreed by email. It is no longer part of setup. Keep any record already made. `tools/consent.mjs` stays in the repository for an operator who chooses to use it on their own; an agent does not start that flow.

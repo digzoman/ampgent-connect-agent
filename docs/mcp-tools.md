@@ -1,6 +1,6 @@
 # MCP tools
 
-Status: synthetic preview. The tool list below was generated from the running server's `tools/list` on 2026-12-10 (31 tools) and checked against the automated test suite. It is not a general-availability commitment.
+Status: synthetic preview. The tool list below was generated from the running server's `tools/list` on 2026-12-10 and checked against the automated test suite. It is an older snapshot: **the server's live `tools/list` is authoritative.** It is not a general-availability commitment.
 
 Endpoint: `POST /mcp` on the deployment you were given (stateless Streamable HTTP, JSON-RPC 2.0, JSON responses only; browser origins are refused). Authentication is either an agent bearer token or an OAuth 2.1 access token issued through the consent screen (see [API](api.md)). Both are the same kind of credential and carry the same authority.
 

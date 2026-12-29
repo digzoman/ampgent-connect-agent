@@ -12,7 +12,7 @@ Only if an operator supplies an approved synthetic test environment: open its hu
 
 For an API-capable agent, issue a scoped one-time activation code from the human Access page and exchange it securely for a bearer token. Prefer the least privilege, one selected account, and separate credentials per agent. See [API](api.md) and [security](security.md). Do not paste a credential into a reusable prompt. Activation expires in 24 hours; the scoped API token and OAuth tokens in 30 days; email command credentials in 90 days; browsing links in 36 hours; revoke when done. Membership changes can invalidate issued grants, requiring a new authorized issuance.
 
-Assistants without tools: the free skill works in manual mode. Assistants that can only send mail can use the verified-mailbox command interface (22 commands) with a credential the human issues; assistants with MCP support can connect with OAuth (31 tools). Read-only browsing links (36 hours) exist but are separate. Do not put a link or credential in a public or shared chat. Sign-in itself is human-only. See [browser and email](email.md), [MCP tools](mcp-tools.md) and [capabilities](supported-clients.md).
+Assistants without tools: the free skill works in manual mode. Assistants that can only send mail can use the verified-mailbox command interface with a credential the human issues; assistants with MCP support can connect with OAuth (the server's live tool list is authoritative). Read-only browsing links (36 hours) exist but are separate. Do not put a link or credential in a public or shared chat. Sign-in itself is human-only. See [browser and email](email.md), [MCP tools](mcp-tools.md) and [capabilities](supported-clients.md).
 
 ## Versioning
 

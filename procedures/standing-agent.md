@@ -6,7 +6,7 @@ This mode only makes the assistant more regular. It does not give it more power.
 
 ## What the owner does once
 
-0. **First, the trial notice.** The person must have agreed to the [trial notice](trial-consent.md) by email before the agent is used. Do not set up the agent until the operator has the recorded agreement.
+0. **First, the terms (connected use).** The person signs in on the web app and accepts the current terms; one successful account call shows they have. No consent email is needed. See [terms acceptance](trial-consent.md).
 1. Pick the mode the assistant can really use ([capability detection](capability-detection.md)): the Ampgent Connect connector, verified-mailbox email commands, or neither (manual). Choose the release channel in [release channels](../docs/release-channels.md): stable for public and general use, beta for invited testers, or edge for internal team use. The default is stable. Changing channels is the owner's decision.
 2. Copy `config.example.json` to `config.local.json` **outside any Git checkout** and fill in what applies: timezone, check-in times, `instruction_senders` (the exact addresses Ampgent writes from, given to you by your operator) and `instruction_max_age_hours`.
 3. Tell the assistant, in its own settings or first message, the wake-up routine below. Use [MUSE-QUICKSTART.md](../MUSE-QUICKSTART.md) for the paste-in text.

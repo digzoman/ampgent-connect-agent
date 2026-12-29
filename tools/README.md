@@ -1,6 +1,6 @@
 # Optional local utilities
 
-`contacts.mjs` is a local-first contact organiser (CSV in, minimal pipeline out, no network, no storage) with a relationship-strength scorer: see [contact import](../procedures/contact-import.md) and [relationship strength](../procedures/relationship-strength.md). `instruction.mjs` validates messages from Ampgent ([rules](../procedures/instructions-from-ampgent.md)), and `consent.mjs` builds and checks the trial-notice email ([trial consent](../procedures/trial-consent.md)); none of the three touches the network or acts on anything. The rest of this page describes the optional HTTPS client for a secure runtime.
+`contacts.mjs` is a local-first contact organiser (CSV in, minimal pipeline out, no network, no storage) with a relationship-strength scorer: see [contact import](../procedures/contact-import.md) and [relationship strength](../procedures/relationship-strength.md). `instruction.mjs` validates messages from Ampgent ([rules](../procedures/instructions-from-ampgent.md)), and `consent.mjs` builds and checks the earlier trial-notice email, which setup no longer asks for ([terms acceptance](../procedures/trial-consent.md#the-earlier-email-notice)); none of the three touches the network or acts on anything. The rest of this page describes the optional HTTPS client for a secure runtime.
 
 # Optional HTTPS utilities
 
