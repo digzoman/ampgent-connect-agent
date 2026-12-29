@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.12-edge (2026-12-29): free pace and your own click-to-send bridge
+
+- [Sending safely](procedures/sending.md) states the free pace beside the by-hand rule: up to 5 connection requests and 10 messages a day.
+- New [click-to-send bridge](procedures/own-bridge.md): how an agent can build one for its person, who still presses Send.
+- Paid limits match the server: LinkedIn messages 30 an hour and 100 a day; connection requests 10 an hour, 40 a day and 200 a week. WhatsApp existing chats 40 an hour and 200 a day; new chats 20 an hour and 100 a day, none in the first 24 hours after connecting. A paid account's own reported limits, or stricter, come first.
+- The free skill sends nothing through the server; the person sends by hand. The bridge rules point at both the LinkedIn and WhatsApp limits.
+
 ## 0.9.11-edge (2026-12-29): terms accepted on the website, no consent email
 
 - The trial consent email is gone from setup. A person with an Ampgent Connect account accepts the current terms on the website, and a successful account call shows the agent they have ([terms acceptance](procedures/trial-consent.md)). The agent no longer waits for an operator to confirm a receipt.

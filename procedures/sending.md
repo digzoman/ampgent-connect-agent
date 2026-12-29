@@ -7,24 +7,37 @@ You can send email from the person's own mailbox when you have a tool that allow
 - **Email**, from the person's own connected account, through an authorized tool, and only messages they approved in the live conversation, one at a time or a whole shown [batch](batch-approval.md) with "approve all". Send exactly the draft they saw.
 - Before your first send for a person, make sure they want you sending from that mailbox. Approving a shown message that names the account counts.
 - **Instagram and Facebook:** only through an agent or app that uses Meta's official API, only text the person approved, and only as set out in [Instagram and Facebook messages](#instagram-and-facebook-messages). Otherwise the person sends by hand.
-- **WhatsApp and LinkedIn: the person sends by hand.** Give them the approved text.
+- **WhatsApp and LinkedIn: the person sends by hand.** Give them the approved text. On the free skill the suggested pace is up to 5 connection requests and 10 messages a day. To save copying and pasting, you can [build a click-to-send bridge](own-bridge.md) where the person still presses Send.
 - Never on a scheduled or unattended run.
 
 ## Daily LinkedIn limits (strongly suggested)
 
 These are **strongly suggested maximums**, not guarantees, entitlements or LinkedIn's rules. Lower is fine.
 
-| Plan | Connection requests a day | Messages a day |
+| Plan | Connection requests | Messages |
 |---|---|---|
-| Free skill | 5 | 10 |
-| LinkedIn MCP & API ($99 a month) | 15 | 20 |
-| Managed Agent ($499 a month) | 15 | 20 |
-| Managed Agent Pro ($999 a month) | 30 | 40 |
+| Free skill | 5 a day | 10 a day |
+| Paid (WhatsApp, LinkedIn $99, Managed $499, Managed Pro $999) | 10 an hour, 40 a day, 200 a week, about one a minute | 30 an hour, 100 a day, including first messages to new people |
 
-- They apply per person, per LinkedIn account, per day, whatever the route (by hand or through any tool). Everything sent that day counts together.
+- They apply per person, per LinkedIn account, whatever the route (by hand or through any tool). Everything sent counts together.
+- The free skill sends nothing through the Ampgent Connect server: the person sends every message by hand, so the free pace is a suggestion for what they send. The paid numbers match what the server enforces for paid, managed and team accounts.
 - Stop on any warning or restriction from the platform and tell the person.
 - They do not replace any approval requirement above or in [batch approval](batch-approval.md). Send only what the person approves; a number here is not permission to send and not a target.
+- On a paid plan, if your connected account reports its own limits, including hourly ones, follow those, or stricter.
 - These are LinkedIn figures. Email volume follows [email deliverability](deliverability.md).
+
+## WhatsApp limits (strongly suggested)
+
+The same caveats as above: suggested maximums, not guarantees, and not WhatsApp's rules.
+
+| Plan | Existing chats | New chats |
+|---|---|---|
+| Free skill | sends nothing through the server; you send by hand and keep well under the paid numbers | same |
+| Paid | 40 an hour, 200 a day | 20 an hour, 100 a day |
+
+- A new chat is the first message to a person you have not chatted with. Send no new chats in the first 24 hours after a WhatsApp account is connected.
+- The server also keeps a gap of about two minutes between new chats on paid plans.
+- Everything sent from the account counts together, whatever the route. Stop on any warning or restriction and tell the person.
 
 ## Instagram and Facebook messages
 
