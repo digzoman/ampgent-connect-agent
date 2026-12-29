@@ -14,5 +14,5 @@ Show the approved drafts as a short list, one button each. A single local web pa
 - It never presses Send, clicks inside WhatsApp or LinkedIn, reads their pages or runs on a schedule.
 - Keep numbers, names and drafts on the person's own device. Never put them in this repository or a public page.
 - Before showing an item, check for a new reply, an opt-out or the same message already sent ([sending safely](sending.md#before-each-send)).
-- Stay within the [free pace](sending.md#daily-linkedin-limits-strongly-suggested): up to 5 connection requests and 10 messages a day.
+- Stay within the free pace for the channel: [LinkedIn](sending.md#daily-linkedin-limits-strongly-suggested) (up to 5 connection requests and 10 messages a day) or [WhatsApp](sending.md#whatsapp-limits-strongly-suggested). The person approves each message, one at a time, and presses Send themselves.
 - Opening a chat is not sending. Record a message as sent only when the person says they sent it.
