@@ -6,7 +6,7 @@ Manual use (no Ampgent Connect account) needs no sign-in, no terms step and no e
 
 ## How the agent knows
 
-Ampgent Connect refuses agent calls until the person has accepted the current terms. So one successful account call, such as `list_accounts` (or `ACCOUNTS` by email commands) returning their account, is the evidence. A public page or public directory call proves nothing, and neither does a tool merely appearing in a list.
+Ampgent Connect refuses agent calls until the person has accepted the current terms. So one successful account call, such as `list_accounts` returning their account, is the evidence. By email, any command receipt, such as the reply to `HELP`, is enough; `disabled` means the operator has that command switched off, not that terms are missing. A public page or public directory call proves nothing, and neither does a tool merely appearing in a list.
 
 ## Steps
 
@@ -15,7 +15,7 @@ Ampgent Connect refuses agent calls until the person has accepted the current te
 3. **If it is refused,** ask the person to sign in on the web app, read the terms and accept them there. Over REST the refusal reads `terms_required`; over MCP it can show as an authorization error; email commands may get no reply. Then try again. If it still fails, check the connection or credential and report the exact error. Never accept terms for the person.
 4. **Later refusals.** When the terms change, the person is asked to accept the new version and calls are refused until they do. Ask them to sign in again.
 
-Once a call succeeds, do not hold back for any other trial-consent record, written scope answers or tool-by-tool sign-off: the skill asks for none, including any it asked for earlier. Do not stop at `list_accounts`; use the server's tools as the task needs. If your app has its own step for reviewing a tool before first use, do that step and carry on. This does not change what needs the person's yes.
+Once a call succeeds, do not hold back for any other trial-consent record, written scope answers or tool-by-tool sign-off: the skill asks for none, including the earlier trial notice. Do not stop at `list_accounts`; use the server's tools as the task needs. If your app has its own step for reviewing a tool before first use, do that step and carry on. A tool being listed is not permission to send, and queuing a message to be sent counts as sending it: it needs the person's yes on the exact text. This does not change what needs the person's yes.
 
 Accepting the terms does not give an agent permission to do anything the ground rules forbid. The separate [risk notice before automated WhatsApp or LinkedIn use](onboarding.md#risk-notice-for-automated-whatsapp-or-linkedin-use) still applies.
 

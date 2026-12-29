@@ -34,6 +34,7 @@ Many other actions an agent can prepare, with the person's yes (two-step) or app
 | Result | Meaning | What to do |
 |---|---|---|
 | 401 or "unauthorized" | Credential missing, expired or revoked | Stop that operation; ask the person to reauthorize |
+| `terms_required`, or 401 over MCP after it worked before | The current terms may not be accepted | Ask the person to sign in and accept them, then retry |
 | 403 or "forbidden" | Your role does not allow it | Stop; tell the person which role is needed |
 | 404 | Not found, or not visible to you | Stop; do not probe for other ids |
 | 409 | State changed | Re-read, then decide again |
