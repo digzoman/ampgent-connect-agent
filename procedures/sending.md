@@ -18,8 +18,8 @@ These are **strongly suggested maximums**, not guarantees, entitlements or Linke
 |---|---|---|
 | Free skill | 5 | 10 |
 | LinkedIn MCP & API ($99 a month) | 40 (and 200 a week) | 100 |
-| Managed Agent ($499 a month) | 15 | 20 |
-| Managed Agent Pro ($999 a month) | 30 | 40 |
+| Managed Agent ($499 a month) | 40 (and 200 a week) | 100 |
+| Managed Agent Pro ($999 a month) | 40 (and 200 a week) | 100 |
 
 - They apply per person, per LinkedIn account, per day, whatever the route (by hand or through any tool). Everything sent that day counts together.
 - Stop on any warning or restriction from the platform and tell the person.

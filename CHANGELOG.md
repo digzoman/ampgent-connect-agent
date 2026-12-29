@@ -4,7 +4,7 @@
 
 - [Sending safely](procedures/sending.md) states the free pace beside the by-hand rule: up to 5 connection requests and 10 messages a day.
 - New [click-to-send bridge](procedures/own-bridge.md): how an agent can build one for its person, who still presses Send.
-- The $99 row now reads 40 connection requests a day (200 a week) and 100 messages a day. A paid account's own reported limits come first.
+- Every paid row ($99, $499, $999) now reads 40 connection requests a day (200 a week) and 100 messages a day. A paid account's own reported limits come first.
 
 ## 0.9.11-edge (2026-12-29): terms accepted on the website, no consent email
 
