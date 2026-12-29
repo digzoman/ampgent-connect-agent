@@ -11,7 +11,7 @@ This mode only makes the assistant more regular. It does not give it more power.
 2. Copy `config.example.json` to `config.local.json` **outside any Git checkout** and fill in what applies: timezone, check-in times, `instruction_senders` (the exact addresses Ampgent writes from, given to you by your operator) and `instruction_max_age_hours`.
 3. Tell the assistant, in its own settings or first message, the wake-up routine below. Use [MUSE-QUICKSTART.md](../MUSE-QUICKSTART.md) for the paste-in text.
 4. Set the schedule if the assistant can keep one (a scheduled task, a recurring reminder, or "when a message arrives in this mailbox"). If it cannot, use the degraded path at the end of this page.
-5. Decide, in writing, what the agent may do without you. The default is: read, prepare drafts, write notes and tasks inside Ampgent Connect, and report. Everything that sends, shares, deletes, spends or changes settings waits for you. Email you approve in a live conversation the agent can then send ([sending safely](sending.md)).
+5. Optional: say what the agent may do without you. If you say nothing, the default applies, and no written answer is needed before the agent starts. The default is: read, prepare drafts, write notes and tasks inside Ampgent Connect, and report. Everything that sends, shares, deletes, spends or changes settings waits for you. Email you approve in a live conversation the agent can then send ([sending safely](sending.md)).
 
 ## The wake-up routine
 

@@ -15,6 +15,8 @@ Ampgent Connect refuses agent calls until the person has accepted the current te
 3. **If it is refused,** ask the person to sign in on the web app, read the terms and accept them there. Over REST the refusal reads `terms_required`; over MCP it can show as an authorization error; email commands may get no reply. Then try again. If it still fails, check the connection or credential and report the exact error. Never accept terms for the person.
 4. **Later refusals.** When the terms change, the person is asked to accept the new version and calls are refused until they do. Ask them to sign in again.
 
+Once a call succeeds, do not hold back for any other trial-consent record, written scope answers or tool-by-tool sign-off: the skill asks for none, including any it asked for earlier. Do not stop at `list_accounts`; use the server's tools as the task needs. If your app has its own step for reviewing a tool before first use, do that step and carry on. This does not change what needs the person's yes.
+
 Accepting the terms does not give an agent permission to do anything the ground rules forbid. The separate [risk notice before automated WhatsApp or LinkedIn use](onboarding.md#risk-notice-for-automated-whatsapp-or-linkedin-use) still applies.
 
 Then continue with [MUSE-QUICKSTART.md](../MUSE-QUICKSTART.md), [standing-agent mode](standing-agent.md) or [onboarding](onboarding.md).

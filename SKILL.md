@@ -7,7 +7,7 @@ description: B2B networking coach and coordinator. Builds a goal and ideal-conta
 
 Version 0.9.11 (see [VERSION](VERSION) and [CHANGELOG.md](CHANGELOG.md)). Free, portable, useful with nothing but a chat assistant. When a connected Ampgent Connect path is available, the same routine also reads shared context and records real outcomes. When teammates' Muses are connected to each other, [shared Muse access](procedures/shared-muse-access.md) adds direct Muse-to-Muse coordination on top, never instead of that record. Ampgent Connect itself is a trusted-user early release: a private deployment for a small group the operator chose, not open to the public. Start with [START-HERE.md](START-HERE.md) if you are a person; the rest of this file is written for the assistant.
 
-For connected use, the person accepts the current terms on the Ampgent Connect website; a successful account call shows they have, so never ask for a consent email ([terms acceptance](procedures/trial-consent.md)). Manual use needs no terms step. If the agent will keep working between conversations, read [standing-agent mode](procedures/standing-agent.md).
+For connected use, the person accepts the current terms on the Ampgent Connect website; a successful account call shows they have, so never ask for a consent email ([terms acceptance](procedures/trial-consent.md)). There is no other consent record, written questionnaire or tool-by-tool sign-off to finish first: once connected, use the server's tools as the task needs, within the ground rules below. Manual use needs no terms step. If the agent will keep working between conversations, read [standing-agent mode](procedures/standing-agent.md).
 
 ## Which branch to use
 

@@ -3,6 +3,7 @@
 ## 0.9.11-edge (2026-12-29): terms accepted on the website, no consent email
 
 - The trial consent email is gone from setup. A person with an Ampgent Connect account accepts the current terms on the website, and a successful account call shows the agent they have ([terms acceptance](procedures/trial-consent.md)). The agent no longer waits for an operator to confirm a receipt.
+- Once connected, the agent does not hold back for a written consent record, scope answers or a tool-by-tool sign-off; saying what it may do on its own is optional. What needs the person's yes is unchanged.
 - Unchanged: manual mode needs no account or terms step, and the separate risk notice before automated WhatsApp or LinkedIn use still applies. `tools/consent.mjs` and the notice text stay, unused by setup.
 - Removed fixed tool and command counts: the server's live tool list (`tools/list`, `HELP`) is authoritative.
 
