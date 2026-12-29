@@ -17,7 +17,7 @@ These are **strongly suggested maximums**, not guarantees, entitlements or Linke
 | Plan | Connection requests | Messages |
 |---|---|---|
 | Free skill | 5 a day | 10 a day |
-| Paid (WhatsApp, LinkedIn $99, Managed $499, Managed Pro $999) | 10 an hour, 40 a day, 200 a week | 30 an hour, 100 a day |
+| Paid (WhatsApp, LinkedIn $99, Managed $499, Managed Pro $999) | 10 an hour, 40 a day, 200 a week, about one a minute | 30 an hour, 100 a day, including first messages to new people |
 
 - They apply per person, per LinkedIn account, whatever the route (by hand or through any tool). Everything sent counts together.
 - The free skill sends nothing through the Ampgent Connect server: the person sends every message by hand, so the free pace is a suggestion for what they send. The paid numbers match what the server enforces for paid, managed and team accounts.
@@ -32,7 +32,7 @@ The same caveats as above: suggested maximums, not guarantees, and not WhatsApp'
 
 | Plan | Existing chats | New chats |
 |---|---|---|
-| Free skill | up to 10 messages a day, by hand | counted in the same 10 |
+| Free skill | sends nothing through the server; you send by hand and keep well under the paid numbers | same |
 | Paid | 40 an hour, 200 a day | 20 an hour, 100 a day |
 
 - A new chat is the first message to a person you have not chatted with. Send no new chats in the first 24 hours after a WhatsApp account is connected.
