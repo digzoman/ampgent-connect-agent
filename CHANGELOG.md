@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.14-edge (2026-12-29): say what a yes will do
+
+- Every request for approval now says whether the person's yes [sends right away, only queues, or sends nothing](procedures/sending.md#say-what-their-yes-will-do).
+- [Queued WhatsApp and LinkedIn](procedures/sending.md#queued-whatsapp-and-linkedin-paid-accounts): paid accounts can queue approved text. With automatic sending on, queuing sends it with no further review, so agents never queue to save or preview a draft.
+- Replaces the older wording that WhatsApp and LinkedIn are always sent by hand. Automatic sending settings are unchanged.
+
 ## 0.9.13-edge (2026-12-29): a daily check is on by default
 
 - [Standing-agent mode](procedures/standing-agent.md): at least one wake-up a day is set up at onboarding unless the person says no. An agent set up earlier without a schedule offers it once.

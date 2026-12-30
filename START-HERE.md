@@ -36,7 +36,7 @@ Type or paste a short list of people you already know and may want to reconnect 
 
 ## Step 4. Take today's three actions
 
-The assistant gives you three prioritised actions with drafts (a short follow-up, a warm introduction request, a thank-you). Read them and edit them. Then approve them one at a time, or all together with "approve all", and your assistant can send the emails from your own mailbox, if it has a tool that allows that ([sending safely](procedures/sending.md)). Instagram and Facebook messages can be sent only through an agent or app that uses Meta's official API, within its limits. Otherwise, and for WhatsApp and LinkedIn, send them yourself.
+The assistant gives you three prioritised actions with drafts (a short follow-up, a warm introduction request, a thank-you). Read them and edit them. Then approve them one at a time, or all together with "approve all", and your assistant can send the emails from your own mailbox, if it has a tool that allows that ([sending safely](procedures/sending.md)). Instagram and Facebook messages can be sent only through an agent or app that uses Meta's official API, within its limits. Otherwise, and for WhatsApp and LinkedIn, send them yourself. (A paid Ampgent Connect account can send WhatsApp and LinkedIn; see [sending safely](procedures/sending.md#say-what-their-yes-will-do).)
 
 ## Step 5. Keep a rhythm
 
