@@ -30,7 +30,7 @@ Count only what really happened (see [measuring a week](README.md#measuring-a-we
 - Catch-ups held
 - Dormant contacts moved to Warm or Active
 
-**Stop or pause when:** One gentle follow-up after 7 days, then pause for 90 days. Never send a third message.
+**Stop or pause when:** One gentle follow-up after 7 days, then pause for 90 days. Never send a third message. This is stricter than the [operating plan](../procedures/operating-plan.md) default, and for dormant contacts it wins.
 
 **Read the numbers carefully:** with fewer than about 15 sent notes, treat any ratio as an anecdote and change nothing yet. Ask what you would do differently for the person, not just for the number.
 

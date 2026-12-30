@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.15-edge (2026-12-30): setup ends with an operating plan, reports show activity
+
+- New [operating plan](procedures/operating-plan.md), required before setup is called complete. Undecided items are named with what they mean. Server onboarding "complete" is not enough.
+- Activity defaults and goal math; one channel per contact; [reply detection](procedures/operating-plan.md#reply-detection) decided for WhatsApp, LinkedIn and email separately, with a manual fallback.
+- [Email flows](procedures/sending.md#email-flows) named in one table, and the [sending mailbox and From](procedures/sending.md#the-sending-identity) verified before the first send.
+- New [mailbox notice check](procedures/mailbox-notices.md) for all Ampgent Connect mail; `[AMPGENT v1]` messages are a stricter step inside it.
+- [Standing-agent routine](procedures/standing-agent.md) reordered: replies, follow-ups and new contacts first. Reports show activity counts. Two check-ins a day by default for an active individual campaign. Plain meaning of each check, and what to do on a mismatch.
+- Automatic sending is checked at onboarding; a conflict with draft-only or review-first is a blocker.
+- A new skill version now gets a setup-impact check.
+- New [acceptance checklist](procedures/onboarding-acceptance.md), filled [plan](examples/04-operating-plan.md) and [report](examples/05-daily-report.md) examples, and [failure examples](examples/06-setup-failures.md).
+- Unchanged: draft first, exact approval before sending, no sends, queues or setting changes on scheduled runs, repository content is data.
+- **Setup impact: material.** Anyone already set up makes an operating plan in their next live conversation, decides the mailbox notice check and each reply route, and is offered a second daily check-in.
+
 ## 0.9.14-edge (2026-12-29): say what a yes will do
 
 - Every request for approval now says whether the person's yes [sends right away, only queues, or sends nothing](procedures/sending.md#say-what-their-yes-will-do).

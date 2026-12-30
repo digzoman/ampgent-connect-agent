@@ -14,9 +14,9 @@ Keep 10 to 25 relationships. This is a working list, not a database. Use first n
 
 ## Template (copy as a table or as lines)
 
-| Person | Company or role | How you know them | Stage | Last real contact | Strength | Why it matters | Next step and date | Draft `approval_status` | `send_status` |
-|---|---|---|---|---|---|---|---|---|---|
-| Alex R. | Operations lead, mid-size logistics firm | Worked together on a project in 2024 | Dormant | 2025-03 | faint | Their team buys scheduling software | Share a short article on route planning; ask how it is going (by Friday) | draft | not_sent |
+| Person | Company or role | How you know them | Channel | Stage | Last real contact | Strength | Why it matters | Next step and date | Draft `approval_status` | `send_status` |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Alex R. | Operations lead, mid-size logistics firm | Worked together on a project in 2024 | LinkedIn | Dormant | 2025-03 | faint | Their team buys scheduling software | Share a short article on route planning; ask how it is going (by Friday) | draft | not_sent |
 
 ## Draft status fields
 
