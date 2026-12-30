@@ -67,7 +67,7 @@ A short-lived read-only view. You may read it. It cannot write, and anyone holdi
 
 Source: the server's screen-action parity audit. "Prepare" means the agent starts the action; the **person** then approves.
 
-**An agent can do it on its own authority** (low impact): notes, external-activity counts, requests, replies, claim, complete, release, decline, cancel, connection requests and accepting or declining them, profile text, creating a team, team invitations and acceptance, team resources (captain or editor), reminders, and every read.
+**An agent can do it on its own authority** (low impact): notes, external-activity counts, requests, replies, claim, complete, release, decline, cancel, connection requests and accepting or declining them, profile text, creating a team, team invitations and acceptance, team resources (captain or editor), reminders, and every read. On a scheduled or unattended run, only report connection requests and team invitations; send and accept none ([standing-agent mode](standing-agent.md)).
 
 **An agent prepares and shows the plain summary; it confirms only when the person says yes in the live conversation, never on a scheduled or unattended run** (two-step): publish or unpublish the public profile; block or remove a connection; submit a referral (the person must also give consent, which an agent can never assert for them) or a problem report; change notification preferences; invite a known member to an account; cancel invitations; leave a team; revoke credentials, browser links or assistant access; send account context to the person's own verified mailbox.
 

@@ -7,7 +7,7 @@ Mode: MCP   Account: Example Studio (owner)   Date: 11 March, 08:30
 Goal: 6 booked chats by 31 March. Booked so far: 1. Weekdays left: 15.
 
 Activity since the last report (plan: 2 first messages a weekday)
-  New names added: 5 (the weekly top-up)
+  New names added: 5 (picked with you)
   Drafts ready: 2   Approved: 2   Sent by you: 0   Sent by me: 2 (email)
   Replies: email 1 | WhatsApp not checked (manual) | LinkedIn not checked (manual)
   Follow-ups: 2 due, 0 done   Chats booked: 0 new

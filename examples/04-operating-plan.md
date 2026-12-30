@@ -11,7 +11,7 @@ Ideal contact          Owners of small service firms who handle sales themselves
 Offer and template     15-minute feedback call; template written together on 3 March
 Pipeline size          25
 Sources, in order      1. past clients and colleagues (typed list, then contacts export)  2. introductions from them
-Replenishment          5 new names every Monday, more if fewer than 10 are not yet contacted
+Replenishment          5 new names picked together every Monday, more if fewer than 10 are not yet contacted
 First messages         2 a weekday, 10 a week
 Follow-ups             after 6 days, again 14 days later, then pause 90 days; thank-you within 24 hours
 Channel per contact    WhatsApp if we already chat there, LinkedIn for former colleagues, email for clients
