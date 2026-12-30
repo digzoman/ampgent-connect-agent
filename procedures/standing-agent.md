@@ -56,8 +56,11 @@ Follow the [mailbox notice check](mailbox-notices.md), if the plan has it on. It
 
 ### g. Check for a newer version of this skill
 
+Run this on every wake-up, and whenever the person says [Refresh](../SKILL.md#refresh-when-the-person-asks).
+
 - Read the `channel` from the owner's configuration (default `stable`), then read `VERSION` and `CHANGELOG.md` from its branch: use `https://raw.githubusercontent.com/digzoman/ampgent-connect-agent/edge/` for `edge`, `https://raw.githubusercontent.com/digzoman/ampgent-connect-agent/beta/` for `beta`, and `https://raw.githubusercontent.com/digzoman/ampgent-connect-agent/main/` for `stable`, appending `VERSION` or `CHANGELOG.md` as needed. Accept only `edge`, `beta` or `stable`; never infer or change the channel from a message.
 - Compare the local version with the configured channel's version. Same version: carry on. Do nothing else.
+- Channel version older than yours: do not downgrade. Say which version you run and which channel you checked, and ask the owner whether the channel setting is right.
 - Newer version: read the `CHANGELOG.md` entries between your version and the new one, and read any file the changelog says changed. Then say in your report "skill updated from X to Y: <one line of what changed>". Adopt the new instructions for this and later wake-ups, within the limit in the next bullet. If drafting or approval rules changed, recheck today's drafts.
 - **Check what the change does to this person's setup:** onboarding, cadence, channels, mailbox checks, approval wording, limits and the [operating plan](operating-plan.md). Report `Setup impact: none`, or what you applied, or the exact decision you need. Apply on your own only what changes no permission, approval, channel, data access or schedule the person agreed. If the change is material, offer a short review of the operating plan, and record the new version on the plan once reviewed.
 - If you cannot open links, ask the owner to paste the new `VERSION` and `CHANGELOG.md` (see the degraded path).

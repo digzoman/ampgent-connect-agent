@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.17-edge (2026-12-30): Refresh also checks for a skill update
+
+- Saying [Refresh](SKILL.md#refresh-when-the-person-asks) now also checks for a newer version of this skill on your chosen branch, with or without the connector, and says whether it is current or was updated.
+- A new version never gives new permission. Changes to setup are reported as before.
+- **Setup impact: none.** No permission, approval, channel, data access or schedule changes.
+
 ## 0.9.16-edge (2026-12-30): Refresh words and new email titles
 
 - Saying Refresh, Refresh AC, Refresh Ampgent, Refresh Connect or Refresh Ampgent Connect gets the latest updates at once, by `get_updates` or by email.
