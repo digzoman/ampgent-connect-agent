@@ -1,6 +1,6 @@
 # Onboarding acceptance checklist
 
-Run this yourself before you say setup is complete. Every line must be true, or be named as undecided with its consequence.
+Run this yourself after the person approved the plan and you drafted the first three actions, and before you say setup is complete. Every line must be true, or be named as undecided with its consequence.
 
 - [ ] [Operating plan](operating-plan.md) filled, shown whole, and approved by the person. Undecided fields are listed with what they mean.
 - [ ] Goal math done. A share that is too high is flagged, with a fix offered.

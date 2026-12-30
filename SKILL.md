@@ -63,8 +63,8 @@ Follow the [setup order](procedures/onboarding.md#setup-order): agree check-ins 
 2. Restate the goal in one sentence, the ideal contact in one paragraph, and the message template. Get a yes before continuing.
 3. Agree where contacts will come from, then build the pipeline with [worksheets/02-relationship-pipeline.md](worksheets/02-relationship-pipeline.md): 10 to 25 relationships (25 by default for an active campaign), each with stage, last real contact, why it matters and a next step.
 4. Choose one playbook from [playbooks/](playbooks/README.md) for this week's main outcome.
-5. Complete the [operating plan](procedures/operating-plan.md), including the goal math, and get a yes. Check it against the [acceptance checklist](procedures/onboarding-acceptance.md).
-6. Produce today's three actions with drafts (section 3).
+5. Complete the [operating plan](procedures/operating-plan.md), including the goal math, and get a yes.
+6. Produce today's three actions with drafts (section 3). Then run the [acceptance checklist](procedures/onboarding-acceptance.md) before you say setup is complete.
 
 ## 3. A check-in (two minutes to fifteen)
 
@@ -95,7 +95,8 @@ Activity since the last report (plan: <targets>)
 Blocked: <missing approvals, reply routes or other blockers, or none>
 Top three actions (today, or tomorrow for an end-of-day report)
  1. <who> - <why now> - <exact next step> (<minutes>)
-    DRAFT (not sent): <text>
+    Channel: <email, WhatsApp, LinkedIn>   To: <recipient; for email, every address, Cc and Bcc too>   Subject: <email only>
+    DRAFT (not sent): <exact text>
     Your yes: <sends right away from [account] | only queues, you approve on the Messages screen | sends nothing, you send it>
  2. ...
 Ampgent Connect notices: <sender, subject, date, why it matters | none | check is off: what may be missed>

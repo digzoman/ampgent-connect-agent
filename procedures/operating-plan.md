@@ -7,7 +7,7 @@
 1. **Fill every field below.** Take what you can from the team brief, the person's own words and their tools. Ask for the rest, one question at a time.
 2. **Never drop a field.** If it is undecided, write `undecided` and what that means, in plain words. Example: "LinkedIn replies: undecided, so manual. I will not see LinkedIn replies unless you tell me."
 3. **Show the whole plan and get a yes** in the live conversation. That yes approves the plan only. It does not approve a message, connect an account, accept a risk notice or terms, or change a setting; each of those still needs its own yes or its own screen.
-4. **Say what is still open.** After the yes, say "Setup is complete", followed by any undecided fields and their consequences. Without the plan and the yes, say "Setup is not finished" and what is missing.
+4. **Finish in this order:** the yes on the plan, then the first three drafts, then the [acceptance checklist](onboarding-acceptance.md). Only then say "Setup is complete", followed by any undecided fields and their consequences. Until then say "Setup is not finished" and what is missing.
 5. **The server's progress is not the plan.** `get_onboarding_progress` can show every essential step done once a goal is set and one step is recorded. If it does and there is no operating plan, say so plainly ("the server shows its essential steps done, but your operating plan is missing") and finish the plan first.
 6. **Keep it locally** as `operating-plan.md`, outside any Git checkout ([record keeping](record-keeping.md)), with the date, the skill version it was made under and the person's yes. Put no contact details or message text on the server.
 
@@ -51,7 +51,7 @@ Defaults for one person running a warm campaign. They can change any of them. Th
 | Actions per check-in | At most 3, in this order: replies, follow-ups that are due, new contacts |
 | Follow-up | After 5 to 7 days, again 14 days later, then pause 90 days |
 | After a meeting | Thank-you within 24 hours |
-| "Not a fit" reply | Thank them and ask once for a referral. Not if they asked you to stop or opted out |
+| "Not a fit" reply | Thank them and ask once for a referral. Not for "not now", and not if they asked you to stop or opted out |
 
 At 3 first messages a weekday, about 15 names are used a week, so 25 people and 5 a week run out during the third week. Say this when it applies, and agree which changes: add more names a week, or send fewer first messages.
 
@@ -64,6 +64,8 @@ Do this before asking for a yes, and again at each weekly review.
 1. **People you can reach in time** = the smaller of (first-message target per weekday × weekdays left) and (people not yet contacted now + names you will add before the deadline).
 2. **Share that must say yes** = what is left of the goal ÷ people you can reach in time.
 3. **Flag it** when that share is above about 1 in 3 for warm contacts, or 1 in 10 for new prospects. Say so in plain words and offer a bigger pipeline, a later deadline or a smaller goal. Example: 10 booked chats from 10 people means almost everyone has to say yes.
+
+4. **Check the capacity.** Two check-ins of 3 actions is at most 30 actions a week, shared by replies, follow-ups and new contacts. 15 first messages a week plus follow-ups can pass that, and new contacts come last. If so, say so and agree fewer first messages or a later date. When a report has no room for new contacts, it says so.
 
 The two thresholds are planning assumptions, not facts. Label them that way, and use the person's own rates once there are about 20 real outcomes.
 
@@ -93,6 +95,8 @@ If the person declines, has not decided, or there is no working route, record `m
 ## Approval and automatic sending
 
 Before the first message is queued or sent on any channel, say for each channel whether a yes [sends right away, only queues, or sends nothing](sending.md#say-what-their-yes-will-do), and check `automatic_sending` in `get_messaging_status` where the server offers it.
+
+Automatic sending is on by default once the paid terms are accepted. If `get_messaging_status` is refused with `paid_terms_required`, nothing can be queued from that account: the person sends WhatsApp and LinkedIn by hand, and this is not a blocker.
 
 **Blocker:** automatic sending is on, but the person said to draft only, or expects to review on screen before anything goes. Say: "Automatic sending is on, so anything I queue is sent without a review screen. Only you can turn it off, here: [link from `human_link`]." Queue nothing until this is settled, and never queue a draft to save or preview it.
 

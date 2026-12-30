@@ -31,7 +31,7 @@ Every request to approve an **email** shows the From account and address, every 
 | Instagram or Facebook through Meta's official API | "Your yes sends this right away from [account]." |
 | By hand | "Your yes sends nothing. You send it yourself." |
 
-`get_messaging_status` shows whether sending is on for each channel, whether automatic sending is on, and the screen's link (`human_link`). If you cannot tell whether automatic sending is on, say so and treat it as on.
+`get_messaging_status` shows whether sending is on for each channel, whether automatic sending is on, and the screen's link (`human_link`). If you cannot tell whether automatic sending is on, say so and treat it as on. A `paid_terms_required` refusal is different: nothing can be queued on that account, so the person sends by hand.
 
 "Right away" still means paced: a batch goes out one at a time, and a message over a plan limit waits. When the result shows a `retry_at`, say when it can go. An approved message not sent within 24 hours expires, and one waiting for approval on the Messages screen expires after 72 hours; if the result shows `expires_before_retry`, say it will not go.
 
