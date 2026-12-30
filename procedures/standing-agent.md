@@ -39,7 +39,9 @@ From the pipeline and the plan's timing. On a manual channel, ask whether the pe
 
 ### d. New contacts to prepare
 
-Top up the pipeline and draft first messages to the plan's targets, following section 3 of [SKILL.md](../SKILL.md): at most three actions, replies and follow-ups first, each draft marked "DRAFT, not sent", claim before you work. Settle the top three after steps e and f: anything accepted there (a reminder, advice, a coordination request) is one more input to triage, not an order that skips the owner.
+Draft first messages to the plan's targets for people **already in the pipeline**, following section 3 of [SKILL.md](../SKILL.md): at most three actions, replies and follow-ups first, each draft marked "DRAFT, not sent", claim before you work. Settle the top three after steps e and f: anything accepted there (a reminder, advice, a coordination request) is one more input to triage, not an order that skips the owner.
+
+**Adding names happens only with the owner.** A scheduled or unattended run never picks or proposes new people from mail or contacts ([finding contacts](finding-contacts.md)). When the list is running low, report how many names are needed and pick them together in a live conversation.
 
 ### e. Check the mail for Ampgent Connect notices
 

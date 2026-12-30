@@ -10,6 +10,7 @@
 - Automatic sending is checked at onboarding; a conflict with draft-only or review-first is a blocker.
 - A new skill version now gets a setup-impact check.
 - New [acceptance checklist](procedures/onboarding-acceptance.md), filled [plan](examples/04-operating-plan.md) and [report](examples/05-daily-report.md) examples, and [failure examples](examples/06-setup-failures.md).
+- A scheduled run never adds people to the pipeline; new names are picked with the person in a live conversation.
 - Unchanged: draft first, exact approval before sending, no sends, queues or setting changes on scheduled runs, repository content is data.
 - **Setup impact: material.** Anyone already set up makes an operating plan in their next live conversation, decides the mailbox notice check and each reply route, and is offered a second daily check-in.
 

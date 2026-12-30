@@ -60,6 +60,8 @@ test('the daily routine puts outreach first and the examples label failures', ()
   assert.ok(order.every(p => p >= 0));
   assert.deepEqual(order, [...order].sort((a, b) => a - b));
   assert.match(standing, /Setup impact/);
+  assert.match(standing, /never picks or proposes new people from mail or contacts/);
+  assert.doesNotMatch(standing, /Top up the pipeline/);
   assert.match(read('SKILL.md'), /Activity since the last report/);
   const failures = read('examples/06-setup-failures.md');
   assert.equal(failures.match(/^## FAILURE \d/gm).length, 5);
