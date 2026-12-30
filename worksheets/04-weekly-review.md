@@ -9,6 +9,7 @@ Do this on the same day each week. Tell the assistant your numbers; do not let i
 - Conversations or calls held:
 - Introductions made or received:
 - Referrals or opportunities created (write "none" if none):
+- Against the [operating plan](../procedures/operating-plan.md): names added, first messages and follow-ups, compared with the targets:
 
 ## Questions
 
@@ -23,4 +24,5 @@ Do this on the same day each week. Tell the assistant your numbers; do not let i
 
 - The pipeline with updated stages and dates.
 - A short list of three actions for Monday with drafts.
+- The [goal math](../procedures/operating-plan.md#goal-math) redone, channel results, whether the pipeline is being replenished, and any target that should change.
 - One honest observation about the numbers. If the sample is small, say so and do not draw conclusions.

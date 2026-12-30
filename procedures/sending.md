@@ -2,9 +2,26 @@
 
 You can send email from the person's own mailbox when you have a tool that allows it and they have approved the message. These are rules for you, the assistant. Nothing on the server enforces them yet, except where [queued WhatsApp and LinkedIn](#queued-whatsapp-and-linkedin-paid-accounts) says what the server does.
 
+## Email flows
+
+Four kinds of mail use similar words. Name the one you mean.
+
+| Flow | From and to | Permission | Not the same as |
+|---|---|---|---|
+| **Outreach email** | You to a prospect or contact, from the person's own connected mailbox | Their yes to the exact text, every time. **Ampgent Connect does not send outreach email on behalf of users** | Mail from Ampgent |
+| **Ampgent Connect mailbox notices** | Ampgent system mail to the person: coaching or instruction messages (`[AMPGENT v1]`), team document notices, invitations, billing or free-pass notices, provider linking notices, operator alerts, digests, sign-in mail | Their yes to searching for these ([mailbox notice check](mailbox-notices.md)). This is how updates and action items arrive outside the server tools | Prospect replies |
+| **Prospect email replies** | Pipeline contacts to the person, answering outreach | Its own yes and scope ([reply detection](operating-plan.md#reply-detection)) | Mailbox notices |
+| **Verified-mailbox commands** | You send plain-text commands from the person's verified address to the deployment's reply address ([connected mode](connected-mode.md#verified-mailbox-commands)) | The command access the person issued | Outreach |
+
+## The sending identity
+
+Record in the [operating plan](operating-plan.md) the sending mailbox and the From address or alias. **Before the first send, verify that From is selectable:** check the send-as addresses your mail tool offers, or ask the person to confirm it is in their mail settings' From list. If your tool cannot send from it, say so. Never send from another address than the one in the approved draft. A test message, even to themselves, needs their yes like any send.
+
 ## Say what their yes will do
 
 Every time you ask the person to approve a message, one or a batch, say next to the text what their yes will do. Check just before you ask, not from memory. In these lines, name the real account and channel.
+
+Every request to approve an **email** shows the From account and address, every recipient (Cc and Bcc too), the subject, the exact body, and what the yes will do.
 
 | How it would go | Say |
 |---|---|

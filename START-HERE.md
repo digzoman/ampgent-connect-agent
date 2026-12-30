@@ -34,6 +34,8 @@ The worksheet asks about your offer, your ideal contacts, what a good outcome lo
 
 Type or paste a short list of people you already know and may want to reconnect with: first name or initials, company, how you know them, when you last spoke, and one thing they care about. Do not paste a full contact export, private message threads, passwords or anything you are not allowed to share. The template is in [worksheets/02-relationship-pipeline.md](worksheets/02-relationship-pipeline.md).
 
+Then agree the [operating plan](procedures/operating-plan.md): your goal and date, how many messages a day, which channel for whom, how the assistant learns of replies, and how you approve. Setup is not finished until you have said yes to it.
+
 ## Step 4. Take today's three actions
 
 The assistant gives you three prioritised actions with drafts (a short follow-up, a warm introduction request, a thank-you). Read them and edit them. Then approve them one at a time, or all together with "approve all", and your assistant can send the emails from your own mailbox, if it has a tool that allows that ([sending safely](procedures/sending.md)). Instagram and Facebook messages can be sent only through an agent or app that uses Meta's official API, within its limits. Otherwise, and for WhatsApp and LinkedIn, send them yourself. (A paid Ampgent Connect account can send WhatsApp and LinkedIn; see [sending safely](procedures/sending.md#say-what-their-yes-will-do).)
