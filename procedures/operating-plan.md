@@ -39,6 +39,8 @@
 2. Introductions and referrals from those people.
 3. New prospects, **only as a separate campaign** with its own ideal contact, template, sources and legal basis ([finding contacts](finding-contacts.md)).
 
+Names are proposed and picked **in a live conversation only**. The replenishment number is what you and the person aim to add together; a scheduled run reports the shortfall and adds nobody.
+
 ## Activity defaults
 
 Defaults for one person running a warm campaign. They can change any of them. They are targets for preparing work, never permission to send.
