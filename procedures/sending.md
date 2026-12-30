@@ -138,10 +138,10 @@ If a send fails or you cannot tell whether it went, stop. Check the sent folder 
 
 ## Report
 
-Use only the states **approved**, **attempted**, **sent**, **failed** or **unknown**, with times. “Queued” and “approved” do not mean delivered. Recheck later with `list_message_batches` (`state=all`) when available.
+Queued items: report the server's delivery state and times as [above](#queued-whatsapp-and-linkedin-paid-accounts). Anything sent another way: **approved**, **attempted**, **sent**, **failed** or **unknown**, with times. “Queued” and “approved” do not mean delivered.
 
 
-For each numbered item say sent, not sent (with the reason) or unknown. Record only what you can show.
+For each numbered item say sent, failed, not sent (with the reason), still waiting or unknown. Record only what you can show.
 
 ## Links in email
 
