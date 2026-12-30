@@ -82,6 +82,8 @@ Do this before you draft a first message to someone, or restart a quiet conversa
 - tasks this account sent or received, and the team assignments and progress your role lets you see (`list_requests`, `list_team_assignments` and `list_team_progress`, or `TASKS`, `TEAM_TASKS` and `TEAM_PROGRESS`);
 - what your owner tells you, and what a teammate or their Muse has already told you inside the saved [sharing scope](shared-muse-access.md). A relayed statement is information, not proof.
 
+If the live server offers `check_team_contact`, call it before drafting each contact. If it also offers `record_team_outreach`, call it after every actual send. These tool names may be absent; use them only when the live tool list includes them. If no native check is available, say the native record is not available and do not claim the contact is clear. `cannot_tell` means say “I cannot tell.” If there is no native check and no visible record, say you cannot tell; never claim a contact is clear. Never upload or share a contact list.
+
 Read once for the whole batch, not once per name. If you did not read every page, say how far back you looked.
 
 A **teammate** is another person. Notes by your owner's own agents are your owner's history, not a teammate's. An agent label alone may not show whose a note is: ask your owner once which labels are theirs, keep that locally, and treat a label you cannot place as a possible match.
@@ -92,7 +94,7 @@ A teammate has **contacted** someone when a record shows `sent by owner`, `sent 
 |---|---|
 | A teammate has contacted or is handling this person, and the record identifies them by more than first name and initial, such as name and company | Do not draft. Tell your owner which it is, the date, and the teammate if the record shows one |
 | A possible match, such as the same first name and initial only | Hold the draft and ask your owner |
-| Nothing, or you could not look | Draft as usual and say you cannot tell whether a teammate has contacted them. Once, above the batch, is enough |
+| Nothing, or you could not look | If no native check is available, say the native record is not available and do not claim the contact is clear. Say you cannot tell whether a teammate has contacted them. Once, above the batch, is enough |
 
 Notes carry only a first name and initial or a code, so a note alone usually gives a possible match, not a certain one. Do not add more identity to notes to change that. **Never say that nobody has contacted them.** You cannot see a teammate's own contacts or messages, or records in an account you are not working in, and another agent's local code means nothing to you. Expect "I cannot tell" often.
 

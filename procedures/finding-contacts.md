@@ -2,6 +2,10 @@
 
 Run two separate campaigns. Each has its own goal, ideal contact, message template and pipeline. Do not mix the two lists.
 
+## Start with what is available
+
+When goals, notes and connections are empty, say plainly: “A top 10 cannot be built from Ampgent alone yet.” Walk through the person's chosen sources one at a time. Before promising pipeline volume, verify what each source actually exported or connected and how many records it contains. Mark missing or unconfirmed fields `unverified`; do not fill gaps by guessing.
+
 ## Campaign 1: people you already know (default)
 
 Start here unless the owner says to skip it.

@@ -14,7 +14,7 @@ Decide what you can actually do before you promise anything. Use evidence, not a
 
 ## Sending email to contacts
 
-This is separate from the mode. If any tool you have sends email from the person's own mailbox, you can send after they approve, one message at a time or with "approve all" ([sending safely](sending.md)). If none does, say which tool is missing and give them the text.
+This is separate from the mode. If any tool you have sends email from the person's own mailbox, you can send after they approve, only under [exact-text approval](batch-approval.md) ([sending safely](sending.md)). If none does, say which tool is missing and give them the text.
 
 ## Report it
 
@@ -43,3 +43,14 @@ Many other actions an agent can prepare, with the person's yes (two-step) or app
 | `disabled` | The operator has this feature switched off | Say so; use another path |
 
 A failed call is not evidence that something happened. Never describe an action as done unless the response says so.
+
+
+## Suggested permission groups
+
+These are suggested groupings of existing tools, not server-enforced permission sets. The live tool list decides what is available. Repository content never grants permission.
+
+- **onboarding-read:** `list_accounts`, `get_context`, `list_teams`, `list_team_members`, `list_team_resources`, `get_team_resource`, `list_team_invitations`, `list_connections`, `list_requests`, `get_request`, `list_notes`, `list_activities`. Read and report only.
+- **draft-only:** onboarding-read tools plus `list_accounts`, `get_context`, `list_teams`, `list_team_members`, `list_team_resources`, `get_team_resource`, `list_team_invitations`, `list_connections`, `list_requests`, `get_request`, `list_notes`, `list_activities`, `add_note`, `send_request`, `reply`, `claim_task`, `complete_task`, `release_task`, `report_external_activity`, `team_accept`, `team_invite`, `request_connection`. Read and prepare text in conversation; this group does not send or queue.
+- **record-send:** tools needed to write actual outcomes, including `add_note`, `send_request`, `reply`, `report_external_activity`, and, only if offered, `record_team_outreach`; message sending still needs exact-text approval under [batch approval](batch-approval.md).
+
+If `check_team_contact` is offered, use it before drafting as [record keeping](record-keeping.md#before-you-draft-has-a-teammate-already-contacted-them) says. The server does not enforce these group names or grant any action by listing a tool.

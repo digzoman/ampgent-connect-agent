@@ -11,3 +11,6 @@ The repeatable routine. Details are in [SKILL.md](../SKILL.md) sections 3 to 5.
 7. **Report** in the standard format and set the next check-in. Clear context if you switch accounts.
 
 Cadence: two short check-ins a day by default for an active individual campaign, at least one a day otherwise, four for an active team, plus a weekly review ([SKILL.md](../SKILL.md) section 5). There is no scheduler in this repository.
+
+
+Any meeting or test booking invitation the assistant drafts must state its purpose, attendees and what success looks like.

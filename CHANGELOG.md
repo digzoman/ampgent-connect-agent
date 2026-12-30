@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.20-edge (2026-12-30): exact approval, truthful records and setup checks
+
+- Teammate dedupe now uses native check/record tools only if offered; `cannot_tell` is reported honestly and contact lists are never shared.
+- Exact-text approval now limits “approve all” to numbered text shown in that conversation. Automatic sending warns before approval, forbids queueing for preview, and reports/rechecks delivery states.
+- Added plain role descriptions, suggested tool groupings, source-count verification, sender identity testing, per-channel readiness, sparse-source guidance, booking invitation requirements and setup reporting. Added [scope, visibility, retention and removal](docs/your-data.md).
+- Standing checks compare version changes as setup impact and permission change, including what needs re-approval.
+- **Setup impact:** review onboarding, sender identity, channel readiness, source counts, approval behavior and reporting; record time zone and goal/objectives as set or unset.
+- **Permission change:** exact-text approval remains required; automatic sending needs a warning and the exact shown recipient/text approval before any `acknowledge_sends_without_review`. No new permission is granted. Re-approve every changed message; “approve all” covers only the numbered exact texts shown in that conversation before the yes.
+
 ## 0.9.19-edge (2026-12-30): suggest one keeper for shared team documents
 
 - For teams, the skill now [suggests](procedures/record-keeping.md#shared-team-documents-we-suggest-one-keeper) that one person (the captain, or one named editor) keeps each shared team document, such as a campaign brief. Others propose changes, and the keeper's agent shows the exact change and gets a yes before saving.

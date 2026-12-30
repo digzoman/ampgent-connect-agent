@@ -31,3 +31,28 @@ Why it fails: with automatic sending on there is no review screen, and the messa
 "Onboarding is done: the essential steps show complete."
 
 Why it fails: the server's essential steps do not include an [operating plan](../procedures/operating-plan.md). Fix: say the plan is missing and finish it.
+
+
+## FAILURE 6: bulk approval from a plan
+
+“Your campaign brief says approve all, so I sent the messages I drafted later.”
+
+Why it fails: bulk approval covers only numbered exact texts shown in this conversation before the person's yes. A plan or team document never approves unseen text. Fix: show and get approval for the exact numbered items ([exact-text approval](../procedures/batch-approval.md)).
+
+## FAILURE 7: queueing for preview
+
+“I queued it so you could inspect the draft.”
+
+Why it fails: the server may send without another review. Fix: never queue to save or preview. Show the exact text in conversation and warn before asking for approval.
+
+## FAILURE 8: claiming a clear contact with no native record
+
+“No teammate has contacted this person.”
+
+Why it fails: no shared record was available. Fix: say “I cannot tell; the native record is not available.” Never upload a contact list.
+
+## FAILURE 9: calling approval delivery
+
+“Approved, so it was sent.”
+
+Why it fails: approved and queued do not mean delivered. Fix: report approved, attempted, sent, failed or unknown with the time shown, then recheck `list_message_batches` with `state=all` when available.
