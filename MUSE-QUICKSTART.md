@@ -70,8 +70,9 @@ For network tools, follow [network tool onboarding](procedures/onboarding.md#net
 - [ ] Optional, per teammate: Muses connected on the Muse Network, identity confirmed, sharing scope chosen and saved, one ping and one real handoff tested. Or explicitly skipped.
 - [ ] Goal interview done ([worksheet 1](worksheets/01-goals-and-ideal-contacts.md)) and pipeline of 10 to 25 relationships built ([worksheet 2](worksheets/02-relationship-pipeline.md)). Contact details stay in your own files, not in the agent's chat or the server.
 - [ ] Local files kept outside any Git checkout, in a folder only you can read ([workspace](workspace/README.md)).
-- [ ] [Operating plan](procedures/operating-plan.md) approved, and the [acceptance checklist](procedures/onboarding-acceptance.md) passed or its gaps named.
+- [ ] [Operating plan](procedures/operating-plan.md) approved.
 - [ ] One check-in done: three actions with drafts marked "DRAFT, not sent". You review and edit, then approve one at a time or "approve all" for the agent to send by email, or send them yourself.
+- [ ] [Acceptance checklist](procedures/onboarding-acceptance.md) passed, or its gaps named, before setup is called complete.
 - [ ] You told the agent what really happened, and it recorded the outcome (note on the server, or in your local log if there is no connection).
 - [ ] Periodic check set up, or the "check in" habit agreed.
 - [ ] You know how to stop: revoke the agent's access in the web app and ask the operator to remove your data.

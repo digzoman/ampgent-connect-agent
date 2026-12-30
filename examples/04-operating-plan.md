@@ -35,4 +35,4 @@ Goal math (assumption: 1 in 3 is the most to expect from warm contacts)
 Undecided: LinkedIn reply reading.
 ```
 
-Then say: "Setup is complete, with one thing open: LinkedIn replies are manual, so tell me at the 16:30 check-in."
+After the first three drafts and the [acceptance checklist](../procedures/onboarding-acceptance.md), say: "Setup is complete, with one thing open: LinkedIn replies are manual, so tell me at the 16:30 check-in."
