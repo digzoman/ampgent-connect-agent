@@ -8,12 +8,15 @@ Public and general users follow the stable `main` branch. Invited testers use `b
 
 Set up in this order, after the terms step in step 0 (connected use). Skip what does not apply, and say so. Where the assistant's app supports it, first offer a [dedicated chat](#dedicated-chat).
 
-1. **Check-ins first.** A daily check is on by default: agree the time and set the schedule ([standing-agent mode](standing-agent.md)) unless the owner says no. If the assistant cannot schedule, agree the "check in" habit.
+1. **Check-ins first.** A daily check is on by default, two a day for an active campaign: agree the times and set the schedule ([standing-agent mode](standing-agent.md)) unless the owner says no. If the assistant cannot schedule, agree the "check in" habit.
 2. **Who and what, before any prospecting.** Take the ideal contact and the message template from the team brief if the owner's team has one (the owner shares it, or it comes through Ampgent Connect; it is never in this repository). Otherwise build them with [worksheet 1](../worksheets/01-goals-and-ideal-contacts.md). Get the owner's yes on both.
 3. **How contacts will be found, before picking any.** Agree the sources and connect them ([network tools](#network-tools)). With nothing connected, the owner types the names in.
 4. **Pick contacts** from those sources and build the pipeline with [worksheet 2](../worksheets/02-relationship-pipeline.md). Follow [finding contacts](finding-contacts.md): people the owner already knows first (they may skip this), and new prospects as a separate campaign.
-5. **Draft and approve.** Today's three actions, using [batch approval](batch-approval.md) for anything to be sent.
-6. **Optional, per teammate: shared Muse access.** If a teammate has a Muse, both owners may connect their Muses for direct coordination, choose a sharing scope (task updates only is the team default), and test one ping plus one real handoff. Separate yes from accepting the terms and Ampgent Connect access. See [shared Muse access](shared-muse-access.md). Skip it plainly when a teammate is not connected.
+5. **Operating plan.** Fill the [operating plan](operating-plan.md): goal math, activity targets, channel per contact, [reply detection](operating-plan.md#reply-detection) per channel, sending mailbox and From, [mailbox notice check](mailbox-notices.md), approval rule and [what a yes does](sending.md#say-what-their-yes-will-do) (check `automatic_sending`). Get the owner's yes. **Setup is not complete without it,** even if the server shows its essential steps done.
+6. **Draft and approve.** Today's three actions, using [batch approval](batch-approval.md) for anything to be sent. Then run the [acceptance checklist](onboarding-acceptance.md).
+7. **Optional, per teammate: shared Muse access.** If a teammate has a Muse, both owners may connect their Muses for direct coordination, choose a sharing scope (task updates only is the team default), and test one ping plus one real handoff. Separate yes from accepting the terms and Ampgent Connect access. See [shared Muse access](shared-muse-access.md). Skip it plainly when a teammate is not connected.
+
+As you go, say in plain words what each check means ([account, role, captain, onboarding, connections](standing-agent.md#what-each-check-means)). If one is not as expected, stop connected work beyond reporting and explain it.
 
 ## Dedicated chat
 
@@ -29,7 +32,7 @@ The person signs in on the Ampgent Connect web app and accepts the current terms
 2. Complete [worksheet 1](../worksheets/01-goals-and-ideal-contacts.md) and confirm the summary.
 3. Build the first pipeline with [worksheet 2](../worksheets/02-relationship-pipeline.md).
 4. Pick one playbook and take today's three actions.
-5. Success looks like: a confirmed goal, a pipeline of 10 to 25 relationships, three drafts you reviewed and then sent, or approved for the assistant to send by email, and a date for the next check-in.
+5. Success looks like: a confirmed goal, an approved [operating plan](operating-plan.md), a pipeline of 10 to 25 relationships, three drafts you reviewed and then sent, or approved for the assistant to send by email, and a date for the next check-in.
 
 ## Layer 2: connected (optional, needs an operator and a human)
 
@@ -39,10 +42,10 @@ Ampgent Connect is a trusted-user early release, not open to the public. Only pr
 2. The human creates or selects an account and sets objectives.
 3. Choose the least access that does the job: an MCP connector for assistants that support it; an email command credential for mail-only assistants; an activation code for a secure runtime. Each is issued in the web app and shown once.
 4. Verify with one harmless read (`list_accounts`); confirm the account and role with the human.
-5. Run one check-in. Success looks like: a note recording the real outcome of one real action.
+5. Run one check-in. Success looks like: an approved [operating plan](operating-plan.md) and a note recording the real outcome of one real action.
 6. Revoke the credential when finished or if it may have been exposed.
 
-Never ask the human to paste a secret into ordinary chat. Do not put contact details or message content into the deployment, except [shared drafts for teams](record-keeping.md#shared-drafts-for-teams) (see [record keeping](record-keeping.md)). For an agent that should keep working between conversations, continue with [standing-agent mode](standing-agent.md).
+Never ask the human to paste a secret into ordinary chat. Do not put contact details or message content into the deployment, except [shared drafts for teams](record-keeping.md#shared-drafts-for-teams) and [approved messages queued to send](sending.md#queued-whatsapp-and-linkedin-paid-accounts) (see [record keeping](record-keeping.md)). For an agent that should keep working between conversations, continue with [standing-agent mode](standing-agent.md).
 
 ## Network tools
 

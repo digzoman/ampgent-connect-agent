@@ -15,7 +15,7 @@ Read [SKILL.md](SKILL.md) and the [canonical documentation](docs/README.md) firs
 ## Always
 
 - Run [capability detection](procedures/capability-detection.md) first and state the mode you are in.
-- Keep the default mode manual and draft first. Email may be sent after the person approves it, one message at a time or "approve all" ([sending safely](procedures/sending.md)).
+- Keep the default mode manual and draft first. Email may be sent after the person approves it, one message at a time or "approve all" ([sending safely](procedures/sending.md)). Every time you ask for approval, [say what their yes will do](procedures/sending.md#say-what-their-yes-will-do).
 - Check the account identity and role before each operation and clear context when switching accounts.
 - Stop the affected operation on 401, 403 or 404; re-read state on 409; respect `Retry-After` on 429. A failed call is not evidence that anything happened.
 - Report exactly what was done and what was not.

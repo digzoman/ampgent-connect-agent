@@ -14,9 +14,9 @@ Keep 10 to 25 relationships. This is a working list, not a database. Use first n
 
 ## Template (copy as a table or as lines)
 
-| Person | Company or role | How you know them | Stage | Last real contact | Strength | Why it matters | Next step and date | Draft `approval_status` | `send_status` |
-|---|---|---|---|---|---|---|---|---|---|
-| Alex R. | Operations lead, mid-size logistics firm | Worked together on a project in 2024 | Dormant | 2025-03 | faint | Their team buys scheduling software | Share a short article on route planning; ask how it is going (by Friday) | draft | not_sent |
+| Person | Company or role | How you know them | Channel | Stage | Last real contact | Strength | Why it matters | Next step and date | Draft `approval_status` | `send_status` |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Alex R. | Operations lead, mid-size logistics firm | Worked together on a project in 2024 | LinkedIn | Dormant | 2025-03 | faint | Their team buys scheduling software | Share a short article on route planning; ask how it is going (by Friday) | draft | not_sent |
 
 ## Draft status fields
 
@@ -27,7 +27,7 @@ Every draft you hold for a person carries two fields. The owner decides the firs
 | `approval_status` | `draft`, `approved`, `rejected` | `draft` = written, not yet reviewed; `approved` = the owner reviewed it and is happy to send it; `rejected` = the owner does not want it (keep a one-line reason) |
 | `send_status` | `not_sent`, `sent_by_person`, `sent_by_assistant`, `replied`, `bounced` | `not_sent` = nothing has gone out; `sent_by_person` = the owner says they sent it; `sent_by_assistant` = the assistant sent the approved email and the send result shows it; `replied` = the person answered; `bounced` = it did not arrive |
 
-A draft can only move to `sent_by_person` or `sent_by_assistant` after it is `approved`. `replied` and `bounced` come from what the owner sees. Only these status words go into the server record, not the draft text (except [shared drafts for teams](../procedures/record-keeping.md#shared-drafts-for-teams)).
+A draft can only move to `sent_by_person` or `sent_by_assistant` after it is `approved`. `replied` and `bounced` come from what the owner sees. Only these status words go into the server record, not the draft text (except [shared drafts for teams](../procedures/record-keeping.md#shared-drafts-for-teams); queuing an approved message to send is [separate](../procedures/record-keeping.md#messages-queued-to-send)).
 
 ## Strength column
 
