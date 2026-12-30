@@ -84,6 +84,7 @@ Goal this month: <one line>
 Top three actions
  1. <who> - <why now> - <exact next step> (<minutes>)
     DRAFT (not sent): <text>
+    Your yes: <sends right away from [account] | only queues, you approve on the Messages screen | sends nothing, you send it>
  2. ...
 Recorded since last time: <actual outcomes only>
 Waiting on: <person/decision>   Blockers: <what you could not do and why>

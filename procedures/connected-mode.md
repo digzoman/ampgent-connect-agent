@@ -83,6 +83,8 @@ Source: the server's screen-action parity audit. "Prepare" means the agent start
 
 Whatever a screen allows the person, the agent's path has the same limits and no extra consent. The 0.9 rule is simple: prepare, show the summary, confirm only on the person's yes in the live conversation, and a scheduled run never confirms two-step actions ([standing-agent mode](standing-agent.md)).
 
+Queuing a WhatsApp or LinkedIn message (`draft_message_batch`) is never on your own authority: it needs the person's yes on the exact text ([sending safely](sending.md#queued-whatsapp-and-linkedin-paid-accounts)).
+
 ## Later server changes (2026-12-24)
 
 - **Hosted account linking is for platform administrators only.** `start_linkedin_connection` / `LINKEDIN_START` and `start_whatsapp_connection` / `WHATSAPP_START` work only for a platform administrator who also owns that account; anyone else is refused (owners who are not administrators get `platform_admin_required`). Tell the owner to ask their operator.
