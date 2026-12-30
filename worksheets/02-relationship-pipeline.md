@@ -27,7 +27,7 @@ Every draft you hold for a person carries two fields. The owner decides the firs
 | `approval_status` | `draft`, `approved`, `rejected` | `draft` = written, not yet reviewed; `approved` = the owner reviewed it and is happy to send it; `rejected` = the owner does not want it (keep a one-line reason) |
 | `send_status` | `not_sent`, `sent_by_person`, `sent_by_assistant`, `replied`, `bounced` | `not_sent` = nothing has gone out; `sent_by_person` = the owner says they sent it; `sent_by_assistant` = the assistant sent the approved email and the send result shows it; `replied` = the person answered; `bounced` = it did not arrive |
 
-A draft can only move to `sent_by_person` or `sent_by_assistant` after it is `approved`. `replied` and `bounced` come from what the owner sees. Only these status words go into the server record, not the draft text (except [shared drafts for teams](../procedures/record-keeping.md#shared-drafts-for-teams)).
+A draft can only move to `sent_by_person` or `sent_by_assistant` after it is `approved`. `replied` and `bounced` come from what the owner sees. Only these status words go into the server record, not the draft text (except [shared drafts for teams](../procedures/record-keeping.md#shared-drafts-for-teams); queuing an approved message to send is [separate](../procedures/record-keeping.md#messages-queued-to-send)).
 
 ## Strength column
 

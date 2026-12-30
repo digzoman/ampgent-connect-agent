@@ -17,7 +17,7 @@ Records live in two places with different jobs.
 
 - Keep them **outside any Git checkout**, in a folder only the owner can read (for example `~/ampgent-local/<account>/` with permissions 700 for the folder and 600 for the files). The `workspace/` folder rules in [workspace/README.md](../workspace/README.md) apply.
 - Suggested files: `config.local.json`, `pipeline.md` ([worksheet 2](../worksheets/02-relationship-pipeline.md)), `drafts/` (one file per draft, with approval and send status), `log.md` (one line per real outcome), `seen-ids.json` (instruction ids), `last-report.md`.
-- Contact details (emails, phone numbers, profile links), message content and private research stay here and nowhere else.
+- Contact details (emails, phone numbers, profile links), message content and private research stay here and nowhere else. The one addition for message text: [approved messages queued to send](sending.md#queued-whatsapp-and-linkedin-paid-accounts).
 - Delete scratch files when the work is done. Keep one account's files apart from another's.
 
 ## Instagram and Facebook daily counts
@@ -42,9 +42,9 @@ OUTCOME v1 | agent=<agent label> | date=2026-12-17 | who=<first name and initial
 
 Also record, when the owner tells you they did it: the count of external actions with `report_external_activity` / `ACTIVITY` (channel, action, count, date). These are the owner's own numbers, never your estimate.
 
-**Never written to the server:** email addresses, phone numbers, profile links, message or draft text (except [shared drafts for teams](#shared-drafts-for-teams)), call notes, anything a contact told the owner in confidence, passwords, tokens, claim tokens, activation codes, one-time codes, health, financial or other sensitive details about anyone.
+**Never written to the server:** email addresses, phone numbers, profile links, message or draft text (except [shared drafts for teams](#shared-drafts-for-teams) and [approved messages queued to send](sending.md#queued-whatsapp-and-linkedin-paid-accounts)), call notes, anything a contact told the owner in confidence, passwords, tokens, claim tokens, activation codes, one-time codes, health, financial or other sensitive details about anyone.
 
-**Stays local only:** contact details, message and draft content (same exception), research, relationship-strength history (dates and direction), the full pipeline, and your own scratch.
+**Stays local only:** contact details, message and draft content (same two exceptions), research, relationship-strength history (dates and direction), the full pipeline, and your own scratch.
 
 ## How to write, with both transports
 
@@ -89,6 +89,10 @@ Each draft in the local pipeline or run log carries two fields, kept by you and 
 - `send_status`: `not_sent`, `sent_by_person`, `sent_by_assistant`, `replied` or `bounced` (reported by the owner, or shown by your own send result; you never mark something sent that you did not see confirmed).
 
 Only the status words go to the server (in an `OUTCOME v1` note). The text of the draft does not, except as below.
+
+## Messages queued to send
+
+On a paid account, the exact text and recipient the person approved may go to the server through `draft_message_batch` so it can be sent ([sending safely](sending.md#queued-whatsapp-and-linkedin-paid-accounts)). The server keeps the text until it is sent, cancelled, skipped or expires, and a send record for up to a year. This covers that call and `edit_message_draft` only: never copy message text or contact details into notes, tasks or other records.
 
 ## Shared drafts for teams
 
