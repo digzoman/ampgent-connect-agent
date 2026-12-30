@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.19-edge (2026-12-30): suggest one keeper for shared team documents
+
+- For teams, the skill now [suggests](procedures/record-keeping.md#shared-team-documents-we-suggest-one-keeper) that one person (the captain, or one named editor) keeps each shared team document, such as a campaign brief. Others propose changes, and the keeper's agent shows the exact change and gets a yes before saving.
+- Advice only. Who can edit on the server is unchanged.
+- **Setup impact: none.** No permission, approval, channel, data access or schedule changes.
+
 ## 0.9.18-edge (2026-12-30): skip people a teammate already contacted
 
 - Before drafting a new reach-out, the agent now [checks what it can already see](procedures/record-keeping.md#before-you-draft-has-a-teammate-already-contacted-them) and does not draft to someone the records clearly show a teammate has contacted or is handling. A possible match is held for the owner to decide. Notes carry little identity, so expect a question more often than a skip.
