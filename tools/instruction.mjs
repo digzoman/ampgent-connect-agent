@@ -9,6 +9,8 @@ import {fileURLToPath} from 'node:url';
 
 export const FORMAT = 'v1';
 export const SUBJECT_PREFIX = '[AMPGENT v1]';
+// Server titles since 0.9.14: "[Ampgent Connect - <Category>] <topic>". The sender list, authentication check and strict body still decide.
+export const SERVER_SUBJECT = /^\[Ampgent Connect - [A-Za-z][A-Za-z -]{0,19}\] /;
 export const LIMITS = Object.freeze({maxSubject: 200, maxBodyBytes: 2000, maxLines: 16, maxValueChars: 500, maxLifetimeHours: 168, maxAgeHoursCap: 168, defaultMaxAgeHours: 24, clockSkewMinutes: 5, maxSeen: 1000});
 
 // Advisory and low-risk only. Anything that sends, shares, deletes, spends, connects accounts or changes settings
@@ -86,7 +88,7 @@ export function validateInstruction(message = {}, options = {}) {
   if (!from || !senders.includes(from)) return no('sender_not_allowed');
   const subject = message.subject;
   if (typeof subject !== 'string' || subject.length > LIMITS.maxSubject || BAD_CHARS.test(subject)) return no('bad_subject');
-  if (!subject.startsWith(SUBJECT_PREFIX)) return no('bad_subject');
+  if (!subject.startsWith(SUBJECT_PREFIX) && !SERVER_SUBJECT.test(subject)) return no('bad_subject');
   let authChecked = false;
   if (message.auth !== undefined && message.auth !== null) { if (!authPasses(message.auth)) return no('auth_failed'); authChecked = true; }
   else if (options.requireAuth) return no('auth_unverified');

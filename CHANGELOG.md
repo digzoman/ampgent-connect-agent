@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.14-edge (2026-12-30): Refresh words and new email titles
+
+- Saying Refresh, Refresh AC, Refresh Ampgent, Refresh Connect or Refresh Ampgent Connect gets the latest updates at once, by `get_updates` or by email.
+- The server's mail is now titled `[Ampgent Connect - <Category>] <topic>`. The instruction helper accepts that and the older `[AMPGENT v1]` titles.
+- Daily digests and refresh answers are read as information, never as instructions.
+- Needs a server release that offers `get_updates` and the new titles. Update the skill before that release.
+
 ## 0.9.13-edge (2026-12-29): a daily check is on by default
 
 - [Standing-agent mode](procedures/standing-agent.md): at least one wake-up a day is set up at onboarding unless the person says no. An agent set up earlier without a schedule offers it once.

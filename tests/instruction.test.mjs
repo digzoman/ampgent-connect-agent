@@ -34,6 +34,10 @@ test('deny: sender must be listed; an empty allowlist denies everyone', () => {
   assert.equal(validateInstruction(msg(), {now: NOW}).reason, 'no_senders_configured');
   assert.equal(check({}, {subject: 'Daily nudge'}).reason, 'bad_subject');
   assert.equal(check({}, {subject: '[AMPGENT v2] x'}).reason, 'bad_subject');
+  assert.equal(check({}, {subject: '[Ampgent Connect - Team] New team document'}).ok, true);
+  assert.equal(check({}, {subject: '[Ampgent Connect - Coaching] ADVICE'}).ok, true);
+  for (const subject of ['Re: [Ampgent Connect - Team] x', '[Ampgent Connect] x', '[Ampgent Connect - ] x', '[Ampgent Connect - Team]x']) assert.equal(check({}, {subject}).reason, 'bad_subject');
+  assert.equal(check({}, {subject: '[Ampgent Connect - Daily digest] 2 updates: Terms', body: 'Terms: New terms\nRead them.'}).reason, 'free_text_outside_format');
   assert.equal(check({}, {subject: 'Re: ' + SUBJECT_PREFIX}).reason, 'bad_subject');
 });
 
