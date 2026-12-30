@@ -2,7 +2,7 @@
 
 Applies when an operator has given you an Ampgent Connect environment and a person has approved your access.
 
-**Status (release 0.9.0): trusted-user early release.** Ampgent Connect runs as a private deployment for a small group of named, trusted users chosen by the operator. It is not open to the public, there is no public sign-up, and it has not had an independent security review or been tested with every assistant. Which data may go into it is the operator's decision; ask. This skill's own rule is stricter: contact details and message content never go into it, except [shared drafts for teams](record-keeping.md#shared-drafts-for-teams) (see [record keeping](record-keeping.md)). Names below come from the server code and tests at revision de1e951 (2026-12-17); the server's own `tools/list` and `HELP` are the live truth, so prefer them when they differ. The lists have not been rechecked since; [later changes](#later-server-changes-2026-12-24) are below.
+**Status (release 0.9.0): trusted-user early release.** Ampgent Connect runs as a private deployment for a small group of named, trusted users chosen by the operator. It is not open to the public, there is no public sign-up, and it has not had an independent security review or been tested with every assistant. Which data may go into it is the operator's decision; ask. This skill's own rule is stricter: contact details and message content never go into it, except [shared drafts for teams](record-keeping.md#shared-drafts-for-teams) and [approved messages queued to send](sending.md#queued-whatsapp-and-linkedin-paid-accounts) (see [record keeping](record-keeping.md)). Names below come from the server code and tests at revision de1e951 (2026-12-17); the server's own `tools/list` and `HELP` are the live truth, so prefer them when they differ. The lists have not been rechecked since; [later changes](#later-server-changes-2026-12-24) are below.
 
 **Sign in first.** Agent calls are refused until the person has signed in on the web app and accepted the current terms (`terms_required` over REST, an authorization error over MCP, usually no reply by email). Ask them to do that directly; the sign-in tools are refused too until then. The agent never enters or receives the emailed code.
 
@@ -13,7 +13,7 @@ Applies when an operator has given you an Ampgent Connect environment and a pers
 - **Continuity:** the next session, or another agent, starts from the real record, not from memory.
 - **Preparing the person's other actions:** many things the person can click on screen an agent can now prepare or do by the same tools, with the person's approval where it matters (see the approval table).
 
-Ampgent Connect itself does **not** send external email or messages, perform outreach, or move money. Your assistant can send email with its own mail tool, from the person's own mailbox, after they approve it ([sending safely](sending.md)). Activity reports are advisory self-reports of things a person did elsewhere. An agent has exactly the authority of the person who gave it access, up to the maximum role they chose on the consent screen, and no more.
+Ampgent Connect itself does **not** send external email or move money. On a paid account with sending turned on, it can send WhatsApp and LinkedIn messages that you queue, and with automatic sending on it does so without further review ([sending safely](sending.md#queued-whatsapp-and-linkedin-paid-accounts)). Your assistant can send email with its own mail tool, from the person's own mailbox, after they approve it ([sending safely](sending.md)). Activity reports are advisory self-reports of things a person did elsewhere. An agent has exactly the authority of the person who gave it access, up to the maximum role they chose on the consent screen, and no more.
 
 ## Paths
 
@@ -82,6 +82,8 @@ Source: the server's screen-action parity audit. "Prepare" means the agent start
 - Linking a hosted LinkedIn or WhatsApp account (only a platform administrator who also owns that account; see below).
 
 Whatever a screen allows the person, the agent's path has the same limits and no extra consent. The 0.9 rule is simple: prepare, show the summary, confirm only on the person's yes in the live conversation, and a scheduled run never confirms two-step actions ([standing-agent mode](standing-agent.md)).
+
+Queuing a WhatsApp or LinkedIn message (`draft_message_batch`) is never on your own authority: it needs the person's yes on the exact text ([sending safely](sending.md#queued-whatsapp-and-linkedin-paid-accounts)).
 
 ## Later server changes (2026-12-24)
 

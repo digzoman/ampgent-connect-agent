@@ -28,6 +28,7 @@ Top three actions
     DRAFT (not sent): "Hi Priya, would you be comfortable introducing me to one of your practice managers? I am looking for a conversation, not a sale. Here is a note you can forward: ..."
  3. Lee T. (dormant, former client of a friend) - Dormant - skip until you confirm how you know them (2 min)
 Recorded since last time: nothing yet
+Your yes sends nothing: you send these yourself.
 Waiting on: your review ("approve all" or one at a time)   Blockers: none
 Next check-in: tomorrow morning - Pipeline changes: 3 added
 ```

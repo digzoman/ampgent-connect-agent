@@ -1,14 +1,44 @@
 # Sending safely
 
-You can send email from the person's own mailbox when you have a tool that allows it and they have approved the message. These are rules for you, the assistant. Nothing on the server enforces them yet.
+You can send email from the person's own mailbox when you have a tool that allows it and they have approved the message. These are rules for you, the assistant. Nothing on the server enforces them yet, except where [queued WhatsApp and LinkedIn](#queued-whatsapp-and-linkedin-paid-accounts) says what the server does.
+
+## Say what their yes will do
+
+Every time you ask the person to approve a message, one or a batch, say next to the text what their yes will do. Check just before you ask, not from memory. In these lines, name the real account and channel.
+
+| How it would go | Say |
+|---|---|
+| Email from your own mail tool | "Your yes sends this right away from [address]." |
+| WhatsApp or LinkedIn through Ampgent Connect, automatic sending **on** | "Automatic sending is on: your yes sends this from your [WhatsApp or LinkedIn] account right away. There is no second review screen." |
+| WhatsApp or LinkedIn through Ampgent Connect, automatic sending **off** | "Your yes only queues this. It goes out after you approve it on the Messages screen." and give the screen's link |
+| Instagram or Facebook through Meta's official API | "Your yes sends this right away from [account]." |
+| By hand | "Your yes sends nothing. You send it yourself." |
+
+`get_messaging_status` shows whether sending is on for each channel, whether automatic sending is on, and the screen's link (`human_link`). If you cannot tell whether automatic sending is on, say so and treat it as on.
+
+"Right away" still means paced: a batch goes out one at a time, and a message over a plan limit waits. When the result shows a `retry_at`, say when it can go. An approved message not sent within 24 hours expires, and one waiting for approval on the Messages screen expires after 72 hours; if the result shows `expires_before_retry`, say it will not go.
+
+If `consent_owner` is `another_owner`, say the message goes from the account owner's WhatsApp or LinkedIn, and that only the owner can approve it on the Messages screen or change automatic sending.
 
 ## What you may send
 
 - **Email**, from the person's own connected account, through an authorized tool, and only messages they approved in the live conversation, one at a time or a whole shown [batch](batch-approval.md) with "approve all". Send exactly the draft they saw.
 - Before your first send for a person, make sure they want you sending from that mailbox. Approving a shown message that names the account counts.
 - **Instagram and Facebook:** only through an agent or app that uses Meta's official API, only text the person approved, and only as set out in [Instagram and Facebook messages](#instagram-and-facebook-messages). Otherwise the person sends by hand.
-- **WhatsApp and LinkedIn: the person sends by hand.** Give them the approved text. On the free skill the suggested pace is up to 5 connection requests and 10 messages a day. To save copying and pasting, you can [build a click-to-send bridge](own-bridge.md) where the person still presses Send.
+- **WhatsApp and LinkedIn:** on a paid Ampgent Connect account with sending turned on for that channel, this assistant allowed to draft, and the [risk notice](onboarding.md#risk-notice-for-automated-whatsapp-or-linkedin-use) accepted for that channel, you may [queue the approved text](#queued-whatsapp-and-linkedin-paid-accounts). Otherwise **the person sends by hand.** Give them the approved text. On the free skill the suggested pace is up to 5 connection requests and 10 messages a day. To save copying and pasting, you can [build a click-to-send bridge](own-bridge.md) where the person still presses Send.
 - Never on a scheduled or unattended run.
+
+## Queued WhatsApp and LinkedIn (paid accounts)
+
+`draft_message_batch` queues messages (and LinkedIn connection requests) on the server. It needs the MCP tools: the email commands and the API helper in this repository cannot queue WhatsApp or LinkedIn, so there the person sends by hand.
+
+- Check `get_messaging_status` again right before you queue. If automatic sending is now on and you told them their yes only queues, tell them and ask again.
+- **With automatic sending on, it is not a draft.** What you queue is approved automatically and sent without the person reviewing it. Show your drafts in the conversation and call it only after their yes to the exact text and recipient. Never use it to save, preview or test a draft, and never on a scheduled or unattended run.
+- With automatic sending off, nothing goes until the person approves each message on the Messages screen.
+- Queued is not sent. Report what the result shows, then call `list_message_batches` with `state` set to `all`, and say a message went only if its status is `sent`. `suppressed` (for example, the person replied), `expired`, `cancelled` and `failed` were not sent. `uncertain` means unknown: never queue it again without asking.
+- A queued message you change with `edit_message_draft` waits for approval on the Messages screen, even with automatic sending on. Say so.
+- `cancel_message_batch` stops messages not yet being sent. One already being sent cannot be recalled.
+- If the person wants to review every message on screen, they can turn automatic sending off there. Only they can change it.
 
 ## Daily LinkedIn limits (strongly suggested)
 
@@ -83,7 +113,7 @@ When you are only checking messages, **do not mark them as read** unless the per
 - If you cannot wait, send fewer. Never skip the gap.
 - For daily volume, message content, bounces and opt-outs, follow [email deliverability](deliverability.md).
 
-These rules apply to any messaging channel and any route. WhatsApp and LinkedIn automation would also need the [risk notice](onboarding.md#risk-notice-for-automated-whatsapp-or-linkedin-use) accepted first.
+These rules apply to any messaging channel and any route. WhatsApp and LinkedIn automation also needs the [risk notice](onboarding.md#risk-notice-for-automated-whatsapp-or-linkedin-use) accepted first.
 
 ## When something goes wrong
 
