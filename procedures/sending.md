@@ -15,11 +15,11 @@ Four kinds of mail use similar words. Name the one you mean.
 
 ## The sending identity
 
-Record in the [operating plan](operating-plan.md) the sending mailbox and the From address or alias. **Before the first send, verify that From is selectable:** check the send-as addresses your mail tool offers, or ask the person to confirm it is in their mail settings' From list. If your tool cannot send from it, say so. Never send from another address than the one in the approved draft. A test message, even to themselves, needs their yes like any send.
+Record in the [operating plan](operating-plan.md) the sending mailbox and the From address or alias. **Before the first send, verify that From is selectable:** check the send-as addresses your mail tool offers, or ask the person to confirm it is in their mail settings' From list. If your tool cannot send from it, say so. Never send from another address than the one in the approved draft. Before the first outreach email, verify the From address is selectable. If a test is needed, address it only to the person's own address and send it only after their explicit yes. Never test by sending to a prospect.
 
 ## Say what their yes will do
 
-Every time you ask the person to approve a message, one or a batch, say next to the text what their yes will do. Check just before you ask, not from memory. In these lines, name the real account and channel.
+Follow [exact-text approval](batch-approval.md). Before asking for approval, warn if automatic sending means there is no further review. Never queue to save or preview. Check just before you ask, not from memory. In these lines, name the real account and channel.
 
 Every request to approve an **email** shows the From account and address, every recipient (Cc and Bcc too), the subject, the exact body, and what the yes will do.
 
@@ -47,12 +47,12 @@ If `consent_owner` is `another_owner`, say the message goes from the account own
 
 ## Queued WhatsApp and LinkedIn (paid accounts)
 
-`draft_message_batch` queues messages (and LinkedIn connection requests) on the server. It needs the MCP tools: the email commands and the API helper in this repository cannot queue WhatsApp or LinkedIn, so there the person sends by hand.
+`draft_message_batch` queues messages (and LinkedIn connection requests) on the server. When automatic sending is on, numbered exact-text approval in this conversation is the only review. If the server asks for `acknowledge_sends_without_review`, pass it only after the person approved the exact shown text and recipient knowing it sends without further review. Never queue to save or preview. It needs the MCP tools: the email commands and the API helper in this repository cannot queue WhatsApp or LinkedIn, so there the person sends by hand.
 
 - Check `get_messaging_status` again right before you queue. If automatic sending is now on and you told them their yes only queues, tell them and ask again.
 - **With automatic sending on, it is not a draft.** What you queue is approved automatically and sent without the person reviewing it. Show your drafts in the conversation and call it only after their yes to the exact text and recipient. Never use it to save, preview or test a draft, and never on a scheduled or unattended run.
 - With automatic sending off, nothing goes until the person approves each message on the Messages screen.
-- Queued is not sent. Report what the result shows, then call `list_message_batches` with `state` set to `all`, and say a message went only if its status is `sent`. `suppressed` (for example, the person replied), `expired`, `cancelled` and `failed` were not sent. `uncertain` means unknown: never queue it again without asking.
+- Queued or approved is not delivered. Report each item's `delivery` state as the server returns it, with its times: `waiting_approval`, `approved_not_attempted`, `attempting`, `sent`, `failed`, `uncertain` or `not_sent` (cancelled, suppressed, for example the person replied, or expired). Without a `delivery` field, report `status`. Say completed only when it is `sent`; `uncertain` means unknown, so never queue it again without asking. Recheck later with `list_message_batches` and `state=all`.
 - A queued message you change with `edit_message_draft` waits for approval on the Messages screen, even with automatic sending on. Say so.
 - `cancel_message_batch` stops messages not yet being sent. One already being sent cannot be recalled.
 - If the person wants to review every message on screen, they can turn automatic sending off there. Only they can change it.
@@ -138,7 +138,10 @@ If a send fails or you cannot tell whether it went, stop. Check the sent folder 
 
 ## Report
 
-For each numbered item say sent, not sent (with the reason) or unknown. Record only what you can show.
+Queued items: report the server's delivery state and times as [above](#queued-whatsapp-and-linkedin-paid-accounts). Anything sent another way: **approved**, **attempted**, **sent**, **failed** or **unknown**, with times. “Queued” and “approved” do not mean delivered.
+
+
+For each numbered item say sent, failed, not sent (with the reason), still waiting or unknown. Record only what you can show.
 
 ## Links in email
 

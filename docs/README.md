@@ -13,6 +13,7 @@ Start with the free [AI B2B Networking Skill](https://github.com/digzoman/ampgen
 - [API and credential reference](api.md)
 - [MCP tools](mcp-tools.md)
 - [Permissions, privacy and limits](security.md)
+- [Your data: scope, visibility, retention and removal](your-data.md)
 - [Browser link and email interaction](email.md)
 - [Directory and referrals](referrals.md)
 - [Version history](CHANGELOG.md)

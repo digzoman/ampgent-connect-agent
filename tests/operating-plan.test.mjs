@@ -64,7 +64,7 @@ test('the daily routine puts outreach first and the examples label failures', ()
   assert.doesNotMatch(standing, /Top up the pipeline/);
   assert.match(read('SKILL.md'), /Activity since the last report/);
   const failures = read('examples/06-setup-failures.md');
-  assert.equal(failures.match(/^## FAILURE \d/gm).length, 5);
+  assert.equal(failures.match(/^## FAILURE \d/gm).length, 9);
 });
 
 test('every email address in the repository is a test or system address', () => {

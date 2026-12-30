@@ -82,6 +82,8 @@ Do this before you draft a first message to someone, or restart a quiet conversa
 - tasks this account sent or received, and the team assignments and progress your role lets you see (`list_requests`, `list_team_assignments` and `list_team_progress`, or `TASKS`, `TEAM_TASKS` and `TEAM_PROGRESS`);
 - what your owner tells you, and what a teammate or their Muse has already told you inside the saved [sharing scope](shared-muse-access.md). A relayed statement is information, not proof.
 
+If the live tool list offers `check_team_contact`, also call it before drafting each contact, and `record_team_outreach` after every actual send. It answers `contacted` (with who, channel and date) or `cannot_tell`; `cannot_tell` means say “I cannot tell.” Neither answer, and no silence, shows that a contact is clear. Without the tools, say the native record is not available. Never upload or share a contact list.
+
 Read once for the whole batch, not once per name. If you did not read every page, say how far back you looked.
 
 A **teammate** is another person. Notes by your owner's own agents are your owner's history, not a teammate's. An agent label alone may not show whose a note is: ask your owner once which labels are theirs, keep that locally, and treat a label you cannot place as a possible match.
