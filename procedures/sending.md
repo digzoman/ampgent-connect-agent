@@ -9,7 +9,7 @@ Four kinds of mail use similar words. Name the one you mean.
 | Flow | From and to | Permission | Not the same as |
 |---|---|---|---|
 | **Outreach email** | You to a prospect or contact, from the person's own connected mailbox | Their yes to the exact text, every time. **Ampgent Connect does not send outreach email on behalf of users** | Mail from Ampgent |
-| **Ampgent Connect mailbox notices** | Ampgent system mail to the person: coaching or instruction messages (`[AMPGENT v1]`), team document notices, invitations, billing or free-pass notices, provider linking notices, operator alerts, digests, sign-in mail | Their yes to searching for these ([mailbox notice check](mailbox-notices.md)). This is how updates and action items arrive outside the server tools | Prospect replies |
+| **Ampgent Connect mailbox notices** | Ampgent system mail to the person: coaching or instruction messages (`[Ampgent Connect - Coaching]`, older `[AMPGENT v1]`), daily digests, refresh answers, team document notices, invitations, billing or free-pass notices, provider linking notices, operator alerts, sign-in mail | Their yes to searching for these ([mailbox notice check](mailbox-notices.md)). This is how updates and action items arrive outside the server tools | Prospect replies |
 | **Prospect email replies** | Pipeline contacts to the person, answering outreach | Its own yes and scope ([reply detection](operating-plan.md#reply-detection)) | Mailbox notices |
 | **Verified-mailbox commands** | You send plain-text commands from the person's verified address to the deployment's reply address ([connected mode](connected-mode.md#verified-mailbox-commands)) | The command access the person issued | Outreach |
 
