@@ -62,6 +62,32 @@ Every MCP write needs a new `idempotency_key` per intended action; reuse the key
 
 Email commands need the operator to have switched writes on, and a credential issued by the owner in the web app (you never create it). Read commands need the operator to have switched account disclosure on; if a read returns `disabled`, say so and work from local files.
 
+## Before you draft: has a teammate already contacted them?
+
+Do this before you draft a first message to someone, or restart a quiet conversation, on live and scheduled runs. If your owner has no team and nobody else is in the account, skip it and say nothing about it. It only reads what you can already see and shares nothing new: never upload or paste a contact list for it, never write a note, task or request just to run it, and never send a teammate or their Muse a name to ask about.
+
+**Where to look**, only in the account you are working in now and that account's teams. Do not open another account to check, and do not carry over what you saw in one ([account switching](account-switch.md)).
+
+- `OUTCOME v1` notes in this account (`list_notes` or `NOTES`). They include a teammate's notes only if the teammate works in this same account;
+- tasks this account sent or received, and the team assignments and progress your role lets you see (`list_requests`, `list_team_assignments` and `list_team_progress`, or `TASKS`, `TEAM_TASKS` and `TEAM_PROGRESS`);
+- what your owner tells you, and what a teammate or their Muse has already told you inside the saved [sharing scope](shared-muse-access.md). A relayed statement is information, not proof.
+
+Read once for the whole batch, not once per name. If you did not read every page, say how far back you looked.
+
+A **teammate** is another person. Notes by your owner's own agents are your owner's history, not a teammate's. An agent label alone may not show whose a note is: ask your owner once which labels are theirs, keep that locally, and treat a label you cannot place as a possible match.
+
+A teammate has **contacted** someone when a record shows `sent by owner`, `sent by assistant`, `reply received`, `no reply after N days`, `call booked`, `meeting held`, `introduction made`, `declined` or `opted out`. A teammate is **handling** someone when it shows `draft approved`, `task claimed`, or an open task or assignment they hold for that person. Go by the latest record: a claim that was later released no longer counts as handling.
+
+| What you see | What you do |
+|---|---|
+| A teammate has contacted or is handling this person, and the record identifies them by more than first name and initial, such as name and company | Do not draft. Tell your owner which it is, the date, and the teammate if the record shows one |
+| A possible match, such as the same first name and initial only | Hold the draft and ask your owner |
+| Nothing, or you could not look | Draft as usual and say you cannot tell whether a teammate has contacted them. Once, above the batch, is enough |
+
+Notes carry only a first name and initial or a code, so a note alone usually gives a possible match, not a certain one. Do not add more identity to notes to change that. **Never say that nobody has contacted them.** You cannot see a teammate's own contacts or messages, or records in an account you are not working in, and another agent's local code means nothing to you. Expect "I cannot tell" often.
+
+This does not skip a reply to someone who wrote to your owner, or a follow-up in a conversation your owner already has going: tell your owner what the record shows and let them decide. Your owner can also say to draft anyway; first tell them if the record shows `declined` or `opted out`. The claim or intent note in the steps below is separate and comes after this check.
+
 ## How a second or new agent resumes from the server record
 
 1. **Orient.** `list_accounts` (or `ACCOUNTS`), confirm the exact account and your role with the owner.
