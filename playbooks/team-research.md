@@ -23,7 +23,7 @@ Do not: <anything to avoid>
 
 ## Do not
 
-- Contact someone another teammate is handling without agreement.
+- Contact someone another teammate is handling without agreement ([teammate check](../procedures/record-keeping.md#before-you-draft-has-a-teammate-already-contacted-them)).
 - Copy private contact data into shared notes beyond what the team needs.
 - Treat a claim as permission to act externally; the person still decides.
 

@@ -39,6 +39,8 @@
 2. Introductions and referrals from those people.
 3. New prospects, **only as a separate campaign** with its own ideal contact, template, sources and legal basis ([finding contacts](finding-contacts.md)).
 
+Before drafting to any of them, run the [teammate check](record-keeping.md#before-you-draft-has-a-teammate-already-contacted-them).
+
 Names are proposed and picked **in a live conversation only**. The replenishment number is what you and the person aim to add together; a scheduled run reports the shortfall and adds nobody.
 
 ## Activity defaults

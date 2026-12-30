@@ -117,7 +117,7 @@ Keep [daily counts](record-keeping.md#instagram-and-facebook-daily-counts) for e
 
 ## Before each send
 
-1. Check for a new reply, an opt-out, or the same message already sent. If any, hold that item and tell the person.
+1. Check for a new reply, an opt-out, or the same message already sent. If any, hold that item and tell the person. For a first message, also run the [teammate check](record-keeping.md#before-you-draft-has-a-teammate-already-contacted-them) again, once for the batch, right before you send or queue: hold an item only for a record your owner has not already seen and decided on.
 2. Mark the existing messages in that conversation as read, right before sending. If your tool cannot, say so.
 
 When you are only checking messages, **do not mark them as read** unless the person asks.

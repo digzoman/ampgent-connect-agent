@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.18-edge (2026-12-30): skip people a teammate already contacted
+
+- Before drafting a new reach-out, the agent now [checks what it can already see](procedures/record-keeping.md#before-you-draft-has-a-teammate-already-contacted-them) and does not draft to someone the records clearly show a teammate has contacted or is handling. A possible match is held for the owner to decide. Notes carry little identity, so expect a question more often than a skip.
+- When it finds nothing or cannot look, it says it cannot tell. It never says nobody has contacted them.
+- It only reads existing records of the account in use and its teams. No contact list is uploaded or passed around, and no teammate is asked about a name. It cannot see a teammate's own contacts, messages or unshared notes.
+- **Setup impact: none.** No permission, approval, channel, data access or schedule changes. It can only mean fewer drafts.
+
 ## 0.9.17-edge (2026-12-30): Refresh also checks for a skill update
 
 - Saying [Refresh](SKILL.md#refresh-when-the-person-asks) now also checks for a newer version of this skill on your chosen branch, with or without the connector, and says whether it is current or was updated.

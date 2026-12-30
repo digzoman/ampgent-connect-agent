@@ -27,4 +27,4 @@ This is not legal advice.
 
 ## Both campaigns
 
-Skip anyone who declined, opted out or is marked do not contact. Nothing is sent without [batch approval](batch-approval.md), and sending follows [sending safely](sending.md).
+Skip anyone who declined, opted out or is marked do not contact, and anyone the [teammate check](record-keeping.md#before-you-draft-has-a-teammate-already-contacted-them) shows a teammate has contacted. Nothing is sent without [batch approval](batch-approval.md), and sending follows [sending safely](sending.md).

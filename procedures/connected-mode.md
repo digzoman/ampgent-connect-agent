@@ -100,7 +100,7 @@ When teammates' Muses are connected on the Muse Network, they may coordinate dir
 
 1. `list_accounts`; confirm the exact account and your role with the person. If you hold access to several accounts, work on one at a time and use [account switching](account-switch.md).
 2. `get_context` for the account: notes, requests, claims, recent activity, teams. If another agent worked before you, follow [record keeping](record-keeping.md).
-3. Triage as in [SKILL.md](../SKILL.md) section 3. Skip anything blocked or declined.
+3. Triage as in [SKILL.md](../SKILL.md) section 3. Skip anything blocked or declined, and before a new reach-out run the [teammate check](record-keeping.md#before-you-draft-has-a-teammate-already-contacted-them).
 4. Before working a task, `claim_task` (new key). Keep the returned `claim_token` in protected memory only; it appears once and must never go into a note or message.
 5. Do the work. Produce drafts and recommendations. Ask the person to approve any external action.
 6. `add_note` with the real outcome in the `OUTCOME v1` shape, then `complete_task` or `release_task`. Record only what actually happened; use `report_external_activity` only when the person tells you they did something outside.
