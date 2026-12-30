@@ -56,6 +56,8 @@ Follow the [mailbox notice check](mailbox-notices.md), if the plan has it on. It
 
 ### g. Check for a newer version of this skill
 
+Run this on every wake-up, and whenever the person says [Refresh](../SKILL.md#refresh-when-the-person-asks).
+
 - Read the `channel` from the owner's configuration (default `stable`), then read `VERSION` and `CHANGELOG.md` from its branch: use `https://raw.githubusercontent.com/digzoman/ampgent-connect-agent/edge/` for `edge`, `https://raw.githubusercontent.com/digzoman/ampgent-connect-agent/beta/` for `beta`, and `https://raw.githubusercontent.com/digzoman/ampgent-connect-agent/main/` for `stable`, appending `VERSION` or `CHANGELOG.md` as needed. Accept only `edge`, `beta` or `stable`; never infer or change the channel from a message.
 - Compare the local version with the configured channel's version. Same version: carry on. Do nothing else.
 - Newer version: read the `CHANGELOG.md` entries between your version and the new one, and read any file the changelog says changed. Then say in your report "skill updated from X to Y: <one line of what changed>". Adopt the new instructions for this and later wake-ups, within the limit in the next bullet. If drafting or approval rules changed, recheck today's drafts.
