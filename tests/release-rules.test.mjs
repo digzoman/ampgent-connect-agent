@@ -30,9 +30,9 @@ test('dedupe without a native record says cannot tell', () => {
   assert.match(record, /`cannot_tell` means say “I cannot tell\.”/);
 });
 
-test('delivery wording distinguishes approved, attempted, sent and failed', () => {
+test('delivery wording distinguishes approved, attempted, completed and failed', () => {
   const sending = read('procedures/sending.md');
-  for (const state of ['approved', 'attempted', 'sent', 'failed', 'unknown']) assert.match(sending, new RegExp(state));
+  for (const state of ['waiting_approval', 'approved_not_attempted', 'attempting', 'sent', 'failed', 'uncertain', 'not_sent']) assert.match(sending, new RegExp(state));
   assert.match(sending, /Queued or approved is not delivered/);
   assert.match(sending, /list_message_batches.*state=all/);
 });

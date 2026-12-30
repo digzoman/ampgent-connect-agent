@@ -1,6 +1,6 @@
 # Your data: scope, visibility and removal
 
-This page summarizes what this repository documents. The connected service is described as a private synthetic preview; actual access depends on the live account, role, tools and settings. See the [Privacy Notice](https://connect.ampgent.com/privacy) for details not established here, or contact the support address already used for your account.
+This page summarizes what this repository documents. The connected service is described as a private synthetic preview; actual access depends on the live account, role, tools and settings. See the [Privacy Notice](https://connect.ampgent.com/privacy) for details not established here.
 
 ## What the assistant can access
 
@@ -12,8 +12,8 @@ The server records account and team activity according to the permissions descri
 
 ## Limits and retention
 
-The repository does not establish a complete retention schedule for every client, connector, provider or deployment. Copies in chats, mail, browser history, logs or backups may remain after access is revoked. See the [Privacy Notice](https://connect.ampgent.com/privacy) for current service details.
+The repository does not establish a complete retention schedule for every client, connector, provider or deployment. Copies in chats, mail, browser history, logs or backups may remain after access is revoked. Retention of queued messages is described in [record keeping](../procedures/record-keeping.md).
 
 ## Stop access or ask for removal
 
-To stop future assistant access, disconnect or revoke its credential/link in the signed-in Access screen. A person can ask for account data removal through the signed-in service flow described in [API documentation](api.md); completion and confirmation are handled by the service. For help, use the support address already provided for the account. Ask for confirmation when removal is complete. Revoking access does not itself prove that existing copies were erased.
+To stop future assistant access, disconnect or revoke its credential/link in the signed-in Access screen. A person can ask for account data removal through the signed-in service flow described in [API documentation](api.md); completion and confirmation are handled by the service. The [Privacy Notice](https://connect.ampgent.com/privacy) says how to contact Ampgent. Ask for confirmation when removal is complete. Revoking access does not itself prove that existing copies were erased.

@@ -7,7 +7,7 @@ Run this yourself after the person approved the plan and you drafted the first t
 - [ ] Goal math done. A share that is too high is flagged, with a fix offered.
 - [ ] Pipeline built, or the size of the gap stated.
 - [ ] Each person in the pipeline has one main channel, and that channel has a reply route (`automated` or `manual`).
-- [ ] Channel readiness reported separately: `connected`, `manual`, `missing permission grant`, or `not included`.
+- [ ] Channel readiness reported separately: `connected` (server `ready`), `manual` (`not_connected`, `consent_missing` or `off_on_this_server`), `missing permission grant` (`assistant_grant_missing`) or `not included` (`not_included_in_plan`).
 - [ ] WhatsApp and LinkedIn risk notice accepted per channel before any automated reading or activity.
 - [ ] Sending mailbox and From address or alias recorded, and verified as selectable before the first outreach email. If needed, a test went only to the person's own address after their yes.
 - [ ] Mailbox notice check: on with its accounts, or off with the consequence stated.

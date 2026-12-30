@@ -66,4 +66,4 @@ Show this notice before enabling automated access to either channel, even if the
 
 Proceed with automated use for that channel only after the owner clearly says yes in the live conversation. Record only the channel and acceptance status in the working checklist. If they decline, are unsure, or the provider's rules are unclear, do not enable automated use; mark that channel skipped and continue. This acceptance does not authorize sending messages or override the skill's draft-first rules.
 
-At the end, report this readiness checklist for each channel: connected, manual, missing permission grant, or not included. Do not include contact lists, message content, credentials or private links in the report.
+At the end, report this readiness checklist for each channel: `connected` (server `ready`), `manual` (`not_connected`, `consent_missing` or `off_on_this_server`), `missing permission grant` (`assistant_grant_missing`) or `not included` (`not_included_in_plan`). Give the server's `next_step` when it returns one. Do not include contact lists, message content, credentials or private links in the report.
