@@ -54,3 +54,5 @@ These are suggested groupings of existing tools, not server-enforced permission 
 - **record-send:** tools needed to write actual outcomes, including `add_note`, `send_request`, `reply`, `report_external_activity`, and, only if offered, `record_team_outreach`; message sending still needs exact-text approval under [batch approval](batch-approval.md).
 
 If `check_team_contact` is offered, use it before drafting as [record keeping](record-keeping.md#before-you-draft-has-a-teammate-already-contacted-them) says. The server does not enforce these group names or grant any action by listing a tool.
+
+Shared team lead lists are a feature inside a connected mode, not a new mode. Their tools and email commands are hidden while off. Only when the live list offers them, follow [shared team lead lists](team-lead-lists.md); a successful account read alone does not show this feature is available. If absent or `disabled`, use the local pipeline and existing teammate check.

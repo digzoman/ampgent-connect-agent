@@ -2,6 +2,8 @@
 
 For people who already have a contact list (an export from a phone, mail app, CRM or spreadsheet) and want a starting pipeline without typing 25 names by hand. It runs entirely on your own computer and never uploads anything.
 
+When shared team lead tools are offered, the owner may separately approve selected rows for [dry-run import to a team list](team-lead-lists.md#daily-check-in-and-local-spreadsheet-import). This local script does not perform that import, and the source file stays local.
+
 **What it is:** a small Node.js script, [tools/contacts.mjs](../tools/contacts.mjs), with no dependencies and no network access. It reads one CSV file, cleans it, merges obvious duplicates, flags doubtful ones for you to check, guesses a category and a relationship stage, and writes a minimal pipeline you can paste into [worksheet 2](../worksheets/02-relationship-pipeline.md) or into your assistant.
 
 **What it is not:** it does not create or sync Ampgent Connect accounts (contacts are people in your own address book, not Connect accounts), contact anyone, enrich data from the internet, or store anything. It cannot tell you who is worth knowing; it only organises what you give it.

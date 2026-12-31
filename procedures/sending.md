@@ -2,6 +2,8 @@
 
 You can send email from the person's own mailbox when you have a tool that allows it and they have approved the message. These are rules for you, the assistant. Nothing on the server enforces them yet, except where [queued WhatsApp and LinkedIn](#queued-whatsapp-and-linkedin-paid-accounts) says what the server does.
 
+When a shared team lead is involved, [re-read do-not-contact and replies immediately before each send or queue](team-lead-lists.md#send-and-record). The server does not block sends to do-not-contact people. Stop a send and follow-ups on a reply or opt-out; record a confirmed actual send after it happens. A yes to adding the lead to a list is never approval to send. Also follow the [teammate check](record-keeping.md#before-you-draft-has-a-teammate-already-contacted-them).
+
 ## Email flows
 
 Four kinds of mail use similar words. Name the one you mean.

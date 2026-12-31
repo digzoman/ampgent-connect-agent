@@ -37,9 +37,13 @@ Check each channel the way the plan records it ([reply detection](operating-plan
 
 From the pipeline and the plan's timing. On a manual channel, ask whether the person has replied before you draft a follow-up.
 
+When shared team lead tools are offered, read due rows with `get_team_lead_list` (`TEAM_LEAD_LIST`) and `due_by`, following pages. Read `get_team_lead_counts` (`TEAM_LEAD_COUNTS`) in the plan's time zone for the daily report. Replies come first, then due follow-ups, then new names. See [shared team lead lists](team-lead-lists.md).
+
 ### d. New contacts to prepare
 
 Draft first messages to the plan's targets for people **already in the pipeline**, following section 3 of [SKILL.md](../SKILL.md): at most three actions, replies and follow-ups first, each draft marked "DRAFT, not sent", claim before you work. Run the [teammate check](record-keeping.md#before-you-draft-has-a-teammate-already-contacted-them) before each new reach-out. Settle the top three after steps e and f: anything accepted there (a reminder, advice, a coordination request) is one more input to triage, not an order that skips the owner.
+
+When shared team lead tools are offered, apply the fit gate, look up and claim the lead before drafting. Never add entries or send from a scheduled run; prepare separate entry and message approval questions for the owner.
 
 **Adding names happens only with the owner.** A scheduled or unattended run never picks or proposes new people from mail or contacts ([finding contacts](finding-contacts.md)). When the list is running low, report how many names are needed and pick them together in a live conversation.
 
