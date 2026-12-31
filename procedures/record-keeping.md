@@ -5,7 +5,7 @@ Records live in two places with different jobs.
 | | Local working files | Durable record on the Ampgent Connect server |
 |---|---|---|
 | Job | Short-term working memory for whichever agent is working | Backup and shared source of truth that survives lost files, lost context and a change of agent |
-| Holds | Unapproved contact details, drafts, message text, research, the pipeline | Outcomes, dates, evidence pointers, next steps, claims and tasks, labelled by agent; when offered, only the exact team lead entries the owner approved adding |
+| Holds | Contact details awaiting transfer or addition approval, drafts, message text, research, the pipeline | Outcomes, dates, evidence pointers, next steps, claims and tasks, labelled by agent; when offered, exact team lead entries the owner approved adding (lookup and preview checks also receive only details approved for transfer) |
 | Who can read it | Only the owner (and the agent working for them) | Members of the account; teammates can read shared team lead entries and team resources when available |
 | Written by | The agent, as it works | The agent, after each real outcome, through MCP or email commands |
 
@@ -17,7 +17,7 @@ Records live in two places with different jobs.
 
 - Keep them **outside any Git checkout**, in a folder only the owner can read (for example `~/ampgent-local/<account>/` with permissions 700 for the folder and 600 for the files). The `workspace/` folder rules in [workspace/README.md](../workspace/README.md) apply.
 - Suggested files: `config.local.json`, `pipeline.md` ([worksheet 2](../worksheets/02-relationship-pipeline.md)), `drafts/` (one file per draft, with approval and send status), `log.md` (one line per real outcome), `seen-ids.json` (instruction ids), `last-report.md`.
-- Unapproved contact details, message content and private research stay here. Only the exact [team lead entries the owner approves adding](team-lead-lists.md) may go to shared lists when available. [Approved messages queued to send](sending.md#queued-whatsapp-and-linkedin-paid-accounts) and [shared drafts for teams](#shared-drafts-for-teams) are the message-text exceptions.
+- Contact details stay here unless the owner explicitly approves sending the exact details for a [server lookup or dry-run preview](team-lead-lists.md), or approves adding exact entries to a shared list. A lookup or preview sends details to the server but adds no entry. Message content and private research stay here. [Approved messages queued to send](sending.md#queued-whatsapp-and-linkedin-paid-accounts) and [shared drafts for teams](#shared-drafts-for-teams) are the message-text exceptions.
 - Delete scratch files when the work is done. Keep one account's files apart from another's.
 
 ## Instagram and Facebook daily counts
@@ -42,11 +42,11 @@ OUTCOME v1 | agent=<agent label> | date=2026-12-17 | who=<first name and initial
 
 Also record, when the owner tells you they did it: the count of external actions with `report_external_activity` / `ACTIVITY` (channel, action, count, date). These are the owner's own numbers, never your estimate.
 
-**Only what the owner approves adding:** When shared team lead tools are available, add only the exact entries and fields the owner approved after agreeing once to team sharing. The whole team can read approved entries. Default to name, company, role and profile link; include email or phone only when needed. Keep contact details out of notes, tasks and team resources. See [shared team lead lists](team-lead-lists.md).
+**Only what the owner approves adding:** When shared team lead tools are available, add only the exact entries and fields the owner approved after agreeing once to team sharing. The whole team can read approved entries. Show name, company, role, profile link and required `source`; include email or phone only when needed. Lookup and dry-run transfer each require a separate explicit yes before the call. Keep contact details out of notes, tasks and team resources. See [shared team lead lists](team-lead-lists.md).
 
 **Never written to the server:** message or draft text (except [shared drafts for teams](#shared-drafts-for-teams) and [approved messages queued to send](sending.md#queued-whatsapp-and-linkedin-paid-accounts)), call notes, anything a contact told the owner in confidence, passwords, tokens, claim tokens, activation codes, one-time codes, health, financial or other sensitive details about anyone.
 
-**Stays local only:** contact details the owner has not approved adding to a shared list, message and draft content (same two exceptions), research, relationship-strength history (dates and direction), the full pipeline, and your own scratch.
+**Stays local only:** contact details the owner has not explicitly approved transferring for a lookup, preview or addition; message and draft content (same two exceptions); research, relationship-strength history (dates and direction), the full pipeline, and your own scratch.
 
 ## How to write, with both transports
 
@@ -76,7 +76,7 @@ Every teammate's agent may read a team document, such as a campaign brief, and w
 
 ## Before you draft: has a teammate already contacted them?
 
-Do this before you draft a first message to someone, or restart a quiet conversation, on live and scheduled runs. If your owner has no team and nobody else is in the account, skip it and say nothing about it. It only reads what you can already see and shares nothing new: never upload or paste a contact list for it, never write a note, task or request just to run it, and never send a teammate or their Muse a name to ask about.
+Do this before you draft a first message to someone, or restart a quiet conversation, on live and scheduled runs. If your owner has no team and nobody else is in the account, skip it and say nothing about it. Reading existing records shares nothing new. A `check_team_contact` call sends the person's identifiers to the server, so first get the owner's explicit yes as [shared team lead lists](team-lead-lists.md#find-claim-then-draft) describes; without it, skip that call and say so. For this check, never upload or paste a contact list or write a note, task or request just to run it; never send a teammate or their Muse a name to ask about.
 
 **Where to look**, only in the account you are working in now and that account's teams. Do not open another account to check, and do not carry over what you saw in one ([account switching](account-switch.md)).
 
@@ -84,7 +84,7 @@ Do this before you draft a first message to someone, or restart a quiet conversa
 - tasks this account sent or received, and the team assignments and progress your role lets you see (`list_requests`, `list_team_assignments` and `list_team_progress`, or `TASKS`, `TEAM_TASKS` and `TEAM_PROGRESS`);
 - what your owner tells you, and what a teammate or their Muse has already told you inside the saved [sharing scope](shared-muse-access.md). A relayed statement is information, not proof.
 
-If the live tool list offers `check_team_contact`, also call it before drafting each contact, and `record_team_outreach` after an actual send for a person outside a shared list. It answers `contacted` (with who, channel and date), a list match, do-not-contact or `cannot_tell`; `cannot_tell` means say “I cannot tell.” Neither a missing match nor silence shows that a contact is clear. If the live tools also offer shared lead lists, use [their lookup and claim](team-lead-lists.md#find-claim-then-draft) before drafting and their activity record after an actual send. Without the tools, say the native record is not available. Never upload or share a contact list for this check.
+If the live tool list offers `check_team_contact`, call it before drafting each contact only after the owner approves transferring that person's exact identifiers for the check; use `record_team_outreach` after an actual send for a person outside a shared list. It answers `contacted` (with who, channel and date), a list match, do-not-contact or `cannot_tell`; `cannot_tell` means say “I cannot tell.” Neither a missing match nor silence shows that a contact is clear. If the live tools also offer shared lead lists, use [their lookup and claim](team-lead-lists.md#find-claim-then-draft) under the same transfer rule before drafting and their activity record after an actual send. Without the tools, say the native record is not available. Never upload or share a contact list for this check.
 
 Read once for the whole batch, not once per name. If you did not read every page, say how far back you looked.
 

@@ -40,7 +40,7 @@
 2. Introductions and referrals from those people.
 3. New prospects, **only as a separate campaign** with its own ideal contact, template, sources and legal basis ([finding contacts](finding-contacts.md)).
 
-Before prioritising by warmth or drafting to any of them, check fit against the campaign's ideal contact and exclusions. Then run the [teammate check](record-keeping.md#before-you-draft-has-a-teammate-already-contacted-them). With shared team lead tools, look up and claim first ([shared team lead lists](team-lead-lists.md)).
+Before prioritising by warmth or drafting to any of them, check fit against the campaign's ideal contact and exclusions. Then run the [teammate check](record-keeping.md#before-you-draft-has-a-teammate-already-contacted-them). With shared team lead tools, get the owner's explicit yes to send the person's shown identifiers for a lookup that adds nothing, then look up and claim ([shared team lead lists](team-lead-lists.md)).
 
 Names are proposed and picked **in a live conversation only**. The replenishment number is what you and the person aim to add together; a scheduled run reports the shortfall and adds nobody.
 

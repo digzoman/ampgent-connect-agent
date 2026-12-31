@@ -43,7 +43,7 @@ When shared team lead tools are offered, read due rows with `get_team_lead_list`
 
 Draft first messages to the plan's targets for people **already in the pipeline**, following section 3 of [SKILL.md](../SKILL.md): at most three actions, replies and follow-ups first, each draft marked "DRAFT, not sent", claim before you work. Run the [teammate check](record-keeping.md#before-you-draft-has-a-teammate-already-contacted-them) before each new reach-out. Settle the top three after steps e and f: anything accepted there (a reminder, advice, a coordination request) is one more input to triage, not an order that skips the owner.
 
-When shared team lead tools are offered, apply the fit gate, look up and claim the lead before drafting. Never add entries or send from a scheduled run; prepare separate entry and message approval questions for the owner.
+When shared team lead tools are offered, apply the fit gate. Before looking up a lead, get the owner's explicit yes to send the shown identifiers for a server check that adds nothing and approves neither adding nor sending. A scheduled run without that yes skips the lookup and reports it; it never supplies consent itself. Once approved, look up and claim before drafting. Never add entries or send from a scheduled run; prepare separate entry and message approval questions for the owner.
 
 **Adding names happens only with the owner.** A scheduled or unattended run never picks or proposes new people from mail or contacts ([finding contacts](finding-contacts.md)). When the list is running low, report how many names are needed and pick them together in a live conversation.
 

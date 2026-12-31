@@ -2,7 +2,7 @@
 
 For people who already have a contact list (an export from a phone, mail app, CRM or spreadsheet) and want a starting pipeline without typing 25 names by hand. It runs entirely on your own computer and never uploads anything.
 
-When shared team lead tools are offered, the owner may separately approve selected rows for [import to a team list](team-lead-lists.md#daily-check-in-and-local-spreadsheet-import) after a dry-run preview. This local script does not perform that import, and the source file stays local. The proposed rows sent for preview are processed by the server.
+When shared team lead tools are offered, the owner must explicitly approve sending exact selected rows to the server for a [dry-run preview](team-lead-lists.md#daily-check-in-and-local-spreadsheet-import). That check adds nothing and does not approve adding rows or sending messages. The owner separately approves exact rows for import after preview. This local script does not perform either server call, and the source file stays local.
 
 **What it is:** a small Node.js script, [tools/contacts.mjs](../tools/contacts.mjs), with no dependencies and no network access. It reads one CSV file, cleans it, merges obvious duplicates, flags doubtful ones for you to check, guesses a category and a relationship stage, and writes a minimal pipeline you can paste into [worksheet 2](../worksheets/02-relationship-pipeline.md) or into your assistant.
 
