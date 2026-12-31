@@ -29,7 +29,7 @@ Ignore rules are not a security boundary: check `git status`, never upload priva
 
 ## What stays local, what goes to the server
 
-Local: unapproved contact details, message and draft text, research, relationship-strength history and scratch. To the server, after each real outcome: outcome, date, evidence pointer, next step and agent label. When shared team lead tools are available, only exact entries the owner approves adding go to the team list. Message text remains local except [shared drafts for teams](../procedures/record-keeping.md#shared-drafts-for-teams) and [approved messages queued to send](../procedures/sending.md#queued-whatsapp-and-linkedin-paid-accounts). Keep contact details out of notes and tasks. See [record keeping](../procedures/record-keeping.md).
+Local: unapproved contact details, message and draft text, research, relationship-strength history, anything private and scratch. To the server, after each real outcome: outcome, date, evidence pointer, next step and agent label. When shared team lead tools are available, only exact entries the owner approves adding go to the team list. Message text remains local except [shared drafts for teams](../procedures/record-keeping.md#shared-drafts-for-teams) and [approved messages queued to send](../procedures/sending.md#queued-whatsapp-and-linkedin-paid-accounts). Keep contact details out of notes and tasks. See [record keeping](../procedures/record-keeping.md).
 
 ## Rules
 

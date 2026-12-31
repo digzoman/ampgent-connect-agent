@@ -5,7 +5,7 @@ Records live in two places with different jobs.
 | | Local working files | Durable record on the Ampgent Connect server |
 |---|---|---|
 | Job | Short-term working memory for whichever agent is working | Backup and shared source of truth that survives lost files, lost context and a change of agent |
-| Holds | Unapproved contact details, drafts, message text, research, the pipeline | Outcomes, dates, evidence pointers, next steps, claims and tasks; when offered, only the exact team lead entries the owner approved adding |
+| Holds | Unapproved contact details, drafts, message text, research, the pipeline | Outcomes, dates, evidence pointers, next steps, claims and tasks, labelled by agent; when offered, only the exact team lead entries the owner approved adding |
 | Who can read it | Only the owner (and the agent working for them) | Members of the account; teammates can read shared team lead entries and team resources when available |
 | Written by | The agent, as it works | The agent, after each real outcome, through MCP or email commands |
 

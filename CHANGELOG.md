@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0-edge (2026-12-31): shared team lead lists when offered
+
+- Added [team list guidance](procedures/team-lead-lists.md): agree once to team sharing, approve exact entries separately from exact message texts, check fit and duplicates, claim before drafting, check do-not-contact and replies before sending, record actual outcomes, and use daily counts. Local spreadsheet imports preview up to 25 rows at a time; possible matches wait for the person.
+- The feature is not released or switched on yet. When list tools or commands are absent, keep the local pipeline and existing teammate check.
+- **Setup impact:** refresh the skill and reload tools; some clients may need a reconnect. Connections that can already write get the list tools when enabled, with no new grant. Each person agrees once before approved entries are shared with the team.
+- **Permission change:** approved entries may be shared with the team when the tools are offered. No connection grant changes. Re-approve each exact entry and message separately; approval to add never authorizes sending.
+
 ## 0.9.20-edge (2026-12-30): exact approval, truthful records and setup checks
 
 - Teammate dedupe now uses native check/record tools only if offered; `cannot_tell` is reported honestly and contact lists are never shared.

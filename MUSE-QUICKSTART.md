@@ -68,7 +68,7 @@ For network tools, follow [network tool onboarding](procedures/onboarding.md#net
 - [ ] Agent told the ground rules and the skill (step 1) and reports its mode.
 - [ ] Connection tested with one harmless read, or manual mode chosen on purpose.
 - [ ] Optional, per teammate: Muses connected on the Muse Network, identity confirmed, sharing scope chosen and saved, one ping and one real handoff tested. Or explicitly skipped.
-- [ ] Goal interview done ([worksheet 1](worksheets/01-goals-and-ideal-contacts.md)) and pipeline of 10 to 25 relationships built ([worksheet 2](worksheets/02-relationship-pipeline.md)). Contact details stay in your own files, not in the agent's chat or the server.
+- [ ] Goal interview done ([worksheet 1](worksheets/01-goals-and-ideal-contacts.md)) and pipeline of 10 to 25 relationships built ([worksheet 2](worksheets/02-relationship-pipeline.md)). Keep contact details in your own files unless you approve exact entries for a [shared team lead list](procedures/team-lead-lists.md) when its tools are offered.
 - [ ] Local files kept outside any Git checkout, in a folder only you can read ([workspace](workspace/README.md)).
 - [ ] [Operating plan](procedures/operating-plan.md) approved.
 - [ ] One check-in done: three actions with drafts marked "DRAFT, not sent". You review and edit, then approve one at a time or "approve all" for the agent to send by email, or send them yourself.
