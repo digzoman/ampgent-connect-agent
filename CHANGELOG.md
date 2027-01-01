@@ -2,6 +2,7 @@
 
 ## 0.10.0-edge (2026-12-31): shared team lead lists when offered
 
+- Agents score every draft and rate every contact; a person’s rating always wins and an agent’s change becomes a suggestion. With score-based sending turned on, queued messages can be sent without further approval, so approval comes before queuing. The new tools appear only once the server release offers them.
 - Numbered message and connection-request approvals now show priority with bucket number, score, colour name, text label and provenance. Proposed scores use the documented defaults where appropriate; missing or failed assessments hold, and priority does not replace exact-text approval. Score fields are used only when the live tool schema offers them.
 - Added [team list guidance](procedures/team-lead-lists.md): agree once to team sharing, get an explicit yes before sending a person's details for lookup or dry-run preview (a check that adds nothing), approve exact entries with required `source` separately from exact message texts, check fit and duplicates, claim before drafting, check do-not-contact and replies before sending, record actual outcomes, and use daily counts. Local spreadsheet imports preview up to 25 approved-for-preview rows at a time; possible matches wait for the person.
 - The feature is not released or switched on yet. When list tools or commands are absent, keep the local pipeline and existing teammate check.
