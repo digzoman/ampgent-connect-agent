@@ -60,6 +60,8 @@ Also record, when the owner tells you they did it: the count of external actions
 | Ask a teammate to do something (internal) | `send_request` (`kind` task) | `SEND` |
 | Shared team reference (captain or editor only) | `put_team_resource` | `TEAM_RESOURCE_SET` |
 
+Tell the person what was saved and [where to see it](web-links.md).
+
 Every MCP write needs a new `idempotency_key` per intended action; reuse the key and the identical payload only to retry the same write. By email, send plain text from the owner's verified address; the receipt comes back to that mailbox and is your proof the write happened. A write is not recorded until you have the success response or receipt. If you have neither, say "not confirmed".
 
 Email commands need the operator to have switched writes on, and a credential issued by the owner in the web app (you never create it). Read commands need the operator to have switched account disclosure on; if a read returns `disabled`, say so and work from local files.
