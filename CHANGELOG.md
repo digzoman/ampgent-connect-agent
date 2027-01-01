@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0-edge (2026-12-31): shared team lead lists when offered
+
+- Added [team list guidance](procedures/team-lead-lists.md): agree once to team sharing, get an explicit yes before sending a person's details for lookup or dry-run preview (a check that adds nothing), approve exact entries with required `source` separately from exact message texts, check fit and duplicates, claim before drafting, check do-not-contact and replies before sending, record actual outcomes, and use daily counts. Local spreadsheet imports preview up to 25 approved-for-preview rows at a time; possible matches wait for the person.
+- Use it only when the server offers the list tools or commands. When they are absent, keep the local pipeline and existing teammate check.
+- **Setup impact:** refresh the skill and reload tools; some clients may need a reconnect. Connections that can already write get the list tools when enabled, with no new grant. Each person agrees once before approved entries are shared with the team and explicitly approves each transfer for lookup or preview.
+- **Permission change:** approved entries may be shared with the team when the tools are offered. No connection grant changes. Lookup or preview approval only authorizes the shown details to be sent for a check; approval to add and approval to send each remain separate. Re-approve changed details, entries or messages before their respective actions.
+
 ## 0.9.21-edge (2027-01-01): give a web link for what you made
 
 - After creating or changing something, the agent gives the id, [web link](procedures/web-links.md), version and status, or says plainly that there is none. New page lists the web addresses that exist and forbids guessing one.

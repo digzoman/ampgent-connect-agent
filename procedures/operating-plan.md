@@ -9,7 +9,7 @@
 3. **Show the whole plan and get a yes** in the live conversation. That yes approves the plan only. It does not approve a message, connect an account, accept a risk notice or terms, or change a setting; each of those still needs its own yes or its own screen.
 4. **Finish in this order:** the yes on the plan, then the first three drafts, then the [acceptance checklist](onboarding-acceptance.md). Only then say "Setup is complete", followed by any undecided fields and their consequences. Until then say "Setup is not finished" and what is missing.
 5. **The server's progress is not the plan.** `get_onboarding_progress` can show every essential step done once a goal is set and one step is recorded. If it does and there is no operating plan, say so plainly ("the server shows its essential steps done, but your operating plan is missing") and finish the plan first.
-6. **Keep it locally** as `operating-plan.md`, outside any Git checkout ([record keeping](record-keeping.md)), with the date, the skill version it was made under and the person's yes. Put no contact details or message text on the server.
+6. **Keep it locally** as `operating-plan.md`, outside any Git checkout ([record keeping](record-keeping.md)), with the date, the skill version it was made under and the person's yes. Record the one-time agreement to share approved team lead entries when that feature is offered. Only the exact entries the owner approves adding go to the shared list; keep message text off the server except the documented sending and shared-draft paths.
 
 ## Fields
 
@@ -20,6 +20,7 @@
 | Offer and message template | The offer, and where the template comes from (team brief or written together) | "I cannot draft first messages." |
 | Pipeline size | How many people | "I will use the default of 25." |
 | Sources, in order | Where names come from | "Only names you type in." |
+| Team campaign list, when offered | Team, list, and whether the owner agreed once to share approved entries | "I will keep the pipeline local and add no entries." |
 | Replenishment | How many names are added, how often | "The list will run out; I will tell you when it is low." |
 | First messages | Target per weekday and per week | "I will prepare the default of 3 a weekday." |
 | Follow-ups | Target and timing | "I will use 5 to 7 days, then 14, then pause 90." |
@@ -39,7 +40,7 @@
 2. Introductions and referrals from those people.
 3. New prospects, **only as a separate campaign** with its own ideal contact, template, sources and legal basis ([finding contacts](finding-contacts.md)).
 
-Before drafting to any of them, run the [teammate check](record-keeping.md#before-you-draft-has-a-teammate-already-contacted-them).
+Before prioritising by warmth or drafting to any of them, check fit against the campaign's ideal contact and exclusions. Then run the [teammate check](record-keeping.md#before-you-draft-has-a-teammate-already-contacted-them). With shared team lead tools, get the owner's explicit yes to send the person's shown identifiers for a lookup that adds nothing, then look up and claim ([shared team lead lists](team-lead-lists.md)).
 
 Names are proposed and picked **in a live conversation only**. The replenishment number is what you and the person aim to add together; a scheduled run reports the shortfall and adds nobody.
 
