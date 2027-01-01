@@ -2,6 +2,7 @@
 
 ## 0.10.0-edge (2026-12-31): shared team lead lists when offered
 
+- Numbered message and connection-request approvals now show priority with bucket number, score, colour name, text label and provenance. Proposed scores use the documented defaults where appropriate; missing or failed assessments hold, and priority does not replace exact-text approval. Score fields are used only when the live tool schema offers them.
 - Added [team list guidance](procedures/team-lead-lists.md): agree once to team sharing, get an explicit yes before sending a person's details for lookup or dry-run preview (a check that adds nothing), approve exact entries with required `source` separately from exact message texts, check fit and duplicates, claim before drafting, check do-not-contact and replies before sending, record actual outcomes, and use daily counts. Local spreadsheet imports preview up to 25 approved-for-preview rows at a time; possible matches wait for the person.
 - Use it only when the server offers the list tools or commands. When they are absent, keep the local pipeline and existing teammate check.
 - **Setup impact:** refresh the skill and reload tools; some clients may need a reconnect. Connections that can already write get the list tools when enabled, with no new grant. Each person agrees once before approved entries are shared with the team and explicitly approves each transfer for lookup or preview.
