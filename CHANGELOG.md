@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.21-edge (2027-01-01): give a web link for what you made
+
+- After creating or changing something, the agent gives the id, [web link](procedures/web-links.md), version and status, or says plainly that there is none. New page lists the web addresses that exist and forbids guessing one.
+- **Setup impact:** none. Nothing to set up again.
+- **Permission change:** none. A link grants no access, and nothing new needs approval or must be re-approved.
+
 ## 0.9.20-edge (2026-12-30): exact approval, truthful records and setup checks
 
 - Teammate dedupe now uses native check/record tools only if offered; `cannot_tell` is reported honestly and contact lists are never shared.

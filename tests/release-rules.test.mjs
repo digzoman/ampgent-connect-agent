@@ -5,7 +5,7 @@ const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 
 test('top changelog entry has setup impact and permission change', () => {
   const top = read('CHANGELOG.md').split(/^## /m)[1].split(/^## /m)[0];
-  assert.match(top, /^0\.9\.20-edge/m);
+  assert.match(top, /^0\.9\.21-edge/m);
   assert.match(top, /^- \*\*Setup impact:\*\*/m);
   assert.match(top, /^- \*\*Permission change:\*\*/m);
   assert.match(top, /what must be re-approved|Re-approve/i);
