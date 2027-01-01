@@ -5,9 +5,15 @@
 - Agents score every draft and rate every contact; a person’s rating always wins and an agent’s change becomes a suggestion. With score-based sending turned on, queued messages can be sent without further approval, so approval comes before queuing. The new tools appear only once the server release offers them.
 - Numbered message and connection-request approvals now show priority with bucket number, score, colour name, text label and provenance. Proposed scores use the documented defaults where appropriate; missing or failed assessments hold, and priority does not replace exact-text approval. Score fields are used only when the live tool schema offers them.
 - Added [team list guidance](procedures/team-lead-lists.md): agree once to team sharing, get an explicit yes before sending a person's details for lookup or dry-run preview (a check that adds nothing), approve exact entries with required `source` separately from exact message texts, check fit and duplicates, claim before drafting, check do-not-contact and replies before sending, record actual outcomes, and use daily counts. Local spreadsheet imports preview up to 25 approved-for-preview rows at a time; possible matches wait for the person.
-- The feature is not released or switched on yet. When list tools or commands are absent, keep the local pipeline and existing teammate check.
+- Use it only when the server offers the list tools or commands. When they are absent, keep the local pipeline and existing teammate check.
 - **Setup impact:** refresh the skill and reload tools; some clients may need a reconnect. Connections that can already write get the list tools when enabled, with no new grant. Each person agrees once before approved entries are shared with the team and explicitly approves each transfer for lookup or preview.
 - **Permission change:** approved entries may be shared with the team when the tools are offered. No connection grant changes. Lookup or preview approval only authorizes the shown details to be sent for a check; approval to add and approval to send each remain separate. Re-approve changed details, entries or messages before their respective actions.
+
+## 0.9.21-edge (2027-01-01): give a web link for what you made
+
+- After creating or changing something, the agent gives the id, [web link](procedures/web-links.md), version and status, or says plainly that there is none. New page lists the web addresses that exist and forbids guessing one.
+- **Setup impact:** none. Nothing to set up again.
+- **Permission change:** none. A link grants no access, and nothing new needs approval or must be re-approved.
 
 ## 0.9.20-edge (2026-12-30): exact approval, truthful records and setup checks
 
